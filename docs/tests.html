@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>驗收與交接｜Edge AI 機械臂課程地圖</title>
-<meta name="description" content="四階段驗收：手動抓放與斷線停止、兩種配件包判讀、三種方式耗時與誤判比較、交叉測試；附空白記錄表、交接範本下載與交接清單。">
+<title>探索實驗｜Edge AI 機械臂課程地圖</title>
+<meta name="description" content="選擇適合手邊設備的實驗，練習觀察關節動作、比較影像辨識方法，以及分析抓取失敗的原因。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
       <ul class="nav-links">
         <li><a href="index.html">課程地圖</a></li>
         <li><a href="modules.html">技術實作</a></li>
-        <li><a href="tests.html" aria-current="page">驗收與交接</a></li>
+        <li><a href="tests.html" aria-current="page">探索實驗</a></li>
         <li><a href="references.html">論文與資源</a></li>
       </ul>
     </nav>
@@ -25,67 +25,24 @@
 <main>
   <div class="wrap">
     <div class="page-head">
-      <p class="kicker">Acceptance &amp; Handover</p>
-      <h1>驗收與交接</h1>
-      <p class="lead">先測試機械臂的基本動作，再檢查相機辨識結果，接著比較三種作業方式。最後由未參與該模組開發的人員依照文件複測。</p>
+      <p class="kicker">Guided experiments</p>
+      <h1>探索實驗</h1>
+      <p class="lead">從手邊的設備選一個實驗。先預測可能發生的變化，接著只改變一項條件，再把觀察結果和原本的推測放在一起比較。</p>
     </div>
-
-    <div class="notice">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#0067C5" stroke-width="1.8" aria-hidden="true">
-        <path d="M12 3L22 20H2L12 3Z" stroke-linejoin="round"/>
-        <path d="M12 9v5"/><circle cx="12" cy="17" r="0.5" fill="#0067C5"/>
-      </svg>
-      <p><strong>操作前檢查</strong>　確認工作區內沒有障礙物，並確認停機裝置可正常運作。通訊中斷時，機械臂應立即停止。重新連線後，須由操作人員確認狀態並手動啟動。夾爪感測器只用來確認是否夾住零件，不能取代硬體安全互鎖裝置。</p>
-    </div>
-
-    <section class="section" aria-labelledby="flowH">
-      <div class="sec-head">
-        <p class="kicker">Procedure · 4 Stages</p>
-        <h2 id="flowH">驗收流程</h2>
-        <p>實機測試前，可先完成<a href="modules.html#simulator"> SO-101 模擬練習</a>。模擬紀錄請註明場景檔、模型版本、目標角度與模擬角度。下方的實機測試表只填入實際量測結果。</p>
+    <nav class="chips" aria-label="實驗導覽"><a class="chip" href="#flowH">電腦模擬</a><a class="chip" href="#ai-test">影像辨識</a><a class="chip" href="#recH">實機比較</a><a class="chip" href="#hoH">學習筆記</a></nav>
+    <section class="section">
+      <div class="sec-head"><p class="kicker">01 · MuJoCo</p>
+        <h2 id="flowH">觀察肩部旋轉對夾爪位置的影響</h2>
+        <p>準備一台電腦，依照 <a href="modules.html#simulator">M3 模擬器指引</a>載入 SO-101。先選一個固定的觀察角度，讓夾爪和底座都出現在畫面中。</p>
       </div>
-      <ol class="steps">
-        <li class="step">
-          <span class="s-code">STAGE 1</span>
-          <div>
-            <h3>手動抓放與斷線停止</h3>
-            <p>先以手動模式完成一次抓取與放置，確認動作平穩。再依設備的測試程序模擬通訊中斷，記錄機械臂停止的時間。</p>
-            <span class="pass"><strong>建議驗收條件：</strong>機械臂能完成抓放，並在通訊中斷時立即停止。重新連線後，機械臂須等候操作人員手動啟動。</span>
-          </div>
-        </li>
-        <li class="step">
-          <span class="s-code">STAGE 2</span>
-          <div>
-            <h3>相機判讀測試</h3>
-            <p>準備 A、B 兩種配件包。每種配件包都要測試三種情況，分別是內容正確、缺少零件和裝錯零件。逐次記錄相機的判讀結果，並與實際內容比對。</p>
-            <span class="pass"><strong>建議驗收條件：</strong>六種情形（2 種配件包 × 3 種情形）的判定皆與實際一致。</span>
-          </div>
-        </li>
-        <li class="step">
-          <span class="s-code">STAGE 3</span>
-          <div>
-            <h3>耗時與誤判比較</h3>
-            <p>使用同一批零件和相同的格位配置，比較人工檢查、相機搭配治具、相機搭配機械臂三種方式。記錄每次作業的時間、漏判和誤報的次數，以及換料和人工介入的次數。</p>
-            <span class="pass"><strong>記錄重點：</strong>三種方式採用相同的測試次數和計時方式，分別計算平均作業時間。</span>
-          </div>
-        </li>
-        <li class="step">
-          <span class="s-code">STAGE 4</span>
-          <div>
-            <h3>交叉測試</h3>
-            <p>由未參與實作的第三人，僅依交接文件重新執行上述流程，確認文件可獨立重現結果。</p>
-            <span class="pass"><strong>建議驗收條件：</strong>第三人依照文件即可完成操作，不需額外口頭補充。</span>
-          </div>
-        </li>
-      </ol>
+      <div class="m-retest"><h3>從正角度換成負角度</h3>
+      <p>保持其他關節不動，將 shoulder_pan 的目標角度從 0 調到 0.15 弧度，觀察夾爪移動的方向。回到原點後，改成 −0.15 弧度。比較夾爪的兩個位置，再從上方觀察移動軌跡。</p>
+      <p>接著改變手肘彎曲的角度，重複相同的肩部旋轉。夾爪與旋轉軸的距離改變時，即使旋轉角度相同，夾爪移動的距離也會改變。</p></div>
     </section>
-
     <section class="section" id="ai-test">
-      <div class="sec-head"><p class="kicker">M4 × M6 · Vision benchmark</p>
-      <h2>比較傳統影像處理與深度學習的辨識結果</h2>
-      <p>兩種方法重播同一批保留影像。先離線比較，避免把抓取失敗算成辨識失敗。這項練習不新增第一版驗收門檻。</p></div>
-      <div class="m-retest">
-      <h3>格位分類與整包判定</h3>
+      <div class="sec-head"><p class="kicker">02 · Computer vision</p><h2>比較光線對零件辨識的影響</h2>
+      <p>選擇同一格料盤在不同光線下拍攝的照片。先依照 <a href="modules.html#ai">M4 深度學習練習</a>辨識格內的零件，再比較傳統影像處理與模型的預測。若手邊還沒有模型，可以先標出反光或陰影遮住的特徵。</p></div>
+      <div class="m-retest"><h3>從單一格位到整包配件</h3>
       <p>按實際類別和預測類別製作混淆矩陣，另列待確認。每類記錄精確率（判為這一類中有多少正確）與召回率（實際屬於這一類中有多少被找出）。分母為零時標示不適用。</p>
       <p>錯包漏判率＝被放行的異常包數 ÷ 全部異常包數。良品誤報率＝被判異常的良品包數 ÷ 全部良品包數。待確認不得放行，另報人工複核比例，避免靠大量拒判降低表面錯誤率。</p>
       <p>在同一台設備上量測從取像到完成判讀所需的時間。列出中位數與第 95 百分位數，並註明樣本數、設備型號與模型版本。比較反光、遮擋與相似零件的結果，說明是否值得採用模型。</p>
@@ -95,8 +52,11 @@
 
     <section class="section" aria-labelledby="recH">
       <div class="sec-head">
-        <p class="kicker">Blank Record Sheets</p>
-        <h2 id="recH">判讀與耗時記錄表</h2>
+        <p class="kicker">03 · Pick and place</p>
+        <h2 id="recH">從辨識到抓取，找出誤差發生的位置</h2>
+        <p>先固定相機與料盤，準備兩種配件包。每種各拍攝內容正確、缺少零件和裝錯零件的情況。先用第一張表比對相機判讀與實際內容，再選擇辨識正確的樣品練習抓取。</p>
+        <p>操作前確認機械臂的活動範圍內沒有障礙物，並確認停機裝置可正常運作。通訊中斷時，機械臂應立即停止，重新連線後由操作人員手動啟動。夾爪感測器不能取代硬體安全互鎖裝置。</p>
+        <p>如果格位辨識正確，夾爪卻落在零件旁邊，可以回到 <a href="modules.html#m4">相機校正</a>檢查座標換算。若夾爪已到達正確位置卻沒有夾住零件，可以回到 <a href="modules.html#m1">治具設計</a>或<a href="modules.html#m2">夾爪感測</a>觀察原因。</p>
         <p>第一張表用來核對配件包的內容，第二張表用來比較三種作業方式。「—」表示尚未測試。</p>
       </div>
       <div class="tbl-block">
@@ -116,10 +76,11 @@
             </tbody>
           </table>
         </div>
-        <p class="foot-note">配件包 A、B 為兩種預先配置的內容組合，其標準內容清單於驗收前由團隊確認，並列入交接文件。</p>
+        <p class="foot-note">先列出 A、B 兩種配件包各自包含的零件與數量，再比較相機判讀結果與實際內容。</p>
       </div>
       <div class="tbl-block">
-        <h3>三種方式比較記錄表</h3>
+        <h3>比較三種作業方式</h3>
+        <p>使用相同的配件包，分別練習人工檢查、相機搭配治具，以及相機搭配機械臂。每次都從放入配件包開始計時，到確認內容為止。比較三種方式在哪個步驟花費最多時間，以及哪些情況需要人工協助。</p>
         <div class="tbl-wrap">
           <table class="rec">
             <thead>
@@ -137,36 +98,25 @@
           <li><strong>良品誤報：</strong>將正確配件包誤判為漏件或錯件的次數。</li>
           <li><strong>換料：</strong>測試中補充或更換方塊、配件的事件次數。</li>
           <li><strong>人工介入：</strong>需人員排除異常或接手操作的事件次數。</li>
-          <li><strong>門檻：</strong>測試前先訂定可接受的作業時間、漏判率和誤報率，並記錄判定依據。</li>
+
         </ul>
       </div>
     </section>
 
     <section class="section" aria-labelledby="hoH">
       <div class="sec-head">
-        <p class="kicker">Handover Checklist</p>
-        <h2 id="hoH">交接清單</h2>
+        <p class="kicker">04 · Learning journal</p>
+        <h2 id="hoH">用一則筆記安排下一次練習</h2>
+        <p>把原來的推測、改變的條件、實際觀察和下一步寫在一起。例如，若光源移到側面後，某一格的金屬零件經常被判成空格，下次可以固定光源位置，只調整亮度，觀察反光區域是否縮小。</p>
       </div>
-      <ul class="checklist">
-        <li>治具與載板實物、CAD 模型檔</li>
-        <li>PCB 電路圖與焊接完成的感測板</li>
-        <li>ESP32 韌體原始碼與接線圖</li>
-        <li>控制程式與關鍵點姿態表</li>
-        <li>校正流程文件與座標轉換程式</li>
-        <li>任務流程圖與操作說明（含緊急停止）</li>
-        <li>驗收計畫與空白記錄表</li>
-        <li>已知問題與後續建議</li>
-        <li>各模組交接清單（依範本填寫）</li>
-      </ul>
-      <p class="dl-row"><a class="btn ghost" href="module-handoff-template.md" download>下載：模組交接清單範本 module-handoff-template.md</a></p>
+      <div class="cta-row"><a class="btn ghost" href="learning-notes.md" download>下載學習筆記範本</a><a class="btn ghost" href="index.html#pathH">選擇其他學習路徑</a></div>
     </section>
   </div>
 </main>
-
 <footer class="site-foot">
   <div class="wrap foot-row">
     <span>EDGE-AI ROBOT ARM · 116 學年度大學專題</span>
-    <span>專題進度：規劃中</span>
+    <span>SO-101 學習指南</span>
     <a href="https://github.com/gradinnovate-capstone/116-project" target="_blank" rel="noopener">專案文件 · GitHub</a>
   </div>
 </footer>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>技術實作｜Edge AI 機械臂課程地圖</title>
-<meta name="description" content="六個技術模組：治具設計與 CAD 製圖、自製低壓感測 PCB 與 ESP32、伺服控制、相機校正與 AI 辨識、任務流程整合、測試與交接，每個模組含學習目標、閱讀順序、實作練習與驗收條件。">
+<meta name="description" content="每個模組從學習目標和原文導讀開始，透過實作觀察機械臂的動作，並提供下一步的學習建議。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
       <ul class="nav-links">
         <li><a href="index.html">課程地圖</a></li>
         <li><a href="modules.html" aria-current="page">技術實作</a></li>
-        <li><a href="tests.html">驗收與交接</a></li>
+        <li><a href="tests.html">探索實驗</a></li>
         <li><a href="references.html">論文與資源</a></li>
       </ul>
     </nav>
@@ -27,7 +27,7 @@
     <div class="page-head">
       <p class="kicker">Modules · Technical Build</p>
       <h1>技術實作</h1>
-      <p class="lead">各模組提供建議的閱讀順序與實作步驟。完成練習後，可依驗收條件檢查成果，再由另一位組員依照文件複測。測試前先訂定測試次數、容許誤差與通過標準。</p>
+      <p class="lead">每個模組都可以獨立練習。先閱讀與手邊設備相關的資料，再試著改變一項設定，觀察結果。想把各項技術整合起來時，可以沿著每個模組下方的連結繼續學習。</p>
     </div>
     <nav class="chips" aria-label="模組快速導覽">
       <a class="chip" href="#m1"><b>M1</b>治具設計與 CAD 製圖</a>
@@ -37,8 +37,8 @@
       <a class="chip" href="#m4"><b>M4</b>相機校正與 AI 辨識</a>
       <a class="chip" href="#ai">深度學習實作</a>
       <a class="chip" href="#m5"><b>M5</b>任務流程整合</a>
-      <a class="chip" href="#m6"><b>M6</b>測試與交接</a>
-      <a class="chip" href="tests.html"><b>QA</b>驗收與交接</a>
+      <a class="chip" href="#m6"><b>M6</b>實驗設計與結果分析</a>
+      <a class="chip" href="tests.html">探索實驗</a>
     </nav>
 
     <section class="module" id="m1" aria-labelledby="m1h">
@@ -65,19 +65,13 @@
             </ul>
           </div>
           <div class="m-box">
-            <h3>交付 <span class="en">Deliverables</span></h3>
-            <ul>
-              <li>治具與載板 CAD 模型檔。</li>
-              <li>格位配置圖。</li>
-              <li>原型實物與組裝說明。</li>
-            </ul>
+            <h3>觀察重點</h3><p>從俯視圖找出 A1、B1 的中心，再從側視圖檢查夾爪下移時，哪個部位會先接近載板。</p>
           </div>
         </div>
 
-        <div class="criteria"><h3>驗收條件</h3><ul><li>原型可依圖面安裝，A1、B1 與配置圖一致，走線不干涉活動範圍。</li><li>列出改版前後的設計值、實測值與偏差，依事先確認的公差判定並記錄修正。</li></ul></div>
-        <div class="m-retest">
-          <h3>複測步驟</h3>
-          <p>依照 CAD 圖與組裝說明安裝治具，再核對 A1 和 B1 的位置是否與圖面一致。</p>
+        <div class="criteria"><h3>換個條件再試一次</h3><p>將同一個零件放在格位中央和邊緣，比較夾爪兩側剩下的空間。若零件偏向一側，先調整定位方式，再考慮修改夾爪。</p></div>
+        <div class="m-retest"><h3>下一步</h3><p>知道零件放在哪裡後，下一步是讓系統辨別夾爪是否真的夾住零件。</p>
+          <a class="chip" href="#m2">M2 感測電路 →</a>
         </div>
       </div>
     </section>
@@ -105,20 +99,13 @@
             </ul>
           </div>
           <div class="m-box">
-            <h3>交付 <span class="en">Deliverables</span></h3>
-            <ul>
-              <li>電路圖與 PCB 設計檔。</li>
-              <li>焊接完成的感測板。</li>
-              <li>韌體原始碼與接線圖。</li>
-              <li>「已夾住零件」、「未夾住零件」及「感測異常」三種狀態的判別說明與測試紀錄（空白待測）。</li>
-            </ul>
+            <h3>觀察重點</h3><p>把夾爪狀態與 ESP32 的讀值並排記錄。觀察夾爪剛接觸零件時，訊號是否會短暫跳動。</p>
           </div>
         </div>
 
-        <div class="criteria"><h3>驗收條件</h3><ul><li>核對原理圖與佈線檢查結果，確認接線圖已標示各測試點。</li><li>分別記錄夾住零件、未夾住零件及感測異常時的輸入訊號與系統回報。無法判別時回報異常，整合端不得當成抓取成功。</li></ul></div>
-        <div class="m-retest">
-          <h3>複測步驟</h3>
-          <p>依接線圖核對線路。分別測試夾住零件、未夾住零件及感測異常三種情況，逐一比對 ESP32 的回報與實際狀態。</p>
+        <div class="criteria"><h3>換個條件再試一次</h3><p>比較空夾和夾住零件的訊號。如果兩者很接近，先檢查感測器安裝位置。訊號異常時應暫停動作。</p></div>
+        <div class="m-retest"><h3>下一步</h3><p>了解夾爪回報的訊號後，可以練習安排靠近、夾取和抬起的動作順序。</p>
+          <a class="chip" href="#m3">M3 伺服控制 →</a>
         </div>
       </div>
     </section>
@@ -132,7 +119,7 @@
         <h3 class="unit-label">閱讀順序</h3>
         <ol class="syllabus">
           <li><small>Hugging Face · LeRobot</small><a href="https://huggingface.co/docs/lerobot/so101">SO-101 組裝與校正 ↗</a><p>閱讀從臂設定與校正說明，整理馬達編號、方向與原點。</p></li>
-          <li><small>專題文件</small><a href="https://github.com/gradinnovate-capstone/116-project/blob/main/docs/technical-elements.md">技術盤點與驗收</a><p>先確認手動測試順序、工作範圍與停止條件。</p></li>
+          <li><small>專題文件</small><a href="https://github.com/gradinnovate-capstone/116-project/blob/main/docs/technical-elements.md">技術學習指南</a><p>先確認手動測試順序、工作範圍與停止條件。</p></li>
           <li><small>Google DeepMind · MuJoCo Menagerie</small><a href="https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101">SO-101 模型與場景 ↗</a><p>先查看模型的關節名稱、夾爪設定與場景檔案，並確認使用的模型版本。</p></li>
           <li><small>MuJoCo · Python</small><a href="https://mujoco.readthedocs.io/en/stable/python.html">安裝套件與載入模型 ↗</a><p>閱讀 Python 套件安裝與模型檢視器的啟動方式。</p></li>
           <li><small>MuJoCo · Simulate</small><a href="https://mujoco.readthedocs.io/en/stable/programming/samples.html#simulate">模擬器操作說明 ↗</a><p>練習暫停模擬、調整單一關節的目標角度，並觀察機械臂的位置變化。</p></li>
@@ -150,12 +137,7 @@
             </ul>
           </div>
           <div class="m-box">
-            <h3>交付 <span class="en">Deliverables</span></h3>
-            <ul>
-              <li>關節參數與關鍵點姿態表。</li>
-              <li>控制程式模組。</li>
-              <li>現場動作演示。</li>
-            </ul>
+            <h3>觀察重點</h3><p>固定其他關節，只改變肩部旋轉角度。從上方觀察夾爪移動的路徑，再改變手肘角度，比較兩次的差異。</p>
           </div>
         </div>
 
@@ -192,10 +174,9 @@ git -C mujoco_menagerie rev-parse HEAD</code></pre>
           <p>在第一個場景中，將程式的目標角度從 0.15 弧度改為 −0.15 弧度，再執行一次。記錄兩次的目標角度、模擬角度和差值，並說明轉動方向如何改變。</p>
           <p>模擬紀錄與實機紀錄應分開保存。夾持力、機構間隙、感測器回報和斷線停機功能仍須在實機上驗證。</p>
         </div>
-        <div class="criteria"><h3>驗收條件</h3><ul><li>確認活動範圍內沒有障礙物後，讓機械臂從原點移至指定格位，抓取並放置零件。記錄預定位置與實際落點，確認過程中沒有碰撞或零件掉落。</li><li>提供停機、斷線及重新連線紀錄。重新連線後須等人工確認才能重新啟動。</li></ul></div>
-        <div class="m-retest">
-          <h3>複測步驟</h3>
-          <p>載入關鍵位置的關節角度設定，重複執行相同動作。比較每次的落點，記錄是否發生碰撞或零件掉落。</p>
+        <div class="criteria"><h3>換個條件再試一次</h3><p>在模擬器裡選兩個目標位置，先逐一移動關節，再觀察多個關節同時移動時，夾爪經過的位置有何不同。</p></div>
+        <div class="m-retest"><h3>下一步</h3><p>能控制夾爪到達指定位置後，可以接著學習如何從相機影像找出目標位置。</p>
+          <a class="chip" href="#m4">M4 相機校正與 AI 辨識 →</a>
         </div>
       </div>
     </section>
@@ -226,12 +207,7 @@ git -C mujoco_menagerie rev-parse HEAD</code></pre>
             </ul>
           </div>
           <div class="m-box">
-            <h3>交付 <span class="en">Deliverables</span></h3>
-            <ul>
-              <li>校正流程文件。</li>
-              <li>座標轉換程式。</li>
-              <li>校正驗證記錄表（空白待測）。</li>
-            </ul>
+            <h3>觀察重點</h3><p>先在影像上標出預期格位，再對照模型辨識的零件類別。把位置算錯和種類判錯分開記錄。</p>
           </div>
         </div>
         <div id="ai"><h3>深度學習實作｜用卷積神經網路辨識料盤零件</h3><div class="m-body">
@@ -245,14 +221,13 @@ git -C mujoco_menagerie rev-parse HEAD</code></pre>
         <p>若訓練損失下降、驗證損失上升，先檢查過擬合與背景偏差。用驗證集選模型及信心分數門檻，保留測試集做最後比較。</p>
         <h3>04　在設備上推論</h3>
         <p>先在現有電腦推論，再選做 ONNX Runtime 部署。以相同影像核對前處理、類別順序與輸出差異，量測從取像到判定的時間。ESP32 負責夾爪感測。</p>
-        <div class="m-retest"><h3>交付與複測</h3><p>交付資料切分清單、標註規則、訓練設定、權重來源與授權、學習曲線及推論程式。由另一位組員使用不同批次的樣品重新測試，選出一個誤判案例並分析原因。</p></div>
+        <div class="m-retest"><h3>用另一批影像練習</h3><p>保留原本的模型設定，換一批不同光線下拍攝的照片。找出一張辨識錯誤的影像，比較它和訓練影像在背景、陰影與零件角度上的差異。</p></div>
         <nav class="chips"><a class="chip" href="references.html#cnn">模型論文</a><a class="chip" href="references.html#torch">訓練教學</a><a class="chip" href="tests.html#ai-test">比較方法</a></nav>
       </div>
     </div>
-        <div class="criteria"><h3>驗收條件</h3><ul><li>選擇校正時未使用的格位，記錄實際格位與辨識結果。以毫米為單位計算位置誤差，並與預先設定的容許值比較。</li><li>保留訓練集、驗證集與測試集的影像清單。使用同一組測試影像，比較傳統影像處理與卷積神經網路的辨識結果，並附上混淆矩陣、推論時間與誤判分析。第一版硬體驗收不要求在設備上部署模型，也不設定模型準確率門檻。</li></ul></div>
-        <div class="m-retest">
-          <h3>複測步驟</h3>
-          <p>依照文件重新校正相機，再將方塊放回原來的位置，比較兩次辨識出的格位編號。</p>
+        <div class="criteria"><h3>換個條件再試一次</h3><p>挑選未用於校正的格位，比較影像換算位置與實際位置的差距。若格位正確但類別判錯，再檢查裁切範圍與光線。</p></div>
+        <div class="m-retest"><h3>下一步</h3><p>將格位、類別和信心分數傳給控制程式，練習依據辨識結果選擇下一個動作。</p>
+          <a class="chip" href="#m5">M5 任務流程整合 →</a>
         </div>
       </div>
     </section>
@@ -271,7 +246,7 @@ git -C mujoco_menagerie rev-parse HEAD</code></pre>
         </p>
         <h3 class="unit-label">閱讀順序</h3>
         <ol class="syllabus">
-          <li><small>專題文件</small><a href="https://github.com/gradinnovate-capstone/116-project/blob/main/docs/technical-elements.md">技術盤點與驗收</a><p>先列出視覺、感測與動作控制的輸入、輸出及逾時處理。</p></li>
+          <li><small>專題文件</small><a href="https://github.com/gradinnovate-capstone/116-project/blob/main/docs/technical-elements.md">技術學習指南</a><p>先列出視覺、感測與動作控制的輸入、輸出及逾時處理。</p></li>
           <li><small>ONNX Runtime · Python</small><a href="https://onnxruntime.ai/docs/get-started/with-python.html">Python 推論入門 ↗</a><p>核對推論輸出的形狀與類別順序，再設計判讀介面。</p></li>
           <li><small>Chi 等 · 2023 · 延伸</small><a href="https://arxiv.org/abs/2303.04137">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗</a><p>延伸｜找出影像觀測與動作序列的時間關係，和規則流程對照。</p></li>
           <li><small>Black 等 · 2024 · 延伸</small><a href="https://arxiv.org/abs/2410.24164">π₀: A Vision-Language-Action Flow Model for General Robot Control ↗</a><p>延伸｜比較語言、視覺及機器人狀態的角色，標記必須由控制端檢查的指令。</p></li>
@@ -288,19 +263,13 @@ git -C mujoco_menagerie rev-parse HEAD</code></pre>
             </ul>
           </div>
           <div class="m-box">
-            <h3>交付 <span class="en">Deliverables</span></h3>
-            <ul>
-              <li>任務流程圖。</li>
-              <li>整合程式。</li>
-              <li>含緊急停止的操作說明。</li>
-            </ul>
+            <h3>觀察重點</h3><p>用同一筆格位資料，分別模擬辨識成功、信心分數偏低與感測訊號中斷。比較控制程式在哪一步暫停。</p>
           </div>
         </div>
 
-        <div class="criteria"><h3>驗收條件</h3><ul><li>執行紀錄應依序列出辨識、抓取、確認夾持及放置的時間，並註明格位與控制指令。</li><li>分別模擬信心分數過低、零件錯誤、感測異常與通訊逾時。確認系統會暫停並顯示原因。重新連線後，機械臂應保持停止狀態，直到操作人員重新啟動。</li></ul></div>
-        <div class="m-retest">
-          <h3>複測步驟</h3>
-          <p>分別使用缺少零件及裝錯零件的配件包進行測試。確認系統在放置前停止，並持續等待人工確認。</p>
+        <div class="criteria"><h3>換個條件再試一次</h3><p>把影像時間、控制指令與夾爪回報排成時間序列。當系統沒有執行放置動作時，從最後一筆紀錄找出原因。</p></div>
+        <div class="m-retest"><h3>下一步</h3><p>有了完整的動作紀錄，就能設計實驗，分辨問題來自影像、控制或機構。</p>
+          <a class="chip" href="#m6">M6 實驗設計與結果分析 →</a>
         </div>
       </div>
     </section>
@@ -308,41 +277,32 @@ git -C mujoco_menagerie rev-parse HEAD</code></pre>
     <section class="module" id="m6" aria-labelledby="m6h">
       <div class="m-side"><span class="m-code">M6</span><span class="m-role">測試</span></div>
       <div class="m-body">
-        <h2 id="m6h">測試與交接</h2>
+        <h2 id="m6h">實驗設計與結果分析</h2>
         <h3 class="unit-label">學習目標</h3>
-        <p class="m-loc">規劃驗收測試與文件交接，確保成果可被第三人重現，並能延續至下一階段或下一屆。</p>
+        <p class="m-loc">學習安排對照實驗。從相機影像、控制指令和夾爪訊號，分辨辨識錯誤與抓取失敗的原因。</p>
         <h3 class="unit-label">閱讀順序</h3>
         <ol class="syllabus">
-          <li><small>Calli 等 · 2015</small><a href="https://arxiv.org/abs/1502.03143">Benchmarking in Manipulation Research: The YCB Object and Model Set and Benchmarking Protocols ↗</a><p>先讀測試程序設計，列出第三人重現時要固定的條件。</p></li>
+          <li><small>Calli 等 · 2015</small><a href="https://arxiv.org/abs/1502.03143">Benchmarking in Manipulation Research: The YCB Object and Model Set and Benchmarking Protocols ↗</a><p>閱讀實驗設計的章節，找出比較兩種抓取方法時需要固定的條件。</p></li>
           <li><small>專題文件</small><a href="tests.html#recH">判讀與耗時記錄表</a><p>把情境、判定、耗時與人工介入逐一對應到記錄欄位。</p></li>
-          <li><small>專題文件</small><a href="module-handoff-template.md" download>交接清單下載 ↓</a><p>下載範本，核對版本、授權、測試步驟與限制。</p></li>
-          <li><small>Hugging Face · LeRobot</small><a href="https://huggingface.co/docs/lerobot/so101">SO-101 組裝與校正 ↗</a><p>用官方校正步驟檢查交接文件與檔案是否遺漏設備設定。</p></li>
+          <li><small>專題文件</small><a href="learning-notes.md" download>學習筆記範本 ↓</a><p>用筆記範本記下原本的推測、改變的條件和觀察結果。</p></li>
+          <li><small>Hugging Face · LeRobot</small><a href="https://huggingface.co/docs/lerobot/so101">SO-101 組裝與校正 ↗</a><p>對照官方校正步驟，找出可能影響夾爪落點的設定。</p></li>
         </ol>
         <div class="m-cols">
           <div class="m-box">
             <h3>實作練習 <span class="en">Exercises</span></h3>
             <ul>
-              <li>撰寫測試步驟與空白記錄表。</li>
-              <li>安排交叉測試動線與環境。</li>
-              <li>整理接線、程式與已知問題清單。</li>
-              <li>填寫兩種配件包的六種情境，分開統計辨識與抓放失敗。</li>
-            </ul>
+              <li>挑選同一種零件，在兩種光線下拍攝相同格位。</li>
+              <li>對照影像、預測類別與實際品項，找出誤判最常發生的位置。</li>
+              <li>如果有機械臂，再比較預定落點與實際落點，分開記錄辨識和抓取的結果。</li></ul>
           </div>
           <div class="m-box">
-            <h3>交付 <span class="en">Deliverables</span></h3>
-            <ul>
-              <li>驗收計畫（見<a href="tests.html">驗收與交接</a>頁）。</li>
-              <li>完整交接清單。</li>
-              <li>問題紀錄與後續建議。</li>
-              <li>各模組交接清單（<a href="module-handoff-template.md" download>下載範本</a>）。</li>
-            </ul>
+            <h3>觀察重點</h3><p>用同一批影像比較兩種辨識方法。將漏件判為正常與將正常品判為異常分開統計，觀察兩種錯誤的比例。</p>
           </div>
         </div>
 
-        <div class="criteria"><h3>驗收條件</h3><ul><li>每種配件包都要保留內容正確、缺少零件和裝錯零件的測試紀錄。三種作業方式使用同一批樣品。複測人員應能依原始紀錄重新計算作業時間、漏判次數和誤報次數。</li><li>未參與製作的人依交接文件與檔案重新執行一項測試，保留版本、結果、差異和待修項目。</li></ul></div>
-        <div class="m-retest">
-          <h3>複測步驟</h3>
-          <p>依照交接清單找出各項檔案，核對版本，並記錄缺少的資料或無法完成的步驟。</p>
+        <div class="criteria"><h3>換個條件再試一次</h3><p>先找出最常出錯的情境，再改變一項條件。例如固定零件位置，只改變光源方向，比較前後的辨識結果。</p></div>
+        <div class="m-retest"><h3>下一步</h3><p>依手邊的設備選擇實驗。只有照片時也能練習分類和誤判分析。</p>
+          <a class="chip" href="tests.html">探索實驗 →</a>
         </div>
       </div>
     </section>
@@ -352,7 +312,7 @@ git -C mujoco_menagerie rev-parse HEAD</code></pre>
 <footer class="site-foot">
   <div class="wrap foot-row">
     <span>EDGE-AI ROBOT ARM · 116 學年度大學專題</span>
-    <span>專題進度：規劃中</span>
+    <span>SO-101 學習指南</span>
     <a href="https://github.com/gradinnovate-capstone/116-project" target="_blank" rel="noopener">專案文件 · GitHub</a>
   </div>
 </footer>

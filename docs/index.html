@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Edge AI 機械臂｜課程地圖 — 116 學年度大學專題</title>
-<meta name="description" content="116 學年度大學專題課程地圖：以 SO-101 桌上抓放為題的 Edge AI 機械臂專題，六人分工、六個技術模組與驗收與交接規劃。">
+<meta name="description" content="從 SO-101 模擬器、機構設計或 AI 影像辨識開始，循序學習機械臂控制與抓放實作。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
       <ul class="nav-links">
         <li><a href="index.html" aria-current="page">課程地圖</a></li>
         <li><a href="modules.html">技術實作</a></li>
-        <li><a href="tests.html">驗收與交接</a></li>
+        <li><a href="tests.html">探索實驗</a></li>
         <li><a href="references.html">論文與資源</a></li>
       </ul>
     </nav>
@@ -28,12 +28,12 @@
       <p class="kicker">SO-101 Desktop Pick &amp; Place · Course Map</p>
       <h1 class="hero-title">Edge AI 機械臂</h1>
       <p class="hero-sub">116 學年度大學專題</p>
-      <p class="badge">規劃中 · 課程設計階段</p>
-      <p class="lead">這門課程以 SO-101 桌上型機械臂為實作平台。先設計治具和感測電路，再校正機械臂與相機。最後，利用深度學習辨識料盤中的零件，讓機械臂將零件移到指定位置。</p>
+      <p class="badge">六個模組 · 三種學習起點</p>
+      <p class="lead">從控制一個關節開始，逐步練習辨識零件、夾取物品，再將物品放到指定位置。手邊只有電腦時，可以先用 MuJoCo 模擬機械臂的動作。</p>
       <div class="cta-row">
-        <a class="btn primary" href="modules.html">進入技術實作</a>
+        <a class="btn primary" href="#pathH">選擇學習起點</a>
         <a class="btn ghost" href="modules.html#simulator">SO-101 模擬器</a>
-        <a class="btn ghost" href="tests.html">查看驗收與交接</a>
+        <a class="btn ghost" href="tests.html">探索實驗</a>
       </div>
       <div class="hero-flow">
         <p class="flow" aria-label="標準抓放流程：辨識、抓取、確認夾持狀態、放置">
@@ -149,7 +149,14 @@
     <div class="sec-head">
       <p class="kicker">Learning Path</p>
       <h2 id="pathH">學習路徑</h2>
-      <p>六個模組涵蓋機構設計、電路、動作控制、影像辨識、系統整合與測試。各模組都列出學習目標、建議閱讀順序、實作練習與驗收條件。</p>
+      <p>第一次接觸機械臂，可以先從模擬器觀察關節的動作。已經有設備或影像資料時，也可以從下列路徑直接開始。</p>
+    </div>
+    <div class="starts">
+      <a href="modules.html#simulator"><b>只有電腦</b><span>在 MuJoCo 中改變肩部角度，觀察夾爪如何移動。接著到 M3 練習控制多個關節。</span><strong>開啟模擬器指引 →</strong></a>
+      <a href="modules.html#m1"><b>有機械臂和零件</b><span>先量測零件並設計治具，再用感測器判斷夾爪是否夾住零件，最後練習控制馬達。</span><strong>從 M1 機構設計開始 →</strong></a>
+      <a href="modules.html#m4"><b>有相機或料盤影像</b><span>先找出各格的位置，再辨識格內的零件。利用辨識結果，決定機械臂下一步的動作。</span><strong>從 M4 影像辨識開始 →</strong></a>
+    </div>
+    <div class="sec-head"><h2>六個技術模組</h2>
     </div>
     <div class="path-map" aria-label="學習路徑一覽">
       <span class="p-node"><b>M1</b>機構</span><span class="p-arrow" aria-hidden="true">→</span>
@@ -157,8 +164,7 @@
       <span class="p-node"><b>M3</b>控制</span><span class="p-arrow" aria-hidden="true">→</span>
       <span class="p-node"><b>M4</b>AI 視覺</span><span class="p-arrow" aria-hidden="true">→</span>
       <span class="p-node"><b>M5</b>整合</span><span class="p-arrow" aria-hidden="true">→</span>
-      <span class="p-node"><b>M6</b>測試</span><span class="p-arrow" aria-hidden="true">→</span>
-      <span class="p-node qa"><b>QA</b>整體驗收</span>
+      <span class="p-node"><b>M6</b>分析</span>
     </div>
     <div class="path-grid">
       <a class="card" href="modules.html#m1">
@@ -192,9 +198,9 @@
         <span class="go">查看模組 →</span>
       </a>
       <a class="card" href="modules.html#m6">
-        <span class="code">M6 · TESTING</span>
-        <h3>測試與交接</h3>
-        <p>設計測試情境，記錄結果，並整理其他組員可依循的操作步驟。</p>
+        <span class="code">M6 · EXPERIMENTS</span>
+        <h3>實驗設計與結果分析</h3>
+        <p>從一次抓取失敗的紀錄中，分辨問題出在影像辨識、位置換算，還是夾爪動作。</p>
         <span class="go">查看模組 →</span>
       </a>
     </div>
@@ -205,30 +211,18 @@
       <span class="a-go">進入實作 →</span>
     </a>
     <a class="accept" href="tests.html">
-      <div>
-        <span class="a-code">QA · ACCEPTANCE</span>
-        <h3>整體驗收與交接</h3>
-        <p>使用兩種配件包測試辨識結果，比較三種作業方式的耗時與錯誤率。完成測試後，依照交接清單整理文件與實作成果。</p>
-      </div>
-      <span class="a-go">查看驗收 →</span>
+      <div><span class="a-code">M6 · EXPERIMENTS</span>
+      <h3>探索實驗｜找出抓取失敗的原因</h3>
+      <p>從同一個零件出發，每次只改變一項條件。比較光線、零件位置與夾爪動作對結果的影響。</p></div>
+      <span class="a-go">選擇實驗 →</span>
     </a>
-    <div class="facts">
-      <div class="fact">
-        <h3>小組分工</h3>
-        <p>六人一組，每人可負責一個模組。整合前，先確認各模組交換的資料格式、量測單位，以及發生異常時的處理方式。</p>
-      </div>
-      <div class="fact">
-        <h3>交叉測試</h3>
-        <p>每位組員完成實作後，將操作說明交給另一位組員。由對方依照文件重做測試，記下結果不同之處，並補充容易遺漏的步驟。</p>
-      </div>
-    </div>
   </section>
 </main>
 
 <footer class="site-foot">
   <div class="wrap foot-row">
     <span>EDGE-AI ROBOT ARM · 116 學年度大學專題</span>
-    <span>專題進度：規劃中</span>
+    <span>SO-101 學習指南</span>
     <a href="https://github.com/gradinnovate-capstone/116-project" target="_blank" rel="noopener">專案文件 · GitHub</a>
   </div>
 </footer>

@@ -49,7 +49,7 @@ def check(base):
     modules = pages["modules.html"].modules
     if set(modules) != {f"m{i}" for i in range(1, 7)}:
         raise ValueError("Expected modules M1 through M6")
-    labels = {"學習目標", "閱讀順序", "實作練習", "驗收條件"}
+    labels = {"學習目標", "閱讀順序", "實作練習", "觀察重點", "下一步"}
     linked = set()
     for name, module in modules.items():
         if not labels.issubset(module["labels"]) or not any(
@@ -64,6 +64,8 @@ def check(base):
         raise ValueError(f"Unassigned readings: {sources - linked}")
     files = set(required)
     for name, page in pages.items():
+        if any(term in (ROOT / name).read_text(encoding="utf-8") for term in ("驗收", "交付", "交接清單")):
+            raise ValueError(f"{name}: use learning-oriented guidance")
         if not required.issubset(page.links):
             raise ValueError(f"{name}: incomplete navigation")
         for link in page.links:

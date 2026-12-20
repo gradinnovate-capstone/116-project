@@ -78,7 +78,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .card .go{margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--blue)}
 .card.hl{border-color:var(--blue);background:var(--tint)}
 
-/* 學習路徑一覽與獨立驗收區 */
+/* 學習路徑與探索實驗 */
 .path-map{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 20px;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em}
 .path-map .p-node{border:1px solid var(--line);background:rgba(255,255,255,.78);color:var(--ink-2);padding:5px 10px;white-space:nowrap}
 .path-map .p-node b{color:var(--blue);font-weight:600;margin-right:7px}
@@ -117,13 +117,13 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .m-box ul{margin:0;padding-left:1.1em}
 .m-box li{font-size:15px;line-height:1.7;margin-block:4px}
 
-/* 第三人複測問題 */
+/* 下一步 */
 .m-retest{margin-top:16px;border:1px solid var(--line);background:var(--tint);padding:14px 18px}
 .m-retest h3{margin:0 0 6px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.09em;color:var(--blue);display:flex;align-items:center;gap:9px}
 .m-retest h3::before{content:"";width:8px;height:8px;background:var(--blue-bright);flex:none}
 .m-retest p{margin:0;font-size:15px;line-height:1.7}
 
-/* 驗收流程 */
+/* 探索實驗 */
 .notice{display:flex;gap:14px;border:1.5px solid var(--blue);background:var(--tint);padding:16px 20px;margin:20px 0 8px}
 .notice svg{flex:none;width:22px;height:22px;margin-top:2px}
 .notice p{margin:0;font-size:15px}
@@ -196,7 +196,7 @@ table.rec{width:100%;border-collapse:collapse;font-size:14px}
 #ai .m-body > p,#ai-test .m-retest p{margin:.55em 0;color:var(--ink-2);max-width:48em}
 #ai .chips{margin-top:1.3rem}
 
-/* 模組閱讀清單與驗收 */
+/* 模組閱讀清單與延伸練習 */
 .unit-label,.criteria h3{font-size:1.08rem;margin:1.25rem 0 .45rem}
 .syllabus{list-style:none;counter-reset:source;padding:0;margin:0 0 1.4rem;background:var(--paper)}
 .syllabus li{counter-increment:source;position:relative;padding:14px 14px 14px 58px;border-top:1px solid var(--line)}
@@ -220,3 +220,13 @@ table.rec{width:100%;border-collapse:collapse;font-size:14px}
 .sim-guide pre{padding:16px;background:var(--ink);color:white;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.8 var(--mono)}
 .sim-guide code{font-family:var(--mono)}
 .module>.m-body{min-width:0}
+
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 48px}
+.starts a{display:flex;flex-direction:column;gap:12px;padding:22px;background:white;border:1px solid var(--line);border-top:3px solid var(--blue);text-decoration:none;color:var(--ink)}
+.starts a:hover,.starts a:focus-visible{background:var(--tint)}
+.starts b{font-size:1.2rem}
+.starts span{color:var(--ink-2)}
+.starts strong{margin-top:auto;color:var(--blue)}
+.m-box p,.criteria p{margin:.4em 0}
+.m-retest .chip{margin-top:14px}
+@media(max-width:850px){.starts{grid-template-columns:1fr}}
