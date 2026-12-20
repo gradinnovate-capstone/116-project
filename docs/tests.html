@@ -79,6 +79,19 @@
       </ol>
     </section>
 
+    <section class="section" id="ai-test">
+      <div class="sec-head"><p class="kicker">M4 × M6 · Vision benchmark</p>
+      <h2>傳統視覺與深度學習，哪一種較少漏判？</h2>
+      <p>兩種方法重播同一批保留影像。先離線比較，避免把抓取失敗算成辨識失敗。這項練習不新增第一版驗收門檻。</p></div>
+      <div class="m-retest">
+      <h3>逐格看分類，逐包看風險</h3>
+      <p>按實際類別和預測類別製作混淆矩陣，另列待確認。每類記錄精確率（判為這一類中有多少正確）與召回率（實際屬於這一類中有多少被找出）。分母為零時標示不適用。</p>
+      <p>錯包漏判率＝被放行的異常包數 ÷ 全部異常包數。良品誤報率＝被判異常的良品包數 ÷ 全部良品包數。待確認不得放行，另報人工複核比例，避免靠大量拒判降低表面錯誤率。</p>
+      <p>在同一設備回報端到端延遲中位數與第 95 百分位數，附樣本數、設備及模型版本。比較反光、遮擋與相似零件的結果，說明是否值得採用模型。</p>
+      <p>每格填一列。統計整包結果時，同一批次、包裝編號與方法只計一次。</p>
+      <a href="vision-record.csv" download>下載逐格辨識紀錄範本（CSV） ↓</a></div>
+    </section>
+
     <section class="section" aria-labelledby="recH">
       <div class="sec-head">
         <p class="kicker">Blank Record Sheets</p>

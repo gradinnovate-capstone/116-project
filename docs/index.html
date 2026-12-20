@@ -29,7 +29,7 @@
       <h1 class="hero-title">Edge AI 機械臂</h1>
       <p class="hero-sub">116 學年度大學專題</p>
       <p class="badge">規劃中 · 課程設計階段</p>
-      <p class="lead">以 SO-101 桌上型機械臂為題的邊緣 AI 專題課程：從機構治具、感測電路、伺服控制到相機校正與任務整合，六人分工打造桌上抓放工作站。本站為課程地圖，目前尚在規劃階段，實作全程於指導教師監督下進行。</p>
+      <p class="lead">以 SO-101 桌上型機械臂為題的邊緣 AI 專題課程：從機構治具、感測電路、伺服控制到深度學習、AI 視覺辨識與任務整合，六人分工打造桌上抓放工作站。本站為課程地圖，目前尚在規劃階段，實作全程於指導教師監督下進行。</p>
       <div class="cta-row">
         <a class="btn primary" href="modules.html">進入技術實作</a>
         <a class="btn ghost" href="tests.html">查看驗收交接</a>
@@ -154,7 +154,7 @@
       <span class="p-node"><b>M1</b>機構</span><span class="p-arrow" aria-hidden="true">→</span>
       <span class="p-node"><b>M2</b>感測</span><span class="p-arrow" aria-hidden="true">→</span>
       <span class="p-node"><b>M3</b>控制</span><span class="p-arrow" aria-hidden="true">→</span>
-      <span class="p-node"><b>M4</b>視覺</span><span class="p-arrow" aria-hidden="true">→</span>
+      <span class="p-node"><b>M4</b>AI 視覺</span><span class="p-arrow" aria-hidden="true">→</span>
       <span class="p-node"><b>M5</b>整合</span><span class="p-arrow" aria-hidden="true">→</span>
       <span class="p-node"><b>M6</b>測試</span><span class="p-arrow" aria-hidden="true">→</span>
       <span class="p-node qa"><b>QA</b>驗收 · 獨立收尾</span>
@@ -180,8 +180,8 @@
       </a>
       <a class="card" href="modules.html#m4">
         <span class="code">M4 · VISION</span>
-        <h3>相機格位校正</h3>
-        <p>建立影像像素與平台格位的座標對應。</p>
+        <h3>相機校正與 AI 辨識</h3>
+        <p>校正料盤格位，用卷積神經網路辨識零件與空格。</p>
         <span class="go">查看模組 →</span>
       </a>
       <a class="card" href="modules.html#m5">
@@ -197,6 +197,12 @@
         <span class="go">查看模組 →</span>
       </a>
     </div>
+    <a class="accept" href="modules.html#ai">
+      <div><span class="a-code">M4 → M5 → M6 · EDGE AI</span>
+      <h3>深度學習實作｜這一格放對了嗎？</h3>
+      <p>從拍攝與標註開始，訓練輕量影像分類模型。在同一批料盤上比較傳統視覺與 AI，找出漏件、錯件和需要人工確認的情況。</p></div>
+      <span class="a-go">進入實作 →</span>
+    </a>
     <a class="accept" href="tests.html">
       <div>
         <span class="a-code">QA · ACCEPTANCE</span>

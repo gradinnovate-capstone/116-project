@@ -191,3 +191,7 @@ table.rec{width:100%;border-collapse:collapse;font-size:14px}
 @media(max-width:650px){.library article{grid-template-columns:1fr;padding:1rem}.nav-links{flex-wrap:wrap;justify-content:center}}
 @media(max-width:620px){html{scroll-padding-top:175px}}
 @media(max-width:960px){.hero-title{font-size:clamp(30px,9vw,52px)}}
+
+#ai .m-body > h3{margin:1.5em 0 .4em;color:var(--blue);font-size:1.1rem}
+#ai .m-body > p,#ai-test .m-retest p{margin:.55em 0;color:var(--ink-2);max-width:48em}
+#ai .chips{margin-top:1.3rem}

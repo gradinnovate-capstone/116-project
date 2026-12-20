@@ -24,10 +24,12 @@
 
 <main><div class="wrap library">
 <div class="page-head"><p class="kicker">Reading Room · SO-101</p><h1>論文與參考資料</h1>
-<p class="lead">先讀相機校正與測試設計，再依分工查閱工具文件。三篇延伸論文供比較方法，第一版以規則完成抓放即可。</p></div>
-<nav class="chips" aria-label="閱讀分類"><a class="chip" href="#papers">研究論文 05</a><a class="chip" href="#web">官方網站與開源文件 05</a><a class="chip" href="#local">專題文件 03</a></nav><h2 id="papers">研究論文</h2>
+<p class="lead">先讀相機校正與測試設計，再搭配 MobileNetV2 和 PyTorch 練習零件分類。三篇延伸論文供比較方法，第一版以規則完成抓放即可。</p></div>
+<nav class="chips" aria-label="閱讀分類"><a class="chip" href="#papers">研究論文 07</a><a class="chip" href="#web">官方網站與開源文件 07</a><a class="chip" href="#local">專題文件 03</a></nav><h2 id="papers">研究論文</h2>
 <article id="r0"><div><a class="chip" href="modules.html#m4">M4 實作 ↗</a></div>
 <div><small>Zhang · 2000</small><h3><a href="https://www.microsoft.com/en-us/research/publication/a-flexible-new-technique-for-camera-calibration/">A Flexible New Technique for Camera Calibration ↗</a></h3><p>從多個角度拍攝平面標靶，估計相機參數與鏡頭畸變。校正後另選幾個未參與估算的格位，量出桌面定位誤差。</p></div></article>
+<article id="cnn"><div><a class="chip" href="modules.html#ai">M4 實作 ↗</a></div><div><small>Sandler 等 · 2018</small><h3><a href="https://arxiv.org/abs/1801.04381">MobileNetV2: Inverted Residuals and Linear Bottlenecks ↗</a></h3><p>找出倒殘差結構與線性瓶頸，說明輕量化設計如何影響運算量，並在目標設備量測推論時間。</p></div></article>
+<article id="yolo"><div><a class="chip" href="modules.html#ai">M4 實作 ↗</a></div><div><small>Redmon 等 · 2016</small><h3><a href="https://arxiv.org/abs/1506.02640">You Only Look Once: Unified, Real-Time Object Detection ↗</a></h3><p>對照固定格位分類與整張圖偵測。若零件可任意擺放，除了類別還需要哪些位置標註？</p></div></article>
 <article id="r1"><div><a class="chip" href="modules.html#m6">M6 實作 ↗</a></div>
 <div><small>Calli 等 · 2015</small><h3><a href="https://arxiv.org/abs/1502.03143">Benchmarking in Manipulation Research: The YCB Object and Model Set and Benchmarking Protocols ↗</a></h3><p>看作者如何用共用物件和測試程序比較操作能力。為兩種配件包建立樣本編號、初始格位與判定規則，交由另一組重跑。</p></div></article>
 <article id="r2"><div><a class="chip" href="modules.html#m3">M3 實作 ↗</a></div>
@@ -36,6 +38,8 @@
 <div><small>Chi 等 · 2023 · 延伸</small><h3><a href="https://arxiv.org/abs/2303.04137">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗</a></h3><p>對照影像觀測與連續動作序列，列出從規則流程改成模仿學習時，還需要同步記錄哪些資料。</p></div></article>
 <article id="r4"><div><a class="chip" href="modules.html#m5">M5 實作 ↗</a></div>
 <div><small>Black 等 · 2024 · 延伸</small><h3><a href="https://arxiv.org/abs/2410.24164">π₀: A Vision-Language-Action Flow Model for General Robot Control ↗</a></h3><p>比較模型如何使用文字、影像與機器人狀態。畫出本專題的指令邊界，標明哪些檢查與停機行為必須獨立保留。</p></div></article><h2 id="web">官方網站與開源文件</h2>
+<article id="torch"><div><a class="chip" href="modules.html#ai">M4 實作 ↗</a></div><div><small>PyTorch · 官方教學</small><h3><a href="https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html">Transfer Learning for Computer Vision Tutorial ↗</a></h3><p>將範例改為零件與空格分類，比較凍結特徵層與微調的驗證結果。</p></div></article>
+<article id="onnx"><div><a class="chip" href="modules.html#ai">M4 實作 ↗</a></div><div><small>ONNX Runtime · Python</small><h3><a href="https://onnxruntime.ai/docs/get-started/with-python.html">Python 推論入門 ↗</a></h3><p>讀取匯出的模型，核對輸入張量形狀與分類結果，再比較延遲。</p></div></article>
 <article id="r5"><div><a class="chip" href="modules.html#m1">M1 實作 ↗</a></div>
 <div><small>TheRobotStudio · 開源專案</small><h3><a href="https://github.com/TheRobotStudio/SO-ARM100">SO-ARM100 / SO-101 機構檔案 ↗</a></h3><p>先找到 SO-101 從臂對應的版本，對照底座及夾爪安裝位置。提交改件時記錄來源版本、授權、孔距與試裝差異。</p></div></article>
 <article id="r6"><div><a class="chip" href="modules.html#m2">M2 實作 ↗</a></div>

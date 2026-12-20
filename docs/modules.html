@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>技術實作｜Edge AI 機械臂課程地圖</title>
-<meta name="description" content="六個技術模組：機構治具 CAD、自製低壓感測 PCB 與 ESP32、伺服控制、相機格位校正、規則任務整合、測試交接，每個模組含練習、交付與第三人複測問題。">
+<meta name="description" content="六個技術模組：機構治具 CAD、自製低壓感測 PCB 與 ESP32、伺服控制、相機校正與 AI 辨識、規則任務整合、測試交接，每個模組含練習、交付與第三人複測問題。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -33,7 +33,8 @@
       <a class="chip" href="#m1"><b>M1</b>機構治具 CAD</a>
       <a class="chip" href="#m2"><b>M2</b>感測 PCB 與 ESP32</a>
       <a class="chip" href="#m3"><b>M3</b>伺服控制</a>
-      <a class="chip" href="#m4"><b>M4</b>相機格位校正</a>
+      <a class="chip" href="#m4"><b>M4</b>相機校正與 AI 辨識</a>
+      <a class="chip" href="#ai">深度學習實作</a>
       <a class="chip" href="#m5"><b>M5</b>規則任務整合</a>
       <a class="chip" href="#m6"><b>M6</b>測試交接</a>
       <a class="chip" href="tests.html"><b>QA</b>驗收交接</a>
@@ -136,7 +137,7 @@
     <section class="module" id="m4" aria-labelledby="m4h">
       <div class="m-side"><span class="m-code">M4</span><span class="m-role">視覺</span></div>
       <div class="m-body">
-        <h2 id="m4h">相機格位校正</h2>
+        <h2 id="m4h">相機校正與 AI 辨識</h2>
         <p class="m-loc">建立相機影像與平台格位的座標對應，讓「看到的」能穩定對應到「格位編號」。</p>
         <div class="m-cols">
           <div class="m-box">
@@ -164,6 +165,25 @@
     <p class="reading"><a href="references.html#r0">M4 對應閱讀與練習 →</a></p>
     </section>
 
+    <section class="module" id="ai" aria-labelledby="aih">
+      <div class="m-side"><span class="m-code">M4</span><span class="m-role">深度學習</span></div>
+      <div class="m-body">
+        <h2 id="aih">用卷積神經網路辨識料盤零件</h2>
+        <p class="m-loc">相機校正回答「在哪一格」，分類模型回答「格內是什麼」。例如 A1 預期放螺帽，辨識成墊片就標記錯件，空格則標記漏件。零件名稱僅為教學示例。</p>
+        <h3>01　建立比較基準</h3>
+        <p>依校正結果裁切每個格位，先用輪廓面積或模板比對判讀。記下反光、旋轉與陰影造成的錯誤。若工件位置不固定，再延伸到 YOLO 物件偵測，標註類別與外框。</p>
+        <h3>02　建立影像資料集</h3>
+        <p>拍攝兩種配件包，涵蓋不同光線、角度和批次。每格標註實際零件類別或空格，另存預期品項。依拍攝批次分訓練、驗證、測試集，同一次連拍不可跨集合。只對訓練集做亮度與旋轉增強。</p>
+        <h3>03　訓練與診斷</h3>
+        <p>用 PyTorch 載入預訓練 MobileNetV2，先凍結特徵層，替換分類層。觀察卷積如何提取局部特徵，用交叉熵計算分類損失，透過反向傳播更新權重。再解凍末段微調，比較兩次訓練的驗證曲線。</p>
+        <p>若訓練損失下降、驗證損失上升，先檢查過擬合與背景偏差。用驗證集選模型及低信心門檻，保留測試集做最後比較。</p>
+        <h3>04　在設備上推論</h3>
+        <p>先在現有電腦推論，再選做 ONNX Runtime 部署。以相同影像核對前處理、類別順序與輸出差異，量測從取像到判定的時間。ESP32 負責夾爪感測。</p>
+        <div class="m-retest"><h3>交付與複測</h3><p>交付資料切分清單、標註規則、訓練設定、權重來源與授權、學習曲線及推論程式。請同學換一批樣品，重跑並解釋一個誤判案例。</p></div>
+        <nav class="chips"><a class="chip" href="references.html#cnn">模型論文</a><a class="chip" href="references.html#torch">訓練教學</a><a class="chip" href="tests.html#ai-test">比較方法</a></nav>
+      </div>
+    </section>
+
     <section class="module" id="m5" aria-labelledby="m5h">
       <div class="m-side"><span class="m-code">M5</span><span class="m-role">整合</span></div>
       <div class="m-body">
@@ -178,7 +198,7 @@
             <h3>練習 <span class="en">Exercises</span></h3>
             <ul>
               <li>繪製任務狀態流程圖。</li>
-              <li>依標準流程實作：辨識後抓取，經夾爪感測確認有料，再執行放置。</li>
+              <li>接收格位、類別、信心分數與時間戳。低信心、逾時或與清單不符時暫停並提示人工檢查。模型不直接控制馬達。依標準流程實作：辨識後抓取，經夾爪感測確認有料，再執行放置。</li>
               <li>定義異常處理規則：缺件、錯件、斷線即停且不自動重啟。</li>
               <li>實作手動與自動模式切換。</li>
             </ul>
