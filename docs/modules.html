@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>技術實作｜Edge AI 機械臂課程地圖</title>
-<meta name="description" content="六個技術模組：機構治具 CAD、自製低壓感測 PCB 與 ESP32、伺服控制、相機校正與 AI 辨識、規則任務整合、測試交接，每個模組含學習目標、閱讀順序、實作練習與驗收條件。">
+<meta name="description" content="六個技術模組：治具設計與 CAD 製圖、自製低壓感測 PCB 與 ESP32、伺服控制、相機校正與 AI 辨識、任務流程整合、測試與交接，每個模組含學習目標、閱讀順序、實作練習與驗收條件。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
       <ul class="nav-links">
         <li><a href="index.html">課程地圖</a></li>
         <li><a href="modules.html" aria-current="page">技術實作</a></li>
-        <li><a href="tests.html">驗收交接</a></li>
+        <li><a href="tests.html">驗收與交接</a></li>
         <li><a href="references.html">論文與資源</a></li>
       </ul>
     </nav>
@@ -27,25 +27,25 @@
     <div class="page-head">
       <p class="kicker">Modules · Technical Build</p>
       <h1>技術實作</h1>
-      <p class="lead">依分工選擇模組，按編號開啟原文，再用交付資料接受同學複測。延伸閱讀可選做。以下為建議驗收條件，試次、容許誤差與通過門檻由師生在測試前確認。</p>
+      <p class="lead">各模組提供建議的閱讀順序與實作步驟。完成練習後，可依驗收條件檢查成果，再由另一位組員依照文件複測。測試前先訂定測試次數、容許誤差與通過標準。</p>
     </div>
     <nav class="chips" aria-label="模組快速導覽">
-      <a class="chip" href="#m1"><b>M1</b>機構治具 CAD</a>
+      <a class="chip" href="#m1"><b>M1</b>治具設計與 CAD 製圖</a>
       <a class="chip" href="#m2"><b>M2</b>感測 PCB 與 ESP32</a>
       <a class="chip" href="#m3"><b>M3</b>伺服控制</a>
       <a class="chip" href="#m4"><b>M4</b>相機校正與 AI 辨識</a>
       <a class="chip" href="#ai">深度學習實作</a>
-      <a class="chip" href="#m5"><b>M5</b>規則任務整合</a>
-      <a class="chip" href="#m6"><b>M6</b>測試交接</a>
-      <a class="chip" href="tests.html"><b>QA</b>驗收交接</a>
+      <a class="chip" href="#m5"><b>M5</b>任務流程整合</a>
+      <a class="chip" href="#m6"><b>M6</b>測試與交接</a>
+      <a class="chip" href="tests.html"><b>QA</b>驗收與交接</a>
     </nav>
 
     <section class="module" id="m1" aria-labelledby="m1h">
       <div class="m-side"><span class="m-code">M1</span><span class="m-role">機構</span></div>
       <div class="m-body">
-        <h2 id="m1h">機構治具 CAD</h2>
+        <h2 id="m1h">治具設計與 CAD 製圖</h2>
         <h3 class="unit-label">學習目標</h3>
-        <p class="m-loc">繪製 SO-101 桌上抓放所需的夾爪治具與格位載板，把「抓得起、放得準」的工作區先在圖面上定義清楚。</p>
+        <p class="m-loc">依照零件尺寸與夾爪的開合範圍設計治具。在載板圖面上標示各格的位置，確認機械臂能順利抓取和放置零件。</p>
         <h3 class="unit-label">閱讀順序</h3>
         <ol class="syllabus">
           <li><small>專題文件</small><a href="https://github.com/gradinnovate-capstone/116-project/blob/main/docs/proposal-mapping.md">提案對照</a><p>從九項提案找出共用的定位與抓放需求。</p></li>
@@ -75,8 +75,8 @@
 
         <div class="criteria"><h3>驗收條件</h3><ul><li>原型可依圖面安裝，A1、B1 與配置圖一致，走線不干涉活動範圍。</li><li>列出改版前後的設計值、實測值與偏差，依事先確認的公差判定並記錄修正。</li></ul></div>
         <div class="m-retest">
-          <h3>第三人複測問題</h3>
-          <p>複測者僅依 CAD 圖與組裝說明，能否正確安裝治具並指出 A1、B1 格位位置？</p>
+          <h3>複測步驟</h3>
+          <p>依照 CAD 圖與組裝說明安裝治具，再核對 A1 和 B1 的位置是否與圖面一致。</p>
         </div>
       </div>
     </section>
@@ -86,7 +86,7 @@
       <div class="m-body">
         <h2 id="m2h">自製低壓感測 PCB 與 ESP32</h2>
         <h3 class="unit-label">學習目標</h3>
-        <p class="m-loc">設計低壓感測電路與 ESP32 控制板，為夾爪建立有料／無料／異常三種狀態判別，作為抓放流程的確認依據；感測結果僅供流程判斷，不作為安全互鎖，安全停止仍由監督與斷線即停規則把關。</p>
+        <p class="m-loc">設計低壓感測電路，利用 ESP32 判斷夾爪是否夾住零件。當感測訊號異常時，系統應暫停動作並顯示原因。感測訊號不能取代硬體安全互鎖裝置。</p>
         <h3 class="unit-label">閱讀順序</h3>
         <ol class="syllabus">
           <li><small>Espressif · ESP-IDF</small><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html">ESP32 GPIO & RTC GPIO ↗</a><p>先核對板型與輸入腳位限制，列出每個感測訊號的用途。</p></li>
@@ -99,8 +99,8 @@
             <ul>
               <li>於麵包板搭建低壓感測電路，確認電源與接地安全。</li>
               <li>繪製 PCB 佈局、送製並完成焊接。</li>
-              <li>撰寫 ESP32 韌體，讀取感測值並區分有料／無料／異常，透過序列埠或 Wi-Fi 回報。</li>
-              <li>依核准流程測試感測異常，對照原始讀值、狀態碼與主機回報。</li>
+              <li>撰寫 ESP32 韌體，讀取感測值並區分「已夾住零件」、「未夾住零件」及「感測異常」，透過序列埠或 Wi-Fi 回報。</li>
+              <li>依照測試計畫模擬感測訊號異常，對照原始讀值、狀態碼與主機回報。</li>
             </ul>
           </div>
           <div class="m-box">
@@ -109,15 +109,15 @@
               <li>電路圖與 PCB 設計檔。</li>
               <li>焊接完成的感測板。</li>
               <li>韌體原始碼與接線圖。</li>
-              <li>有料／無料／異常三種狀態的判別說明與測試紀錄（空白待測）。</li>
+              <li>「已夾住零件」、「未夾住零件」及「感測異常」三種狀態的判別說明與測試紀錄（空白待測）。</li>
             </ul>
           </div>
         </div>
 
-        <div class="criteria"><h3>驗收條件</h3><ul><li>核對原理圖與佈線檢查結果，測試點能對回接線圖。</li><li>有料、無料與異常各有輸入及回報紀錄。無法判別時回報異常，整合端不得當成抓取成功。</li></ul></div>
+        <div class="criteria"><h3>驗收條件</h3><ul><li>核對原理圖與佈線檢查結果，確認接線圖已標示各測試點。</li><li>分別記錄夾住零件、未夾住零件及感測異常時的輸入訊號與系統回報。無法判別時回報異常，整合端不得當成抓取成功。</li></ul></div>
         <div class="m-retest">
-          <h3>第三人複測問題</h3>
-          <p>複測者僅依接線圖重新接線後，依序呈現有料、無料與感測異常，ESP32 是否都能回報正確狀態？</p>
+          <h3>複測步驟</h3>
+          <p>依接線圖核對線路。分別測試夾住零件、未夾住零件及感測異常三種情況，逐一比對 ESP32 的回報與實際狀態。</p>
         </div>
       </div>
     </section>
@@ -130,7 +130,7 @@
         <p class="m-loc">驅動 SO-101 各關節伺服，完成平穩、可重複的點對點運動，為抓放動作建立可靠的運動基礎。</p>
         <h3 class="unit-label">閱讀順序</h3>
         <ol class="syllabus">
-          <li><small>Hugging Face · LeRobot</small><a href="https://huggingface.co/docs/lerobot/so101">SO-101 組裝與校正 ↗</a><p>讀從臂設定與校正，整理馬達編號、方向與原點。</p></li>
+          <li><small>Hugging Face · LeRobot</small><a href="https://huggingface.co/docs/lerobot/so101">SO-101 組裝與校正 ↗</a><p>閱讀從臂設定與校正說明，整理馬達編號、方向與原點。</p></li>
           <li><small>專題文件</small><a href="https://github.com/gradinnovate-capstone/116-project/blob/main/docs/technical-elements.md">技術盤點與驗收</a><p>先確認手動測試順序、工作範圍與停止條件。</p></li>
           <li><small>Zhao 等 · 2023 · 延伸</small><a href="https://arxiv.org/abs/2304.13705">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗</a><p>延伸｜讀 ACT 的動作分段方法，標出單臂流程中須等待感測回報的位置。</p></li>
         </ol>
@@ -140,8 +140,8 @@
             <ul>
               <li>單軸角度控制與行程極限校正。</li>
               <li>定義抓取、搬移、放置的關鍵點姿態，做多軸協調。</li>
-              <li>調整速度與緩衝曲線，避免甩件或撞擊。</li>
-              <li>依老師核准的程序驗證停止、斷線與復線行為，保存時間紀錄。</li>
+              <li>調整移動速度與加減速設定，避免零件掉落或機械臂碰撞。</li>
+              <li>測試手動停機、通訊中斷與重新連線三種情況，分別記錄發生時間和機械臂的反應。</li>
             </ul>
           </div>
           <div class="m-box">
@@ -154,10 +154,10 @@
           </div>
         </div>
 
-        <div class="criteria"><h3>驗收條件</h3><ul><li>在老師監督下，從原點完成固定格位抓放，記錄目標姿態和實際落點，確認無碰撞或甩件。</li><li>提供停機、斷線及復線紀錄。復線後須等人工確認才能重新啟動。</li></ul></div>
+        <div class="criteria"><h3>驗收條件</h3><ul><li>確認活動範圍內沒有障礙物後，讓機械臂從原點移至指定格位，抓取並放置零件。記錄預定位置與實際落點，確認過程中沒有碰撞或零件掉落。</li><li>提供停機、斷線及重新連線紀錄。重新連線後須等人工確認才能重新啟動。</li></ul></div>
         <div class="m-retest">
-          <h3>第三人複測問題</h3>
-          <p>複測者載入關鍵點姿態表後，能否重現相同的點對點動作，且過程無撞擊或甩件？</p>
+          <h3>複測步驟</h3>
+          <p>載入關鍵位置的關節角度設定，重複執行相同動作。比較每次的落點，記錄是否發生碰撞或零件掉落。</p>
         </div>
       </div>
     </section>
@@ -167,7 +167,7 @@
       <div class="m-body">
         <h2 id="m4h">相機校正與 AI 辨識</h2>
         <h3 class="unit-label">學習目標</h3>
-        <p class="m-loc">建立相機影像與平台格位的座標對應，讓「看到的」能穩定對應到「格位編號」。能區分空格、正確零件與錯件，並解釋模型誤判。</p>
+        <p class="m-loc">將影像中的像素座標換算成料盤上的位置。依照配件清單判斷各格的零件是否正確，並分析漏件或錯件未被辨識的原因。</p>
         <h3 class="unit-label">閱讀順序</h3>
         <ol class="syllabus">
           <li><small>Zhang · 2000</small><a href="https://www.microsoft.com/en-us/research/publication/a-flexible-new-technique-for-camera-calibration/">A Flexible New Technique for Camera Calibration ↗</a><p>理解用多個角度的標靶估計相機參數的原因。</p></li>
@@ -183,7 +183,7 @@
             <ul>
               <li>固定相機支架與拍攝角度，確認視野涵蓋全部格位。</li>
               <li>以棋盤格或標記點進行校正。</li>
-              <li>撰寫像素座標轉格位編號的轉換，並抽點驗證。</li>
+              <li>撰寫像素座標與格位編號的轉換程式，再選取數個格位驗證轉換結果。</li>
               <li>完成下方 CNN 練習，用同一批影像比較傳統視覺與模型。</li>
             </ul>
           </div>
@@ -197,24 +197,24 @@
           </div>
         </div>
         <div id="ai"><h3>深度學習實作｜用卷積神經網路辨識料盤零件</h3><div class="m-body">
-        <p class="m-loc">相機校正回答「在哪一格」，分類模型回答「格內是什麼」。例如 A1 預期放螺帽，辨識成墊片就標記錯件，空格則標記漏件。零件名稱僅為教學示例。</p>
+        <p class="m-loc">相機校正用來找出各格的位置，分類模型則用來判斷格內的物品。例如，配件清單指定 A1 格應放螺帽。如果模型辨識出墊片，系統就標記為錯件。如果該格是空的，則標記為漏件。</p>
         <h3>01　建立比較基準</h3>
         <p>依校正結果裁切每個格位，先用輪廓面積或模板比對判讀。記下反光、旋轉與陰影造成的錯誤。若工件位置不固定，再延伸到 YOLO 物件偵測，標註類別與外框。</p>
         <h3>02　建立影像資料集</h3>
         <p>拍攝兩種配件包，涵蓋不同光線、角度和批次。每格標註實際零件類別或空格，另存預期品項。依拍攝批次分訓練、驗證、測試集，同一次連拍不可跨集合。只對訓練集做亮度與旋轉增強。</p>
         <h3>03　訓練與診斷</h3>
         <p>用 PyTorch 載入預訓練 MobileNetV2，先凍結特徵層，替換分類層。觀察卷積如何提取局部特徵，用交叉熵計算分類損失，透過反向傳播更新權重。再解凍末段微調，比較兩次訓練的驗證曲線。</p>
-        <p>若訓練損失下降、驗證損失上升，先檢查過擬合與背景偏差。用驗證集選模型及低信心門檻，保留測試集做最後比較。</p>
+        <p>若訓練損失下降、驗證損失上升，先檢查過擬合與背景偏差。用驗證集選模型及信心分數門檻，保留測試集做最後比較。</p>
         <h3>04　在設備上推論</h3>
         <p>先在現有電腦推論，再選做 ONNX Runtime 部署。以相同影像核對前處理、類別順序與輸出差異，量測從取像到判定的時間。ESP32 負責夾爪感測。</p>
-        <div class="m-retest"><h3>交付與複測</h3><p>交付資料切分清單、標註規則、訓練設定、權重來源與授權、學習曲線及推論程式。請同學換一批樣品，重跑並解釋一個誤判案例。</p></div>
+        <div class="m-retest"><h3>交付與複測</h3><p>交付資料切分清單、標註規則、訓練設定、權重來源與授權、學習曲線及推論程式。由另一位組員使用不同批次的樣品重新測試，選出一個誤判案例並分析原因。</p></div>
         <nav class="chips"><a class="chip" href="references.html#cnn">模型論文</a><a class="chip" href="references.html#torch">訓練教學</a><a class="chip" href="tests.html#ai-test">比較方法</a></nav>
       </div>
     </div>
-        <div class="criteria"><h3>驗收條件</h3><ul><li>以未參與校正的格位驗證座標，列出預期格位、判定與毫米誤差，依事先約定的容許值判讀。</li><li>課程實作需能重現資料切分，在同一批保留影像比較基準與 CNN，附混淆矩陣、延遲及誤判分析。模型上機與準確率不列入第一版硬體驗收門檻。</li></ul></div>
+        <div class="criteria"><h3>驗收條件</h3><ul><li>選擇校正時未使用的格位，記錄實際格位與辨識結果。以毫米為單位計算位置誤差，並與預先設定的容許值比較。</li><li>保留訓練集、驗證集與測試集的影像清單。使用同一組測試影像，比較傳統影像處理與卷積神經網路的辨識結果，並附上混淆矩陣、推論時間與誤判分析。第一版硬體驗收不要求在設備上部署模型，也不設定模型準確率門檻。</li></ul></div>
         <div class="m-retest">
-          <h3>第三人複測問題</h3>
-          <p>複測者依校正流程文件重跑校正後，同一方塊的格位判定是否與原校正記錄一致？</p>
+          <h3>複測步驟</h3>
+          <p>依照文件重新校正相機，再將方塊放回原來的位置，比較兩次辨識出的格位編號。</p>
         </div>
       </div>
     </section>
@@ -224,12 +224,12 @@
     <section class="module" id="m5" aria-labelledby="m5h">
       <div class="m-side"><span class="m-code">M5</span><span class="m-role">整合</span></div>
       <div class="m-body">
-        <h2 id="m5h">規則任務整合</h2>
+        <h2 id="m5h">任務流程整合</h2>
         <h3 class="unit-label">學習目標</h3>
-        <p class="m-loc">以規則式邏輯整合感測、控制與視覺，依「辨識→抓取→確認有料→放置」的標準流程完成抓放；夾爪感測確認有料後才放置，無料或異常即停止並回報。</p>
-        <p class="flow m-flow" aria-label="標準抓放流程：辨識、抓取、確認有料、放置">
+        <p class="m-loc">根據相機辨識結果和夾爪感測訊號，決定機械臂下一步的動作。如果沒有夾住零件，或感測訊號異常，系統應立即停止並顯示原因。</p>
+        <p class="flow m-flow" aria-label="標準抓放流程：辨識、抓取、確認夾持狀態、放置">
           <span class="f-label">標準抓放流程</span>
-          <span class="f-step">辨識</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">抓取</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">確認有料</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">放置</span>
+          <span class="f-step">辨識</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">抓取</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">確認夾持狀態</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">放置</span>
         </p>
         <h3 class="unit-label">閱讀順序</h3>
         <ol class="syllabus">
@@ -243,7 +243,7 @@
             <h3>實作練習 <span class="en">Exercises</span></h3>
             <ul>
               <li>繪製任務狀態流程圖。</li>
-              <li>接收格位、類別、信心分數與時間戳。低信心、逾時或與清單不符時暫停並提示人工檢查。模型不直接控制馬達。依標準流程實作：辨識後抓取，經夾爪感測確認有料，再執行放置。</li>
+              <li>讀取格位、零件類別、模型的信心分數與影像拍攝時間。若分數低於門檻、資料逾時或零件不符清單，系統應暫停並提示操作人員檢查。由控制程式確認條件符合後再下達馬達指令。</li>
               <li>定義異常處理規則：缺件、錯件、斷線即停且不自動重啟。</li>
               <li>實作手動與自動模式切換。</li>
               <li>以模擬輸入重播異常情境，對照預期與實際指令。</li>
@@ -259,10 +259,10 @@
           </div>
         </div>
 
-        <div class="criteria"><h3>驗收條件</h3><ul><li>成功日誌須依序出現辨識、抓取、有料確認與放置，能追溯到格位和指令。</li><li>重播低信心、錯件、感測異常與逾時情境。系統提示原因並暫停，未確認有料前不得放置，復線不自動續跑。</li></ul></div>
+        <div class="criteria"><h3>驗收條件</h3><ul><li>執行紀錄應依序列出辨識、抓取、確認夾持及放置的時間，並註明格位與控制指令。</li><li>分別模擬信心分數過低、零件錯誤、感測異常與通訊逾時。確認系統會暫停並顯示原因。重新連線後，機械臂應保持停止狀態，直到操作人員重新啟動。</li></ul></div>
         <div class="m-retest">
-          <h3>第三人複測問題</h3>
-          <p>複測者分別投入缺件與錯件情境，流程是否都在放置前停止且不自動重啟？</p>
+          <h3>複測步驟</h3>
+          <p>分別使用缺少零件及裝錯零件的配件包進行測試。確認系統在放置前停止，並持續等待人工確認。</p>
         </div>
       </div>
     </section>
@@ -270,7 +270,7 @@
     <section class="module" id="m6" aria-labelledby="m6h">
       <div class="m-side"><span class="m-code">M6</span><span class="m-role">測試</span></div>
       <div class="m-body">
-        <h2 id="m6h">測試交接</h2>
+        <h2 id="m6h">測試與交接</h2>
         <h3 class="unit-label">學習目標</h3>
         <p class="m-loc">規劃驗收測試與文件交接，確保成果可被第三人重現，並能延續至下一階段或下一屆。</p>
         <h3 class="unit-label">閱讀順序</h3>
@@ -278,14 +278,14 @@
           <li><small>Calli 等 · 2015</small><a href="https://arxiv.org/abs/1502.03143">Benchmarking in Manipulation Research: The YCB Object and Model Set and Benchmarking Protocols ↗</a><p>先讀測試程序設計，列出第三人重現時要固定的條件。</p></li>
           <li><small>專題文件</small><a href="tests.html#recH">判讀與耗時記錄表</a><p>把情境、判定、耗時與人工介入逐一對應到記錄欄位。</p></li>
           <li><small>專題文件</small><a href="module-handoff-template.md" download>交接清單下載 ↓</a><p>下載範本，核對版本、授權、測試步驟與限制。</p></li>
-          <li><small>Hugging Face · LeRobot</small><a href="https://huggingface.co/docs/lerobot/so101">SO-101 組裝與校正 ↗</a><p>用官方校正步驟檢查交接包是否遺漏設備設定。</p></li>
+          <li><small>Hugging Face · LeRobot</small><a href="https://huggingface.co/docs/lerobot/so101">SO-101 組裝與校正 ↗</a><p>用官方校正步驟檢查交接文件與檔案是否遺漏設備設定。</p></li>
         </ol>
         <div class="m-cols">
           <div class="m-box">
             <h3>實作練習 <span class="en">Exercises</span></h3>
             <ul>
               <li>撰寫測試步驟與空白記錄表。</li>
-              <li>安排第三人複測動線與環境。</li>
+              <li>安排交叉測試動線與環境。</li>
               <li>整理接線、程式與已知問題清單。</li>
               <li>填寫兩種配件包的六種情境，分開統計辨識與抓放失敗。</li>
             </ul>
@@ -293,7 +293,7 @@
           <div class="m-box">
             <h3>交付 <span class="en">Deliverables</span></h3>
             <ul>
-              <li>驗收計畫（見<a href="tests.html">驗收交接</a>頁）。</li>
+              <li>驗收計畫（見<a href="tests.html">驗收與交接</a>頁）。</li>
               <li>完整交接清單。</li>
               <li>問題紀錄與後續建議。</li>
               <li>各模組交接清單（<a href="module-handoff-template.md" download>下載範本</a>）。</li>
@@ -301,10 +301,10 @@
           </div>
         </div>
 
-        <div class="criteria"><h3>驗收條件</h3><ul><li>兩種配件包各有正確、漏件與錯件紀錄。三種流程使用同批樣品，能從原始資料重算耗時、錯包漏判和良品誤報。</li><li>未參與製作的人依交接包重跑一項測試，保留版本、結果、差異和待修項目。</li></ul></div>
+        <div class="criteria"><h3>驗收條件</h3><ul><li>每種配件包都要保留內容正確、缺少零件和裝錯零件的測試紀錄。三種作業方式使用同一批樣品。複測人員應能依原始紀錄重新計算作業時間、漏判次數和誤報次數。</li><li>未參與製作的人依交接文件與檔案重新執行一項測試，保留版本、結果、差異和待修項目。</li></ul></div>
         <div class="m-retest">
-          <h3>第三人複測問題</h3>
-          <p>第三人僅持交接清單與範本，能否找齊全部交付檔案並指出各檔的版本？</p>
+          <h3>複測步驟</h3>
+          <p>依照交接清單找出各項檔案，核對版本，並記錄缺少的資料或無法完成的步驟。</p>
         </div>
       </div>
     </section>
@@ -314,7 +314,7 @@
 <footer class="site-foot">
   <div class="wrap foot-row">
     <span>EDGE-AI ROBOT ARM · 116 學年度大學專題</span>
-    <span>STATUS: 規劃中 · 尚無實測數據</span>
+    <span>專題進度：規劃中</span>
     <a href="https://github.com/gradinnovate-capstone/116-project" target="_blank" rel="noopener">專案文件 · GitHub</a>
   </div>
 </footer>

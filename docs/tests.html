@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>驗收交接｜Edge AI 機械臂課程地圖</title>
-<meta name="description" content="四階段驗收：手動抓放與斷線停止、兩種配件包判讀、三種方式耗時與誤判比較、第三人複測；附空白記錄表、交接範本下載與交接清單。">
+<title>驗收與交接｜Edge AI 機械臂課程地圖</title>
+<meta name="description" content="四階段驗收：手動抓放與斷線停止、兩種配件包判讀、三種方式耗時與誤判比較、交叉測試；附空白記錄表、交接範本下載與交接清單。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
       <ul class="nav-links">
         <li><a href="index.html">課程地圖</a></li>
         <li><a href="modules.html">技術實作</a></li>
-        <li><a href="tests.html" aria-current="page">驗收交接</a></li>
+        <li><a href="tests.html" aria-current="page">驗收與交接</a></li>
         <li><a href="references.html">論文與資源</a></li>
       </ul>
     </nav>
@@ -26,8 +26,8 @@
   <div class="wrap">
     <div class="page-head">
       <p class="kicker">Acceptance &amp; Handover</p>
-      <h1>驗收交接</h1>
-      <p class="lead">驗收分四個階段，依序進行、逐關記錄；全部通過後依交接清單完成文件與實物移交。本頁所有表格目前為空白規劃，專案尚無實測數據，各項判定門檻尚未訂定。</p>
+      <h1>驗收與交接</h1>
+      <p class="lead">先測試機械臂的基本動作，再檢查相機辨識結果，接著比較三種作業方式。最後由未參與該模組開發的人員依照文件複測。</p>
     </div>
 
     <div class="notice">
@@ -35,7 +35,7 @@
         <path d="M12 3L22 20H2L12 3Z" stroke-linejoin="round"/>
         <path d="M12 9v5"/><circle cx="12" cy="17" r="0.5" fill="#0067C5"/>
       </svg>
-      <p><strong>監督下操作：</strong>所有操作須於指導教師監督下進行。通訊斷線時手臂必須<strong>立即停止且不自動重啟</strong>，重新啟動一律由人員手動執行。夾爪低壓感測（有料／無料／異常）僅供流程確認，<strong>非安全互鎖</strong>。LLM（大型語言模型）輔助列為<strong>選做</strong>，不影響驗收結果。</p>
+      <p><strong>操作前檢查</strong>　確認工作區內沒有障礙物，並確認停機裝置可正常運作。通訊中斷時，機械臂應立即停止。重新連線後，須由操作人員確認狀態並手動啟動。夾爪感測器只用來確認是否夾住零件，不能取代硬體安全互鎖裝置。</p>
     </div>
 
     <section class="section" aria-labelledby="flowH">
@@ -48,15 +48,15 @@
           <span class="s-code">STAGE 1</span>
           <div>
             <h3>手動抓放與斷線停止</h3>
-            <p>先以手動模式完成一次完整抓放，確認動作平穩；接著於運行中斷開通訊，觀察手臂是否立即停止。</p>
-            <span class="pass"><strong>建議驗收條件：</strong>抓放成功、斷線即停、不自動重啟，需人工手動復歸。</span>
+            <p>先以手動模式完成一次抓取與放置，確認動作平穩。再依設備的測試程序模擬通訊中斷，記錄機械臂停止的時間。</p>
+            <span class="pass"><strong>建議驗收條件：</strong>機械臂能完成抓放，並在通訊中斷時立即停止。重新連線後，機械臂須等候操作人員手動啟動。</span>
           </div>
         </li>
         <li class="step">
           <span class="s-code">STAGE 2</span>
           <div>
             <h3>相機判讀測試</h3>
-            <p>準備配件包 A、B 兩種預先配置包，各以正確、漏件、錯件三種情形投入，逐次比對相機判定與實際內容，記錄於下方配件包判讀表。</p>
+            <p>準備 A、B 兩種配件包。每種配件包都要測試三種情況，分別是內容正確、缺少零件和裝錯零件。逐次記錄相機的判讀結果，並與實際內容比對。</p>
             <span class="pass"><strong>建議驗收條件：</strong>六種情形（2 種配件包 × 3 種情形）的判定皆與實際一致。</span>
           </div>
         </li>
@@ -64,16 +64,16 @@
           <span class="s-code">STAGE 3</span>
           <div>
             <h3>耗時與誤判比較</h3>
-            <p>於相同方塊與格位條件下，分別以「人工」「相機治具」「相機手臂」三種方式操作，記錄平均單次耗時、錯包漏判、良品誤報、換料與人工介入次數，填入下方比較表。</p>
-            <span class="pass"><strong>記錄重點：</strong>三種方式各測多次；各項判定門檻尚未訂定，驗收前由指導教師與團隊共同確認。</span>
+            <p>使用同一批零件和相同的格位配置，比較人工檢查、相機搭配治具、相機搭配機械臂三種方式。記錄每次作業的時間、漏判和誤報的次數，以及換料和人工介入的次數。</p>
+            <span class="pass"><strong>記錄重點：</strong>三種方式採用相同的測試次數和計時方式，分別計算平均作業時間。</span>
           </div>
         </li>
         <li class="step">
           <span class="s-code">STAGE 4</span>
           <div>
-            <h3>第三人複測</h3>
-            <p>由未參與實作的第三人，僅依交接文件重跑上述流程，確認文件可獨立重現結果。</p>
-            <span class="pass"><strong>建議驗收條件：</strong>第三人依文件即可完成操作，不需額外口頭補充。</span>
+            <h3>交叉測試</h3>
+            <p>由未參與實作的第三人，僅依交接文件重新執行上述流程，確認文件可獨立重現結果。</p>
+            <span class="pass"><strong>建議驗收條件：</strong>第三人依照文件即可完成操作，不需額外口頭補充。</span>
           </div>
         </li>
       </ol>
@@ -81,13 +81,13 @@
 
     <section class="section" id="ai-test">
       <div class="sec-head"><p class="kicker">M4 × M6 · Vision benchmark</p>
-      <h2>傳統視覺與深度學習，哪一種較少漏判？</h2>
+      <h2>比較傳統影像處理與深度學習的辨識結果</h2>
       <p>兩種方法重播同一批保留影像。先離線比較，避免把抓取失敗算成辨識失敗。這項練習不新增第一版驗收門檻。</p></div>
       <div class="m-retest">
-      <h3>逐格看分類，逐包看風險</h3>
+      <h3>格位分類與整包判定</h3>
       <p>按實際類別和預測類別製作混淆矩陣，另列待確認。每類記錄精確率（判為這一類中有多少正確）與召回率（實際屬於這一類中有多少被找出）。分母為零時標示不適用。</p>
       <p>錯包漏判率＝被放行的異常包數 ÷ 全部異常包數。良品誤報率＝被判異常的良品包數 ÷ 全部良品包數。待確認不得放行，另報人工複核比例，避免靠大量拒判降低表面錯誤率。</p>
-      <p>在同一設備回報端到端延遲中位數與第 95 百分位數，附樣本數、設備及模型版本。比較反光、遮擋與相似零件的結果，說明是否值得採用模型。</p>
+      <p>在同一台設備上量測從取像到完成判讀所需的時間。列出中位數與第 95 百分位數，並註明樣本數、設備型號與模型版本。比較反光、遮擋與相似零件的結果，說明是否值得採用模型。</p>
       <p>每格填一列。統計整包結果時，同一批次、包裝編號與方法只計一次。</p>
       <a href="vision-record.csv" download>下載逐格辨識紀錄範本（CSV） ↓</a></div>
     </section>
@@ -96,7 +96,7 @@
       <div class="sec-head">
         <p class="kicker">Blank Record Sheets</p>
         <h2 id="recH">判讀與耗時記錄表</h2>
-        <p>專案目前<strong>尚無實測數據</strong>：以下兩表為驗收用空白記錄表，「—」表示待驗收時當場填寫。</p>
+        <p>第一張表用來核對配件包的內容，第二張表用來比較三種作業方式。「—」表示尚未測試。</p>
       </div>
       <div class="tbl-block">
         <h3>配件包判讀記錄表</h3>
@@ -126,8 +126,8 @@
             </thead>
             <tbody>
               <tr><th scope="row">人工</th><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td></tr>
-              <tr><th scope="row">相機治具</th><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td></tr>
-              <tr><th scope="row">相機手臂</th><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td></tr>
+              <tr><th scope="row">相機搭配治具</th><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td></tr>
+              <tr><th scope="row">相機搭配機械臂</th><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td></tr>
             </tbody>
           </table>
         </div>
@@ -136,7 +136,7 @@
           <li><strong>良品誤報：</strong>將正確配件包誤判為漏件或錯件的次數。</li>
           <li><strong>換料：</strong>測試中補充或更換方塊、配件的事件次數。</li>
           <li><strong>人工介入：</strong>需人員排除異常或接手操作的事件次數。</li>
-          <li><strong>門檻：</strong>各項可接受門檻尚未訂定，驗收前由指導教師與團隊確認後記錄。</li>
+          <li><strong>門檻：</strong>測試前先訂定可接受的作業時間、漏判率和誤報率，並記錄判定依據。</li>
         </ul>
       </div>
     </section>
@@ -165,7 +165,7 @@
 <footer class="site-foot">
   <div class="wrap foot-row">
     <span>EDGE-AI ROBOT ARM · 116 學年度大學專題</span>
-    <span>STATUS: 規劃中 · 尚無實測數據</span>
+    <span>專題進度：規劃中</span>
     <a href="https://github.com/gradinnovate-capstone/116-project" target="_blank" rel="noopener">專案文件 · GitHub</a>
   </div>
 </footer>

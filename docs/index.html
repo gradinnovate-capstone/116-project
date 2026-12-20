@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Edge AI 機械臂｜課程地圖 — 116 學年度大學專題</title>
-<meta name="description" content="116 學年度大學專題課程地圖：以 SO-101 桌上抓放為題的 Edge AI 機械臂專題，六人分工、六個技術模組與驗收交接規劃。">
+<meta name="description" content="116 學年度大學專題課程地圖：以 SO-101 桌上抓放為題的 Edge AI 機械臂專題，六人分工、六個技術模組與驗收與交接規劃。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
       <ul class="nav-links">
         <li><a href="index.html" aria-current="page">課程地圖</a></li>
         <li><a href="modules.html">技術實作</a></li>
-        <li><a href="tests.html">驗收交接</a></li>
+        <li><a href="tests.html">驗收與交接</a></li>
         <li><a href="references.html">論文與資源</a></li>
       </ul>
     </nav>
@@ -29,15 +29,15 @@
       <h1 class="hero-title">Edge AI 機械臂</h1>
       <p class="hero-sub">116 學年度大學專題</p>
       <p class="badge">規劃中 · 課程設計階段</p>
-      <p class="lead">以 SO-101 桌上型機械臂為題的邊緣 AI 專題課程：從機構治具、感測電路、伺服控制到深度學習、AI 視覺辨識與任務整合，六人分工打造桌上抓放工作站。本站為課程地圖，目前尚在規劃階段，實作全程於指導教師監督下進行。</p>
+      <p class="lead">這門課程以 SO-101 桌上型機械臂為實作平台。先設計治具和感測電路，再校正機械臂與相機。最後，利用深度學習辨識料盤中的零件，讓機械臂將零件移到指定位置。</p>
       <div class="cta-row">
         <a class="btn primary" href="modules.html">進入技術實作</a>
-        <a class="btn ghost" href="tests.html">查看驗收交接</a>
+        <a class="btn ghost" href="tests.html">查看驗收與交接</a>
       </div>
       <div class="hero-flow">
-        <p class="flow" aria-label="標準抓放流程：辨識、抓取、確認有料、放置">
+        <p class="flow" aria-label="標準抓放流程：辨識、抓取、確認夾持狀態、放置">
           <span class="f-label">標準抓放流程</span>
-          <span class="f-step">辨識</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">抓取</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">確認有料</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">放置</span>
+          <span class="f-step">辨識</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">抓取</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">確認夾持狀態</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">放置</span>
         </p>
       </div>
     </div>
@@ -148,7 +148,7 @@
     <div class="sec-head">
       <p class="kicker">Learning Path</p>
       <h2 id="pathH">學習路徑</h2>
-      <p>六個技術模組對應六人建議分工，依 M1→M6 順序銜接；驗收交接為獨立階段，以紀錄與第三人複測收尾。點選模組查看學習目標、閱讀順序、實作練習與驗收條件。</p>
+      <p>六個模組涵蓋機構設計、電路、動作控制、影像辨識、系統整合與測試。各模組都列出學習目標、建議閱讀順序、實作練習與驗收條件。</p>
     </div>
     <div class="path-map" aria-label="學習路徑一覽">
       <span class="p-node"><b>M1</b>機構</span><span class="p-arrow" aria-hidden="true">→</span>
@@ -157,25 +157,25 @@
       <span class="p-node"><b>M4</b>AI 視覺</span><span class="p-arrow" aria-hidden="true">→</span>
       <span class="p-node"><b>M5</b>整合</span><span class="p-arrow" aria-hidden="true">→</span>
       <span class="p-node"><b>M6</b>測試</span><span class="p-arrow" aria-hidden="true">→</span>
-      <span class="p-node qa"><b>QA</b>驗收 · 獨立收尾</span>
+      <span class="p-node qa"><b>QA</b>整體驗收</span>
     </div>
     <div class="path-grid">
       <a class="card" href="modules.html#m1">
         <span class="code">M1 · MECHANISM</span>
-        <h3>機構治具 CAD</h3>
+        <h3>治具設計與 CAD 製圖</h3>
         <p>繪製夾爪治具與格位載板，界定抓放工作區。</p>
         <span class="go">查看模組 →</span>
       </a>
       <a class="card" href="modules.html#m2">
         <span class="code">M2 · ELECTRONICS</span>
         <h3>自製低壓感測 PCB 與 ESP32</h3>
-        <p>低壓感測 PCB 判別夾爪有料／無料／異常，由 ESP32 回報。</p>
+        <p>設計低壓感測電路，利用 ESP32 判斷夾爪是否夾住零件，並回報感測異常。</p>
         <span class="go">查看模組 →</span>
       </a>
       <a class="card" href="modules.html#m3">
         <span class="code">M3 · MOTION</span>
         <h3>伺服控制</h3>
-        <p>多軸伺服校正與平穩的點對點運動。</p>
+        <p>校正各關節的伺服馬達，調整速度，讓機械臂在兩個指定位置之間平穩移動。</p>
         <span class="go">查看模組 →</span>
       </a>
       <a class="card" href="modules.html#m4">
@@ -186,39 +186,39 @@
       </a>
       <a class="card" href="modules.html#m5">
         <span class="code">M5 · INTEGRATION</span>
-        <h3>規則任務整合</h3>
-        <p>串連辨識→抓取→確認有料→放置的抓放流程。</p>
+        <h3>任務流程整合</h3>
+        <p>整合相機、夾爪感測器與馬達控制程式。確認夾爪已夾住零件後，再移到指定位置放下。</p>
         <span class="go">查看模組 →</span>
       </a>
       <a class="card" href="modules.html#m6">
         <span class="code">M6 · TESTING</span>
-        <h3>測試交接</h3>
-        <p>驗收測試規劃與文件交接。</p>
+        <h3>測試與交接</h3>
+        <p>設計測試情境，記錄結果，並整理其他組員可依循的操作步驟。</p>
         <span class="go">查看模組 →</span>
       </a>
     </div>
     <a class="accept" href="modules.html#ai">
       <div><span class="a-code">M4 → M5 → M6 · EDGE AI</span>
-      <h3>深度學習實作｜這一格放對了嗎？</h3>
+      <h3>深度學習實作｜辨識料盤中的零件與空格</h3>
       <p>從拍攝與標註開始，訓練輕量影像分類模型。在同一批料盤上比較傳統視覺與 AI，找出漏件、錯件和需要人工確認的情況。</p></div>
       <span class="a-go">進入實作 →</span>
     </a>
     <a class="accept" href="tests.html">
       <div>
         <span class="a-code">QA · ACCEPTANCE</span>
-        <h3>驗收交接 · 獨立階段</h3>
-        <p>四階段驗收、兩種配件包判讀與三種方式比較，附模組交接範本下載與第三人複測規劃。</p>
+        <h3>整體驗收與交接</h3>
+        <p>使用兩種配件包測試辨識結果，比較三種作業方式的耗時與錯誤率。完成測試後，依照交接清單整理文件與實作成果。</p>
       </div>
       <span class="a-go">查看驗收 →</span>
     </a>
     <div class="facts">
       <div class="fact">
-        <h3>分工與安全</h3>
-        <p>建議六人各認領一個模組，橫向互助、縱向銜接；全程於指導教師監督下操作；LLM（大型語言模型）輔助列為<strong>選做</strong>。</p>
+        <h3>小組分工</h3>
+        <p>六人一組，每人可負責一個模組。整合前，先確認各模組交換的資料格式、量測單位，以及發生異常時的處理方式。</p>
       </div>
       <div class="fact">
-        <h3>誠實原則</h3>
-        <p>本站為課程規劃，專案尚無實測數據：所有量測欄位留白待測，不預先展示成果、不虛構數據或成員姓名。</p>
+        <h3>交叉測試</h3>
+        <p>每位組員完成實作後，將操作說明交給另一位組員。由對方依照文件重做測試，記下結果不同之處，並補充容易遺漏的步驟。</p>
       </div>
     </div>
   </section>
@@ -227,7 +227,7 @@
 <footer class="site-foot">
   <div class="wrap foot-row">
     <span>EDGE-AI ROBOT ARM · 116 學年度大學專題</span>
-    <span>STATUS: 規劃中 · 尚無實測數據</span>
+    <span>專題進度：規劃中</span>
     <a href="https://github.com/gradinnovate-capstone/116-project" target="_blank" rel="noopener">專案文件 · GitHub</a>
   </div>
 </footer>

@@ -15,7 +15,7 @@
       <ul class="nav-links">
         <li><a href="index.html">課程地圖</a></li>
         <li><a href="modules.html">技術實作</a></li>
-        <li><a href="tests.html">驗收交接</a></li>
+        <li><a href="tests.html">驗收與交接</a></li>
         <li><a href="references.html" aria-current="page">論文與資源</a></li>
       </ul>
     </nav>
@@ -24,16 +24,16 @@
 
 <main><div class="wrap library">
 <div class="page-head"><p class="kicker">Reading Room · SO-101</p><h1>論文與參考資料</h1>
-<p class="lead">先讀相機校正與測試設計，再搭配 MobileNetV2 和 PyTorch 練習零件分類。延伸論文供比較方法，第一版以規則完成抓放即可。</p></div>
+<p class="lead">先讀相機校正與測試設計，再搭配 MobileNetV2 和 PyTorch 練習零件分類。可透過延伸閱讀比較不同的控制方法，第一版以規則完成抓放即可。</p></div>
 <nav class="chips" aria-label="閱讀分類"><a class="chip" href="#papers">研究論文 08</a><a class="chip" href="#web">官方網站與開源文件 07</a><a class="chip" href="#local">專題文件 03</a></nav><h2 id="papers">研究論文</h2>
 <article id="r0"><div><a class="chip" href="modules.html#m4">M4 實作 ↗</a></div>
 <div><small>Zhang · 2000</small><h3><a href="https://www.microsoft.com/en-us/research/publication/a-flexible-new-technique-for-camera-calibration/">A Flexible New Technique for Camera Calibration ↗</a></h3><p>從多個角度拍攝平面標靶，估計相機參數與鏡頭畸變。校正後另選幾個未參與估算的格位，量出桌面定位誤差。</p></div></article>
 <article id="cnn"><div><a class="chip" href="modules.html#ai">M4 實作 ↗</a></div><div><small>Sandler 等 · 2018</small><h3><a href="https://arxiv.org/abs/1801.04381">MobileNetV2: Inverted Residuals and Linear Bottlenecks ↗</a></h3><p>找出倒殘差結構與線性瓶頸，說明輕量化設計如何影響運算量，並在目標設備量測推論時間。</p></div></article>
-<article id="yolo"><div><a class="chip" href="modules.html#ai">M4 實作 ↗</a></div><div><small>Redmon 等 · 2016</small><h3><a href="https://arxiv.org/abs/1506.02640">You Only Look Once: Unified, Real-Time Object Detection ↗</a></h3><p>對照固定格位分類與整張圖偵測。若零件可任意擺放，除了類別還需要哪些位置標註？</p></div></article>
+<article id="yolo"><div><a class="chip" href="modules.html#ai">M4 實作 ↗</a></div><div><small>Redmon 等 · 2016</small><h3><a href="https://arxiv.org/abs/1506.02640">You Only Look Once: Unified, Real-Time Object Detection ↗</a></h3><p>比較固定格位的影像分類與整張影像的物件偵測。練習標註每個零件的類別與外框，說明外框如何表示零件的位置。</p></div></article>
 <article id="digit"><div><a class="chip" href="modules.html#m2">M2 實作 ↗</a></div>
-<div><small>Lambeta 等 · 2020 · 延伸</small><h3><a href="https://arxiv.org/abs/2005.14679">DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor with Application to In-Hand Manipulation ↗</a></h3><p>比較觸覺影像與單點有料訊號能回答的問題，說明本專題選擇感測方式的理由。</p></div></article>
+<div><small>Lambeta 等 · 2020 · 延伸</small><h3><a href="https://arxiv.org/abs/2005.14679">DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor with Application to In-Hand Manipulation ↗</a></h3><p>比較觸覺影像與單點感測訊號能回答的問題，說明本專題選擇感測方式的理由。</p></div></article>
 <article id="r1"><div><a class="chip" href="modules.html#m6">M6 實作 ↗</a></div>
-<div><small>Calli 等 · 2015</small><h3><a href="https://arxiv.org/abs/1502.03143">Benchmarking in Manipulation Research: The YCB Object and Model Set and Benchmarking Protocols ↗</a></h3><p>看作者如何用共用物件和測試程序比較操作能力。為兩種配件包建立樣本編號、初始格位與判定規則，交由另一組重跑。</p></div></article>
+<div><small>Calli 等 · 2015</small><h3><a href="https://arxiv.org/abs/1502.03143">Benchmarking in Manipulation Research: The YCB Object and Model Set and Benchmarking Protocols ↗</a></h3><p>看作者如何用共用物件和測試程序比較操作能力。為兩種配件包建立樣本編號、初始格位與判定規則，交由另一組依照相同步驟測試。</p></div></article>
 <article id="r2"><div><a class="chip" href="modules.html#m3">M3 實作 ↗</a></div>
 <div><small>Zhao 等 · 2023 · 延伸</small><h3><a href="https://arxiv.org/abs/2304.13705">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗</a></h3><p>閱讀 ACT 如何把一串動作視為一個單位。把自己的單臂抓放拆成幾段，找出哪些段落結束時必須等感測回報。</p></div></article>
 <article id="r3"><div><a class="chip" href="modules.html#m5">M5 實作 ↗</a></div>
@@ -47,7 +47,7 @@
 <article id="r6"><div><a class="chip" href="modules.html#m2">M2 實作 ↗</a></div>
 <div><small>KiCad · 官方教學</small><h3><a href="https://docs.kicad.org/master/en/getting_started_in_kicad/getting_started_in_kicad.html">Getting Started in KiCad ↗</a></h3><p>依序練習繪製原理圖、指派封裝、佈線及設計規則檢查。送製前核對連接器方向和測試點。</p></div></article>
 <article id="r7"><div><a class="chip" href="modules.html#m2">M2 實作 ↗</a></div>
-<div><small>Espressif · ESP-IDF</small><h3><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html">ESP32 GPIO & RTC GPIO ↗</a></h3><p>核對所用板子的腳位限制與輸入設定。列出有料、無料及訊號異常的判讀方式，說明單一輸入無法區分的情況。</p></div></article>
+<div><small>Espressif · ESP-IDF</small><h3><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html">ESP32 GPIO & RTC GPIO ↗</a></h3><p>核對所用板子的腳位限制與輸入設定。列出夾住零件、未夾住零件及訊號異常的判讀方式，說明單一輸入無法區分的情況。</p></div></article>
 <article id="r8"><div><a class="chip" href="modules.html#m3">M3 實作 ↗</a></div>
 <div><small>Hugging Face · LeRobot</small><h3><a href="https://huggingface.co/docs/lerobot/so101">SO-101 組裝與校正 ↗</a></h3><p>依從臂章節核對馬達編號、裝配順序與校正設定。記下機體及軟體版本，讓下一位同學能重建配置。</p></div></article>
 <article id="r9"><div><a class="chip" href="modules.html#m4">M4 實作 ↗</a></div>
@@ -59,7 +59,7 @@
 <footer class="site-foot">
   <div class="wrap foot-row">
     <span>EDGE-AI ROBOT ARM · 116 學年度大學專題</span>
-    <span>STATUS: 規劃中 · 尚無實測數據</span>
+    <span>專題進度：規劃中</span>
     <a href="https://github.com/gradinnovate-capstone/116-project" target="_blank" rel="noopener">專案文件 · GitHub</a>
   </div>
 </footer>
