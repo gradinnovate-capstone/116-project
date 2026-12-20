@@ -37,4 +37,10 @@
 
 在專案根目錄執行 `python3 -m http.server 8116 --bind 127.0.0.1 --directory docs`，開啟 http://127.0.0.1:8116/ 預覽。網站使用靜態 HTML，規劃文件修改後需同步更新對應頁面。
 
-GitHub Pages 從 `main` 的 `/docs` 發布。提交前檢查公開內容與相對連結，推送後確認 Pages 建置及三頁導覽。整個儲存庫公開，學生個資、評量與私人紀錄請另行保存。
+GitHub Pages 從 `main` 的 `/docs` 發布。提交前檢查公開內容與相對連結，推送後確認 Pages 建置及四頁導覽。整個儲存庫公開，學生個資、評量與私人紀錄請另行保存。
+
+## 論文與參考資料
+
+[閱讀資料庫](https://gradinnovate-capstone.github.io/116-project/references.html) 收錄五篇論文及五份官方或上游文件，附各模組的練習方向。延伸閱讀中的學習式策略不列入第一版驗收。
+
+執行 `python3 scripts/check_site.py` 檢查四頁導覽、檔案與錨點。部署後執行 `python3 scripts/check_site.py --base https://gradinnovate-capstone.github.io/116-project/` 比對線上檔案。外部文獻與工具網站需另行核對。

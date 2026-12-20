@@ -1,23 +1,245 @@
-<!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>技術實作｜116 Edge AI 機械臂</title><link rel="stylesheet" href="style.css"></head>
-<body><header><nav><a class="brand" href="index.html"><b>◈ 116</b>　機械臂專題</a><a href="index.html">課程地圖</a><a href="modules.html" aria-current="page">技術實作</a><a href="tests.html">驗收交接</a></nav></header>
-<main><div class="intro"><small>LAB　/　六人建議分工</small><h1>技術實作</h1><p>每人主責一項，至少上機一次。整合前共同約定座標、單位、逾時處理和訊息格式。第一版採固定規則，語言模型僅供延伸選做，不控制馬達或停機。</p></div><section class="grid"><article id="m1"><small>01 / 06</small><h2>機構與治具</h2><p>選擇夾爪、托盤定位座或感測支架，從 CAD 出圖到試裝，依量測結果改版。</p><b>交付紀錄</b><p>CAD、STEP／STL、材料公差與兩版量測紀錄</p></article>
-<article id="m2"><small>02 / 06</small><h2>韌體與電路</h2><p>用 ESP32 讀取夾爪感測訊號，設計低壓 PCB，區分有料、無料與異常。</p><b>交付紀錄</b><p>KiCad、Gerber、BOM、接線圖與測試紀錄</p></article>
-<article id="m3"><small>03 / 06</small><h2>伺服與動作</h2><p>沿用 SO-101 控制介面，校正原點，在固定格位逐一測試抓、放與停止。</p><b>交付紀錄</b><p>馬達設定、動作介面與校正程序</p></article>
-<article id="m4"><small>04 / 06</small><h2>相機與座標</h2><p>固定相機、光源與料盤，先用標記建立格位辨識基準，再將像素換算為桌面座標。</p><b>交付紀錄</b><p>樣本圖、校正檔、腳本與辨識失敗案例</p></article>
-<article id="m5"><small>05 / 06</small><h2>規則與任務整合</h2><p>串接辨識、抓取、確認、放置。辨識不明或抓取失敗時，暫停並提示人工檢查。</p><b>交付紀錄</b><p>狀態機、格位設定、操作介面與日誌</p></article>
-<article id="m6"><small>06 / 06</small><h2>測試與交接</h2><p>同一批樣品重跑測試，分開統計辨識錯誤與抓放錯誤，請另一位同學複測。</p><b>交付紀錄</b><p>測試樣本、環境版本、原始紀錄與重跑步驟</p></article>
-</section><aside class="practice" aria-labelledby="practice-title">
-<h2 id="practice-title">上機前，先想好怎麼複測</h2>
-<p>選擇一個主責模組，和另一位同學交換紀錄。讓對方只看文件，就能判斷哪一步需要修改。</p>
-<details><summary>機構製造 · 試裝時孔位對不上，怎麼找原因？</summary><p>在 CAD 圖上標出基準面與孔距。列出設計值和實測值，附上試裝照片。改版後沿用同一基準再量一次，保留兩個版本。</p></details>
-<details><summary>韌體與電路 · 訊號中斷和夾爪空著有何不同？</summary><p>分別記錄有料、無料與訊號異常的輸入和回報。讓同學對照接線圖與測試點，確認系統能區分「無料」與「無法判斷」。</p></details>
-<details><summary>動作控制 · 如何確認復線後不會自行續跑？</summary><p>在老師監督下按核准的測試程序記錄斷線前、停止時與復線後的狀態。標明哪一筆人工命令允許重新開始。</p></details>
-<details><summary>相機與視覺 · 位置偏移發生在哪一步？</summary><p>保存同一格位的原圖、像素座標和換算後的桌面座標。標示原點、方向與單位，請同學用同一份校正檔重算。</p></details>
-<details><summary>任務整合 · 辨識不明時會送出抓取命令嗎？</summary><p>先以模擬輸入重播辨識不明的情境。檢查流程是否暫停並提示人工檢查，附上時間、狀態轉換與命令紀錄。</p></details>
-<details><summary>測試與交接 · 如何分辨看錯和抓錯？</summary><p>每次記錄預期格位、辨識格位、實際抓取與放置結果。先核對辨識，再判斷動作。未執行的步驟標為未測。</p></details>
-<p><a href="module-handoff-template.md" download>下載模組交接清單（Markdown） ↓</a></p>
-</aside>
-<br><a class="btn" href="tests.html">進入驗收交接　→</a></main>
-<footer><div>116 學年度大學專題　／　規劃中，尚未實測<a href="https://github.com/gradinnovate-capstone/116-project">GitHub 專題文件 ↗</a></div></footer></body></html>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技術實作｜Edge AI 機械臂課程地圖</title>
+<meta name="description" content="六個技術模組：機構治具 CAD、自製低壓感測 PCB 與 ESP32、伺服控制、相機格位校正、規則任務整合、測試交接，每個模組含練習、交付與第三人複測問題。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">EDGE-AI · 課程地圖</a>
+    <nav aria-label="主選單">
+      <ul class="nav-links">
+        <li><a href="index.html">課程地圖</a></li>
+        <li><a href="modules.html" aria-current="page">技術實作</a></li>
+        <li><a href="tests.html">驗收交接</a></li>
+        <li><a href="references.html">論文與資源</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="kicker">Modules · Technical Build</p>
+      <h1>技術實作</h1>
+      <p class="lead">六個模組對應六人建議分工，由結構、電子、控制到視覺與整合逐層堆疊；每個模組都包含練習與交付，完成一項再接下一項。</p>
+    </div>
+    <nav class="chips" aria-label="模組快速導覽">
+      <a class="chip" href="#m1"><b>M1</b>機構治具 CAD</a>
+      <a class="chip" href="#m2"><b>M2</b>感測 PCB 與 ESP32</a>
+      <a class="chip" href="#m3"><b>M3</b>伺服控制</a>
+      <a class="chip" href="#m4"><b>M4</b>相機格位校正</a>
+      <a class="chip" href="#m5"><b>M5</b>規則任務整合</a>
+      <a class="chip" href="#m6"><b>M6</b>測試交接</a>
+      <a class="chip" href="tests.html"><b>QA</b>驗收交接</a>
+    </nav>
+
+    <section class="module" id="m1" aria-labelledby="m1h">
+      <div class="m-side"><span class="m-code">M1</span><span class="m-role">機構</span></div>
+      <div class="m-body">
+        <h2 id="m1h">機構治具 CAD</h2>
+        <p class="m-loc">繪製 SO-101 桌上抓放所需的夾爪治具與格位載板，把「抓得起、放得準」的工作區先在圖面上定義清楚。</p>
+        <div class="m-cols">
+          <div class="m-box">
+            <h3>練習 <span class="en">Exercises</span></h3>
+            <ul>
+              <li>量測夾爪開口與方塊尺寸，繪製治具草圖並標註公差。</li>
+              <li>設計含 A1、B1 等格位的載板，預留相機視野與走線空間。</li>
+              <li>以紙板或 3D 列印製作原型，裝上手臂實際驗證。</li>
+            </ul>
+          </div>
+          <div class="m-box">
+            <h3>交付 <span class="en">Deliverables</span></h3>
+            <ul>
+              <li>治具與載板 CAD 模型檔。</li>
+              <li>格位配置圖。</li>
+              <li>原型實物與組裝說明。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="m-retest">
+          <h3>第三人複測問題</h3>
+          <p>複測者僅依 CAD 圖與組裝說明，能否正確安裝治具並指出 A1、B1 格位位置？</p>
+        </div>
+      </div>
+    <p class="reading"><a href="references.html#r5">M1 對應閱讀與練習 →</a></p>
+    </section>
+
+    <section class="module" id="m2" aria-labelledby="m2h">
+      <div class="m-side"><span class="m-code">M2</span><span class="m-role">電子</span></div>
+      <div class="m-body">
+        <h2 id="m2h">自製低壓感測 PCB 與 ESP32</h2>
+        <p class="m-loc">設計低壓感測電路與 ESP32 控制板，為夾爪建立有料／無料／異常三種狀態判別，作為抓放流程的確認依據；感測結果僅供流程判斷，不作為安全互鎖，安全停止仍由監督與斷線即停規則把關。</p>
+        <div class="m-cols">
+          <div class="m-box">
+            <h3>練習 <span class="en">Exercises</span></h3>
+            <ul>
+              <li>於麵包板搭建低壓感測電路，確認電源與接地安全。</li>
+              <li>繪製 PCB 佈局、送製並完成焊接。</li>
+              <li>撰寫 ESP32 韌體，讀取感測值並區分有料／無料／異常，透過序列埠或 Wi-Fi 回報。</li>
+            </ul>
+          </div>
+          <div class="m-box">
+            <h3>交付 <span class="en">Deliverables</span></h3>
+            <ul>
+              <li>電路圖與 PCB 設計檔。</li>
+              <li>焊接完成的感測板。</li>
+              <li>韌體原始碼與接線圖。</li>
+              <li>有料／無料／異常三種狀態的判別說明與測試紀錄（空白待測）。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="m-retest">
+          <h3>第三人複測問題</h3>
+          <p>複測者僅依接線圖重新接線後，依序呈現有料、無料與感測異常，ESP32 是否都能回報正確狀態？</p>
+        </div>
+      </div>
+    <p class="reading"><a href="references.html#r6">M2 對應閱讀與練習 →</a></p>
+    </section>
+
+    <section class="module" id="m3" aria-labelledby="m3h">
+      <div class="m-side"><span class="m-code">M3</span><span class="m-role">控制</span></div>
+      <div class="m-body">
+        <h2 id="m3h">伺服控制</h2>
+        <p class="m-loc">驅動 SO-101 各關節伺服，完成平穩、可重複的點對點運動，為抓放動作建立可靠的運動基礎。</p>
+        <div class="m-cols">
+          <div class="m-box">
+            <h3>練習 <span class="en">Exercises</span></h3>
+            <ul>
+              <li>單軸角度控制與行程極限校正。</li>
+              <li>定義抓取、搬移、放置的關鍵點姿態，做多軸協調。</li>
+              <li>調整速度與緩衝曲線，避免甩件或撞擊。</li>
+            </ul>
+          </div>
+          <div class="m-box">
+            <h3>交付 <span class="en">Deliverables</span></h3>
+            <ul>
+              <li>關節參數與關鍵點姿態表。</li>
+              <li>控制程式模組。</li>
+              <li>現場動作演示。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="m-retest">
+          <h3>第三人複測問題</h3>
+          <p>複測者載入關鍵點姿態表後，能否重現相同的點對點動作，且過程無撞擊或甩件？</p>
+        </div>
+      </div>
+    <p class="reading"><a href="references.html#r2">M3 對應閱讀與練習 →</a></p>
+    </section>
+
+    <section class="module" id="m4" aria-labelledby="m4h">
+      <div class="m-side"><span class="m-code">M4</span><span class="m-role">視覺</span></div>
+      <div class="m-body">
+        <h2 id="m4h">相機格位校正</h2>
+        <p class="m-loc">建立相機影像與平台格位的座標對應，讓「看到的」能穩定對應到「格位編號」。</p>
+        <div class="m-cols">
+          <div class="m-box">
+            <h3>練習 <span class="en">Exercises</span></h3>
+            <ul>
+              <li>固定相機支架與拍攝角度，確認視野涵蓋全部格位。</li>
+              <li>以棋盤格或標記點進行校正。</li>
+              <li>撰寫像素座標轉格位編號的轉換，並抽點驗證。</li>
+            </ul>
+          </div>
+          <div class="m-box">
+            <h3>交付 <span class="en">Deliverables</span></h3>
+            <ul>
+              <li>校正流程文件。</li>
+              <li>座標轉換程式。</li>
+              <li>校正驗證記錄表（空白待測）。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="m-retest">
+          <h3>第三人複測問題</h3>
+          <p>複測者依校正流程文件重跑校正後，同一方塊的格位判定是否與原校正記錄一致？</p>
+        </div>
+      </div>
+    <p class="reading"><a href="references.html#r0">M4 對應閱讀與練習 →</a></p>
+    </section>
+
+    <section class="module" id="m5" aria-labelledby="m5h">
+      <div class="m-side"><span class="m-code">M5</span><span class="m-role">整合</span></div>
+      <div class="m-body">
+        <h2 id="m5h">規則任務整合</h2>
+        <p class="m-loc">以規則式邏輯整合感測、控制與視覺，依「辨識→抓取→確認有料→放置」的標準流程完成抓放；夾爪感測確認有料後才放置，無料或異常即停止並回報。</p>
+        <p class="flow m-flow" aria-label="標準抓放流程：辨識、抓取、確認有料、放置">
+          <span class="f-label">標準抓放流程</span>
+          <span class="f-step">辨識</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">抓取</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">確認有料</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">放置</span>
+        </p>
+        <div class="m-cols">
+          <div class="m-box">
+            <h3>練習 <span class="en">Exercises</span></h3>
+            <ul>
+              <li>繪製任務狀態流程圖。</li>
+              <li>依標準流程實作：辨識後抓取，經夾爪感測確認有料，再執行放置。</li>
+              <li>定義異常處理規則：缺件、錯件、斷線即停且不自動重啟。</li>
+              <li>實作手動與自動模式切換。</li>
+            </ul>
+          </div>
+          <div class="m-box">
+            <h3>交付 <span class="en">Deliverables</span></h3>
+            <ul>
+              <li>任務流程圖。</li>
+              <li>整合程式。</li>
+              <li>含緊急停止的操作說明。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="m-retest">
+          <h3>第三人複測問題</h3>
+          <p>複測者分別投入缺件與錯件情境，流程是否都在放置前停止且不自動重啟？</p>
+        </div>
+      </div>
+    <p class="reading"><a href="references.html#r3">M5 對應閱讀與練習 →</a></p>
+    </section>
+
+    <section class="module" id="m6" aria-labelledby="m6h">
+      <div class="m-side"><span class="m-code">M6</span><span class="m-role">測試</span></div>
+      <div class="m-body">
+        <h2 id="m6h">測試交接</h2>
+        <p class="m-loc">規劃驗收測試與文件交接，確保成果可被第三人重現，並能延續至下一階段或下一屆。</p>
+        <div class="m-cols">
+          <div class="m-box">
+            <h3>練習 <span class="en">Exercises</span></h3>
+            <ul>
+              <li>撰寫測試步驟與空白記錄表。</li>
+              <li>安排第三人複測動線與環境。</li>
+              <li>整理接線、程式與已知問題清單。</li>
+            </ul>
+          </div>
+          <div class="m-box">
+            <h3>交付 <span class="en">Deliverables</span></h3>
+            <ul>
+              <li>驗收計畫（見<a href="tests.html">驗收交接</a>頁）。</li>
+              <li>完整交接清單。</li>
+              <li>問題紀錄與後續建議。</li>
+              <li>各模組交接清單（<a href="module-handoff-template.md" download>下載範本</a>）。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="m-retest">
+          <h3>第三人複測問題</h3>
+          <p>第三人僅持交接清單與範本，能否找齊全部交付檔案並指出各檔的版本？</p>
+        </div>
+      </div>
+    <p class="reading"><a href="references.html#r1">M6 對應閱讀與練習 →</a></p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <span>EDGE-AI ROBOT ARM · 116 學年度大學專題</span>
+    <span>STATUS: 規劃中 · 尚無實測數據</span>
+    <a href="https://github.com/gradinnovate-capstone/116-project" target="_blank" rel="noopener">專案文件 · GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

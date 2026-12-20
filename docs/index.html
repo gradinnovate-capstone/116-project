@@ -1,44 +1,229 @@
-<!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>課程地圖｜116 Edge AI 機械臂</title><link rel="stylesheet" href="style.css"></head>
-<body><header><nav><a class="brand" href="index.html"><b>◈ 116</b>　機械臂專題</a><a href="index.html" aria-current="page">課程地圖</a><a href="modules.html">技術實作</a><a href="tests.html">驗收交接</a></nav></header>
-<main><section class="hero"><div><small>116 學年度大學專題　／　規劃中</small>
-<h1>Edge AI 機械臂</h1><p>六人共用一台 SO-101，從設計治具、讀取感測訊號，到讓機械臂看懂料盤，完成可重現的桌上抓放任務。</p>
-<a class="btn" href="modules.html">開始技術實作　→</a></div><figure><small>FIG. 01　/　抓放機構示意</small>
-<svg viewBox="0 0 540 390" role="img" aria-label="桌上機械臂夾取藍色零件示意圖">
-<defs>
-<linearGradient id="steel"><stop stop-color="#a9c4ec"/><stop offset=".42" stop-color="#fff"/><stop offset="1" stop-color="#b1caf0"/></linearGradient>
-<g id="hub"><circle r="32" fill="#183b70"/><circle r="27" fill="url(#steel)"/><circle r="18" fill="#155de7"/><circle r="9" fill="#fff"/><path d="M-5 0H5M0-5V5"/></g>
-</defs>
-<path d="M40 300L240 235 504 291 286 365Z" fill="#cddffc" opacity=".65"/>
-<g stroke="#193d72" stroke-width="2.4" stroke-linejoin="round">
-<path d="M62 290l100-30 98 27v15l-98 32-100-29Z" fill="#7193c4"/>
-<path d="M62 290l100-30 98 27-98 32Z" fill="white"/>
-<path d="M100 263v22a61 20 0 0 0 122 0v-22" fill="url(#steel)"/>
-<ellipse cx="161" cy="263" rx="61" ry="18" fill="#fff"/>
-<path d="M123 260v-45h75v45q-30 18-75 0" fill="#26538a"/>
-<path d="M120 210l88-132 64 24-86 138Z" fill="#6b95d0"/>
-<path d="M120 210l88-132 45 31-86 129Z" fill="url(#steel)"/>
-<path d="M152 198l59-87" stroke="#145deb" stroke-width="10"/>
-<path d="M224 61l156 69-9 54-164-73Z" fill="#86aade"/>
-<path d="M224 61l156 69-27 41-146-60Z" fill="#fff"/>
-<path d="M262 93l75 33-9 16-74-33Z" fill="#d8e8ff"/>
-<path d="M133 190Q157 14 267 64L361 112" fill="none" stroke-width="5"/>
-<path d="M335 148l40-20 45 60-41 25Z" fill="url(#steel)"/>
-<use href="#hub" x="152" y="218"/><use href="#hub" x="224" y="90"/><use href="#hub" x="358" y="150"/>
-<path d="M372 195h57v21h-57Z" fill="#175be3"/>
-<path d="M377 216l-20 21 8 31h10l-4-26 21-26Zm47 0 20 21-8 31h-10l4-26-21-26Z" fill="#325882"/>
-<path d="M329 310l63-18 78 17-66 22Z" fill="#fff" stroke-dasharray="5 5"/>
-<path d="M376 253l23-8 26 7v30l-24 9-25-8Z" fill="#0757dc"/>
-<path d="M376 253l25 8 24-9-26-7Z" fill="#8bc2ff"/>
-<path d="M376 253l25 8v30l-25-8Z" fill="#3689ff"/>
-</g></svg></figure>
-</section>
-<small>01 — 06　/　LEARNING MAP</small><h2>六個實作模組</h2><p>建議分工可並行練習。先完成固定格位抓放，再接入相機，最後一起驗收。</p><section class="grid"><a class="row" href="modules.html#m1"><b>01</b><span><strong>機構與治具</strong><em>CAD、STEP／STL、材料公差與兩版量測紀錄</em></span><i>↗</i></a>
-<a class="row" href="modules.html#m2"><b>02</b><span><strong>韌體與電路</strong><em>KiCad、Gerber、BOM、接線圖與測試紀錄</em></span><i>↗</i></a>
-<a class="row" href="modules.html#m3"><b>03</b><span><strong>伺服與動作</strong><em>馬達設定、動作介面與校正程序</em></span><i>↗</i></a>
-<a class="row" href="modules.html#m4"><b>04</b><span><strong>相機與座標</strong><em>樣本圖、校正檔、腳本與辨識失敗案例</em></span><i>↗</i></a>
-<a class="row" href="modules.html#m5"><b>05</b><span><strong>規則與任務整合</strong><em>狀態機、格位設定、操作介面與日誌</em></span><i>↗</i></a>
-<a class="row" href="modules.html#m6"><b>06</b><span><strong>測試與交接</strong><em>測試樣本、環境版本、原始紀錄與重跑步驟</em></span><i>↗</i></a>
-</section><a class="btn" href="tests.html">查看四階段驗收　→</a></main>
-<footer><div>116 學年度大學專題　／　規劃中，尚未實測<a href="https://github.com/gradinnovate-capstone/116-project">GitHub 專題文件 ↗</a></div></footer></body></html>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge AI 機械臂｜課程地圖 — 116 學年度大學專題</title>
+<meta name="description" content="116 學年度大學專題課程地圖：以 SO-101 桌上抓放為題的 Edge AI 機械臂專題，六人分工、六個技術模組與驗收交接規劃。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">EDGE-AI · 課程地圖</a>
+    <nav aria-label="主選單">
+      <ul class="nav-links">
+        <li><a href="index.html" aria-current="page">課程地圖</a></li>
+        <li><a href="modules.html">技術實作</a></li>
+        <li><a href="tests.html">驗收交接</a></li>
+        <li><a href="references.html">論文與資源</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <p class="kicker">SO-101 Desktop Pick &amp; Place · Course Map</p>
+      <h1 class="hero-title">Edge AI 機械臂</h1>
+      <p class="hero-sub">116 學年度大學專題</p>
+      <p class="badge">規劃中 · 課程設計階段</p>
+      <p class="lead">以 SO-101 桌上型機械臂為題的邊緣 AI 專題課程：從機構治具、感測電路、伺服控制到相機校正與任務整合，六人分工打造桌上抓放工作站。本站為課程地圖，目前尚在規劃階段，實作全程於指導教師監督下進行。</p>
+      <div class="cta-row">
+        <a class="btn primary" href="modules.html">進入技術實作</a>
+        <a class="btn ghost" href="tests.html">查看驗收交接</a>
+      </div>
+      <div class="hero-flow">
+        <p class="flow" aria-label="標準抓放流程：辨識、抓取、確認有料、放置">
+          <span class="f-label">標準抓放流程</span>
+          <span class="f-step">辨識</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">抓取</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">確認有料</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">放置</span>
+        </p>
+      </div>
+    </div>
+    <figure class="hero-art">
+      <svg viewBox="0 0 760 530" role="img" aria-labelledby="svgT svgD">
+        <title id="svgT">等角示意圖：SO-101 桌上型機械臂夾取方塊</title>
+        <desc id="svgD">機械臂自供料格位 A1 夾起方塊，沿虛線路徑移向目標格位 B1；平台上繪有格位線與 XYZ 座標軸，工程圖說風格。</desc>
+        <g stroke="#0A2A43" stroke-opacity=".3" stroke-width="1" fill="none">
+          <path d="M24 16v16M16 24h16M736 16v16M728 24h16M24 490v16M16 498h16M736 490v16M728 498h16"/>
+        </g>
+        <circle cx="380" cy="290" r="205" fill="none" stroke="#0074E4" stroke-opacity=".18" stroke-dasharray="3 7"/>
+        <!-- 工作平台 -->
+        <g stroke="#0A2A43" stroke-width="1.5" stroke-linejoin="round">
+          <polygon points="587.8,310 380,430 380,456 587.8,336" fill="#DCE9F5"/>
+          <polygon points="380,430 172.2,310 172.2,336 380,456" fill="#EDF4FA"/>
+          <polygon points="380,190 587.8,310 380,430 172.2,310" fill="#FBFDFE"/>
+        </g>
+        <g stroke="#B9CFE0" stroke-width="1">
+          <path d="M328 220L535.8 340M276.1 250L483.9 370M224.1 280L431.9 400"/>
+          <path d="M432 220L224.2 340M483.9 250L276.1 370M535.9 280L328.1 400"/>
+        </g>
+        <!-- 供料格位 A1 與目標格位 B1 -->
+        <polygon points="328,280 380,310 328,340 276.1,310" fill="#0074E4" fill-opacity=".1" stroke="#0074E4" stroke-width="1.5"/>
+        <polygon points="432,280 483.9,310 432,340 380,310" fill="none" stroke="#0074E4" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <!-- 座標軸 -->
+        <g stroke="#0074E4" stroke-width="1.5" fill="none">
+          <path d="M380 190L428 212M380 190L332 212M380 190L380 146"/>
+          <path d="M421 209L428 212L424 205M339 209L332 212L336 205M375 153L380 146L385 153"/>
+        </g>
+        <g font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="10" fill="#0A2A43">
+          <text x="432" y="222">X</text><text x="318" y="222">Y</text><text x="374" y="140">Z</text>
+        </g>
+        <!-- 供料格位上的方塊 -->
+        <g stroke="#0A2A43" stroke-width="1.5" stroke-linejoin="round">
+          <polygon points="328,256 359.2,274 328,292 296.8,274" fill="#FFFFFF"/>
+          <polygon points="296.8,274 328,292 328,328 296.8,310" fill="#DCE9F5"/>
+          <polygon points="359.2,274 328,292 328,328 359.2,310" fill="#EDF4FA"/>
+        </g>
+        <!-- 臂座與立柱 -->
+        <g stroke="#0A2A43" stroke-width="1.5" stroke-linejoin="round">
+          <polygon points="520.3,289 483.9,310 483.9,322 520.3,301" fill="#DCE9F5"/>
+          <polygon points="483.9,310 447.5,289 447.5,301 483.9,322" fill="#EDF4FA"/>
+          <polygon points="483.9,268 520.3,289 483.9,310 447.5,289" fill="#FFFFFF"/>
+          <polygon points="470,289 498,289 498,226 470,226" fill="#FFFFFF"/>
+          <polygon points="498,289 506,285 506,230 498,226" fill="#DCE9F5"/>
+          <line x1="470" y1="258" x2="498" y2="258" stroke="#0074E4"/>
+        </g>
+        <!-- 大臂與小臂 -->
+        <g stroke="#0A2A43" stroke-width="1.5" stroke-linejoin="round">
+          <polygon points="490.7,214 398.7,112 385.3,124 477.3,226" fill="#FFFFFF"/>
+          <polygon points="387.3,111.5 307.3,169.5 316.7,182.5 396.7,124.5" fill="#FFFFFF"/>
+          <line x1="484" y1="220" x2="392" y2="118" stroke="#0074E4" stroke-dasharray="4 4"/>
+          <line x1="392" y1="118" x2="312" y2="176" stroke="#0074E4" stroke-dasharray="4 4"/>
+        </g>
+        <g fill="none" stroke="#0A2A43" stroke-width="1">
+          <circle cx="456.4" cy="189.4" r="2.5"/><circle cx="419.6" cy="148.6" r="2.5"/>
+          <circle cx="364" cy="138.3" r="2.2"/><circle cx="332" cy="161.5" r="2.2"/>
+        </g>
+        <!-- 關節 -->
+        <g fill="#FFFFFF" stroke="#0074E4" stroke-width="2">
+          <circle cx="484" cy="220" r="10"/><circle cx="392" cy="118" r="9"/><circle cx="312" cy="176" r="8"/>
+        </g>
+        <g fill="#0074E4">
+          <circle cx="484" cy="220" r="3"/><circle cx="392" cy="118" r="2.6"/><circle cx="312" cy="176" r="2.4"/>
+        </g>
+        <!-- 夾取中的方塊 -->
+        <g stroke="#0A2A43" stroke-width="1.5" stroke-linejoin="round">
+          <polygon points="312,200 334.5,213 312,226 289.5,213" fill="#FFFFFF"/>
+          <polygon points="289.5,213 312,226 312,252 289.5,239" fill="#DCE9F5"/>
+          <polygon points="334.5,213 312,226 312,252 334.5,239" fill="#EDF4FA"/>
+        </g>
+        <!-- 平行夾爪 -->
+        <g stroke="#0A2A43" stroke-width="1.5" fill="#FFFFFF">
+          <rect x="308" y="176" width="8" height="16"/>
+          <rect x="292" y="190" width="40" height="7"/>
+          <rect x="292" y="196" width="8" height="34"/>
+          <rect x="324" y="196" width="8" height="34"/>
+        </g>
+        <!-- 抓放路徑 -->
+        <path d="M328 252Q326 204 318 184" fill="none" stroke="#0074E4" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path d="M323.5 188.3L318 184L317 191" fill="none" stroke="#0074E4" stroke-width="1.5"/>
+        <path d="M330 192Q384 226 420 286" fill="none" stroke="#0074E4" stroke-width="1.5" stroke-dasharray="2 5" stroke-opacity=".7"/>
+        <circle cx="422" cy="289" r="3" fill="#0074E4"/>
+        <!-- 標註 -->
+        <g stroke="#33506B" stroke-opacity=".45" stroke-width="1">
+          <line x1="440" y1="168" x2="476" y2="118"/>
+          <line x1="296" y1="204" x2="248" y2="150"/>
+          <line x1="272" y1="316" x2="182" y2="382"/>
+          <line x1="472" y1="322" x2="572" y2="384"/>
+          <line x1="380" y1="462" x2="380" y2="480"/>
+        </g>
+        <g fill="#33506B">
+          <circle cx="440" cy="168" r="2"/><circle cx="296" cy="204" r="2"/>
+          <circle cx="272" cy="316" r="2"/><circle cx="472" cy="322" r="2"/>
+        </g>
+        <g font-size="12.5" fill="#33506B" font-family="'PingFang TC','Microsoft JhengHei',sans-serif">
+          <text x="480" y="114">SO-101 桌上型機械臂</text>
+          <text x="246" y="146" text-anchor="end">平行夾爪</text>
+          <text x="178" y="396">供料格位 A1</text>
+          <text x="576" y="398">目標格位 B1</text>
+          <text x="380" y="496" text-anchor="middle">工作平台與格位載板</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+
+  <section class="section wrap" aria-labelledby="pathH">
+    <div class="sec-head">
+      <p class="kicker">Learning Path</p>
+      <h2 id="pathH">學習路徑</h2>
+      <p>六個技術模組對應六人建議分工，依 M1→M6 順序銜接；驗收交接為獨立階段，以紀錄與第三人複測收尾。點擊卡片查看各模組的練習與交付。</p>
+    </div>
+    <div class="path-map" aria-label="學習路徑一覽">
+      <span class="p-node"><b>M1</b>機構</span><span class="p-arrow" aria-hidden="true">→</span>
+      <span class="p-node"><b>M2</b>感測</span><span class="p-arrow" aria-hidden="true">→</span>
+      <span class="p-node"><b>M3</b>控制</span><span class="p-arrow" aria-hidden="true">→</span>
+      <span class="p-node"><b>M4</b>視覺</span><span class="p-arrow" aria-hidden="true">→</span>
+      <span class="p-node"><b>M5</b>整合</span><span class="p-arrow" aria-hidden="true">→</span>
+      <span class="p-node"><b>M6</b>測試</span><span class="p-arrow" aria-hidden="true">→</span>
+      <span class="p-node qa"><b>QA</b>驗收 · 獨立收尾</span>
+    </div>
+    <div class="path-grid">
+      <a class="card" href="modules.html#m1">
+        <span class="code">M1 · MECHANISM</span>
+        <h3>機構治具 CAD</h3>
+        <p>繪製夾爪治具與格位載板，界定抓放工作區。</p>
+        <span class="go">查看模組 →</span>
+      </a>
+      <a class="card" href="modules.html#m2">
+        <span class="code">M2 · ELECTRONICS</span>
+        <h3>自製低壓感測 PCB 與 ESP32</h3>
+        <p>低壓感測 PCB 判別夾爪有料／無料／異常，由 ESP32 回報。</p>
+        <span class="go">查看模組 →</span>
+      </a>
+      <a class="card" href="modules.html#m3">
+        <span class="code">M3 · MOTION</span>
+        <h3>伺服控制</h3>
+        <p>多軸伺服校正與平穩的點對點運動。</p>
+        <span class="go">查看模組 →</span>
+      </a>
+      <a class="card" href="modules.html#m4">
+        <span class="code">M4 · VISION</span>
+        <h3>相機格位校正</h3>
+        <p>建立影像像素與平台格位的座標對應。</p>
+        <span class="go">查看模組 →</span>
+      </a>
+      <a class="card" href="modules.html#m5">
+        <span class="code">M5 · INTEGRATION</span>
+        <h3>規則任務整合</h3>
+        <p>串連辨識→抓取→確認有料→放置的抓放流程。</p>
+        <span class="go">查看模組 →</span>
+      </a>
+      <a class="card" href="modules.html#m6">
+        <span class="code">M6 · TESTING</span>
+        <h3>測試交接</h3>
+        <p>驗收測試規劃與文件交接。</p>
+        <span class="go">查看模組 →</span>
+      </a>
+    </div>
+    <a class="accept" href="tests.html">
+      <div>
+        <span class="a-code">QA · ACCEPTANCE</span>
+        <h3>驗收交接 · 獨立階段</h3>
+        <p>四階段驗收、兩種配件包判讀與三種方式比較，附模組交接範本下載與第三人複測規劃。</p>
+      </div>
+      <span class="a-go">查看驗收 →</span>
+    </a>
+    <div class="facts">
+      <div class="fact">
+        <h3>分工與安全</h3>
+        <p>建議六人各認領一個模組，橫向互助、縱向銜接；全程於指導教師監督下操作；LLM（大型語言模型）輔助列為<strong>選做</strong>。</p>
+      </div>
+      <div class="fact">
+        <h3>誠實原則</h3>
+        <p>本站為課程規劃，專案尚無實測數據：所有量測欄位留白待測，不預先展示成果、不虛構數據或成員姓名。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <span>EDGE-AI ROBOT ARM · 116 學年度大學專題</span>
+    <span>STATUS: 規劃中 · 尚無實測數據</span>
+    <a href="https://github.com/gradinnovate-capstone/116-project" target="_blank" rel="noopener">專案文件 · GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

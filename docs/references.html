@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>論文與參考資料｜116 Edge AI 機械臂</title>
+<meta name="description" content="SO-101 六大實作模組的論文、官方網站、開源專案與閱讀練習。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">EDGE-AI · 課程地圖</a>
+    <nav aria-label="主選單">
+      <ul class="nav-links">
+        <li><a href="index.html">課程地圖</a></li>
+        <li><a href="modules.html">技術實作</a></li>
+        <li><a href="tests.html">驗收交接</a></li>
+        <li><a href="references.html" aria-current="page">論文與資源</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main><div class="wrap library">
+<div class="page-head"><p class="kicker">Reading Room · SO-101</p><h1>論文與參考資料</h1>
+<p class="lead">先讀相機校正與測試設計，再依分工查閱工具文件。三篇延伸論文供比較方法，第一版以規則完成抓放即可。</p></div>
+<nav class="chips" aria-label="閱讀分類"><a class="chip" href="#papers">研究論文 05</a><a class="chip" href="#web">官方網站與開源文件 05</a><a class="chip" href="#local">專題文件 03</a></nav><h2 id="papers">研究論文</h2>
+<article id="r0"><div><a class="chip" href="modules.html#m4">M4 實作 ↗</a></div>
+<div><small>Zhang · 2000</small><h3><a href="https://www.microsoft.com/en-us/research/publication/a-flexible-new-technique-for-camera-calibration/">A Flexible New Technique for Camera Calibration ↗</a></h3><p>從多個角度拍攝平面標靶，估計相機參數與鏡頭畸變。校正後另選幾個未參與估算的格位，量出桌面定位誤差。</p></div></article>
+<article id="r1"><div><a class="chip" href="modules.html#m6">M6 實作 ↗</a></div>
+<div><small>Calli 等 · 2015</small><h3><a href="https://arxiv.org/abs/1502.03143">Benchmarking in Manipulation Research: The YCB Object and Model Set and Benchmarking Protocols ↗</a></h3><p>看作者如何用共用物件和測試程序比較操作能力。為兩種配件包建立樣本編號、初始格位與判定規則，交由另一組重跑。</p></div></article>
+<article id="r2"><div><a class="chip" href="modules.html#m3">M3 實作 ↗</a></div>
+<div><small>Zhao 等 · 2023 · 延伸</small><h3><a href="https://arxiv.org/abs/2304.13705">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗</a></h3><p>閱讀 ACT 如何把一串動作視為一個單位。把自己的單臂抓放拆成幾段，找出哪些段落結束時必須等感測回報。</p></div></article>
+<article id="r3"><div><a class="chip" href="modules.html#m5">M5 實作 ↗</a></div>
+<div><small>Chi 等 · 2023 · 延伸</small><h3><a href="https://arxiv.org/abs/2303.04137">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗</a></h3><p>對照影像觀測與連續動作序列，列出從規則流程改成模仿學習時，還需要同步記錄哪些資料。</p></div></article>
+<article id="r4"><div><a class="chip" href="modules.html#m5">M5 實作 ↗</a></div>
+<div><small>Black 等 · 2024 · 延伸</small><h3><a href="https://arxiv.org/abs/2410.24164">π₀: A Vision-Language-Action Flow Model for General Robot Control ↗</a></h3><p>比較模型如何使用文字、影像與機器人狀態。畫出本專題的指令邊界，標明哪些檢查與停機行為必須獨立保留。</p></div></article><h2 id="web">官方網站與開源文件</h2>
+<article id="r5"><div><a class="chip" href="modules.html#m1">M1 實作 ↗</a></div>
+<div><small>TheRobotStudio · 開源專案</small><h3><a href="https://github.com/TheRobotStudio/SO-ARM100">SO-ARM100 / SO-101 機構檔案 ↗</a></h3><p>先找到 SO-101 從臂對應的版本，對照底座及夾爪安裝位置。提交改件時記錄來源版本、授權、孔距與試裝差異。</p></div></article>
+<article id="r6"><div><a class="chip" href="modules.html#m2">M2 實作 ↗</a></div>
+<div><small>KiCad · 官方教學</small><h3><a href="https://docs.kicad.org/master/en/getting_started_in_kicad/getting_started_in_kicad.html">Getting Started in KiCad ↗</a></h3><p>依序練習繪製原理圖、指派封裝、佈線及設計規則檢查。送製前核對連接器方向和測試點。</p></div></article>
+<article id="r7"><div><a class="chip" href="modules.html#m2">M2 實作 ↗</a></div>
+<div><small>Espressif · ESP-IDF</small><h3><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html">ESP32 GPIO & RTC GPIO ↗</a></h3><p>核對所用板子的腳位限制與輸入設定。列出有料、無料及訊號異常的判讀方式，說明單一輸入無法區分的情況。</p></div></article>
+<article id="r8"><div><a class="chip" href="modules.html#m3">M3 實作 ↗</a></div>
+<div><small>Hugging Face · LeRobot</small><h3><a href="https://huggingface.co/docs/lerobot/so101">SO-101 組裝與校正 ↗</a></h3><p>依從臂章節核對馬達編號、裝配順序與校正設定。記下機體及軟體版本，讓下一位同學能重建配置。</p></div></article>
+<article id="r9"><div><a class="chip" href="modules.html#m4">M4 實作 ↗</a></div>
+<div><small>OpenCV · Python 教學原始檔</small><h3><a href="https://github.com/opencv/opencv/blob/4.x/doc/py_tutorials/py_calib3d/py_calibration/py_calibration.markdown">Camera Calibration ↗</a></h3><p>跟著範例找棋盤角點、估計相機內參和重投影誤差。區分像素誤差與桌面上以毫米量測的定位誤差。</p></div></article><h2 id="local">專題文件</h2><nav class="chips" aria-label="專題文件">
+<a class="chip" href="https://github.com/gradinnovate-capstone/116-project/blob/main/docs/technical-elements.md">技術盤點與驗收</a>
+<a class="chip" href="https://github.com/gradinnovate-capstone/116-project/blob/main/docs/proposal-mapping.md">提案對照</a>
+<a class="chip" href="module-handoff-template.md" download>交接清單下載 ↓</a></nav></div></main>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <span>EDGE-AI ROBOT ARM · 116 學年度大學專題</span>
+    <span>STATUS: 規劃中 · 尚無實測數據</span>
+    <a href="https://github.com/gradinnovate-capstone/116-project" target="_blank" rel="noopener">專案文件 · GitHub</a>
+  </div>
+</footer>
+</body>
+</html>
