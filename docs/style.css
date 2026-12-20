@@ -212,3 +212,11 @@ table.rec{width:100%;border-collapse:collapse;font-size:14px}
 #ai{margin:1.5rem 0;padding:clamp(14px,3vw,26px);border:1px solid var(--line);background:var(--paper)}
 #ai>h3{margin:0 0 .8em}
 @media(max-width:620px){.syllabus li{padding-left:38px;padding-right:6px}.syllabus li::before{left:5px}}
+
+.sim-guide{margin:2rem 0;padding:clamp(14px,3vw,28px);border:1px solid var(--line);background:var(--paper);overflow-wrap:anywhere}
+.sim-guide h3{margin:0;font-size:1.5rem}
+.sim-guide h4{margin:1.7rem 0 .4rem;font-size:1.1rem;color:var(--blue)}
+.sim-guide p{margin:.7rem 0}
+.sim-guide pre{padding:16px;background:var(--ink);color:white;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.8 var(--mono)}
+.sim-guide code{font-family:var(--mono)}
+.module>.m-body{min-width:0}

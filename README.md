@@ -39,12 +39,16 @@
 
 GitHub Pages 從 `main` 的 `/docs` 發布。提交前檢查公開內容與相對連結，推送後確認 Pages 建置及四頁導覽。整個儲存庫公開，學生個資、評量與私人紀錄請另行保存。
 
+## SO-101 模擬器
+
+[M3 模擬器操作指引](https://gradinnovate-capstone.github.io/116-project/modules.html#simulator) 說明如何安裝 MuJoCo、載入 SO-101 關節與方塊場景，以及比較目標角度與模擬結果。[Python 範例](docs/so101_sim.py) 只操作模擬模型。模型來源為 [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101)，測試版本為 `c78175e250ba`，模型授權為 Apache 2.0。
+
 ## 深度學習與 AI 辨識
 
 [M4 視覺實作](docs/modules.html#ai) 由格位校正延伸到 CNN 遷移學習，M5 接收辨識結果，M6 用保留樣本比較傳統視覺與模型。提供[逐格紀錄範本](docs/vision-record.csv)。這是課程規劃，尚無已訓練模型或實測成績。
 
 ## 論文與參考資料
 
-[閱讀資料庫](https://gradinnovate-capstone.github.io/116-project/references.html) 收錄八篇論文及七份官方或上游文件，附各模組的練習方向。六個[技術模組](docs/modules.html)均依學習目標、閱讀順序、實作練習與驗收條件編排，附原文連結、交付項目與複測步驟。延伸閱讀中的學習式策略不列入第一版驗收。
+[閱讀資料庫](https://gradinnovate-capstone.github.io/116-project/references.html) 收錄八篇論文及十份官方或上游文件，附各模組的練習方向。六個[技術模組](docs/modules.html)均依學習目標、閱讀順序、實作練習與驗收條件編排，附原文連結、交付項目與複測步驟。延伸閱讀中的學習式策略不列入第一版驗收。
 
 執行 `python3 scripts/check_site.py` 檢查四頁導覽、檔案與錨點。部署後執行 `python3 scripts/check_site.py --base https://gradinnovate-capstone.github.io/116-project/` 比對線上檔案。外部文獻與工具網站需另行核對。

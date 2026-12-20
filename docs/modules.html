@@ -33,6 +33,7 @@
       <a class="chip" href="#m1"><b>M1</b>治具設計與 CAD 製圖</a>
       <a class="chip" href="#m2"><b>M2</b>感測 PCB 與 ESP32</a>
       <a class="chip" href="#m3"><b>M3</b>伺服控制</a>
+      <a class="chip" href="#simulator">MuJoCo 模擬器</a>
       <a class="chip" href="#m4"><b>M4</b>相機校正與 AI 辨識</a>
       <a class="chip" href="#ai">深度學習實作</a>
       <a class="chip" href="#m5"><b>M5</b>任務流程整合</a>
@@ -132,13 +133,17 @@
         <ol class="syllabus">
           <li><small>Hugging Face · LeRobot</small><a href="https://huggingface.co/docs/lerobot/so101">SO-101 組裝與校正 ↗</a><p>閱讀從臂設定與校正說明，整理馬達編號、方向與原點。</p></li>
           <li><small>專題文件</small><a href="https://github.com/gradinnovate-capstone/116-project/blob/main/docs/technical-elements.md">技術盤點與驗收</a><p>先確認手動測試順序、工作範圍與停止條件。</p></li>
+          <li><small>Google DeepMind · MuJoCo Menagerie</small><a href="https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101">SO-101 模型與場景 ↗</a><p>先查看模型的關節名稱、夾爪設定與場景檔案，並確認使用的模型版本。</p></li>
+          <li><small>MuJoCo · Python</small><a href="https://mujoco.readthedocs.io/en/stable/python.html">安裝套件與載入模型 ↗</a><p>閱讀 Python 套件安裝與模型檢視器的啟動方式。</p></li>
+          <li><small>MuJoCo · Simulate</small><a href="https://mujoco.readthedocs.io/en/stable/programming/samples.html#simulate">模擬器操作說明 ↗</a><p>練習暫停模擬、調整單一關節的目標角度，並觀察機械臂的位置變化。</p></li>
           <li><small>Zhao 等 · 2023 · 延伸</small><a href="https://arxiv.org/abs/2304.13705">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗</a><p>延伸｜讀 ACT 的動作分段方法，標出單臂流程中須等待感測回報的位置。</p></li>
         </ol>
         <div class="m-cols">
           <div class="m-box">
             <h3>實作練習 <span class="en">Exercises</span></h3>
             <ul>
-              <li>單軸角度控制與行程極限校正。</li>
+              <li>先用下方的 MuJoCo 模擬器觀察單一關節的轉動方向，再比對實機的校正結果。</li>
+              <li>分別校正各關節的原點與活動範圍。</li>
               <li>定義抓取、搬移、放置的關鍵點姿態，做多軸協調。</li>
               <li>調整移動速度與加減速設定，避免零件掉落或機械臂碰撞。</li>
               <li>測試手動停機、通訊中斷與重新連線三種情況，分別記錄發生時間和機械臂的反應。</li>
@@ -154,6 +159,39 @@
           </div>
         </div>
 
+        <div id="simulator" class="sim-guide">
+          <p class="kicker">M3 · SO-101 Simulator</p>
+          <h3>使用 MuJoCo 模擬機械臂</h3>
+          <p>沒有實機時，可以在電腦上觀察各關節的轉動方向、夾爪的開合，以及夾爪接觸方塊時的變化。以下指令會在本機執行模擬，不需要連接機械臂。</p>
+          <h4>1. 準備 Python 環境</h4>
+          <p>先安裝 Python 3.11 和 Git，建立一個空白資料夾，再從該資料夾開啟終端機。請依作業系統選擇一組指令。</p>
+          <p><strong>macOS 或 Linux</strong></p>
+          <pre><code>python3 -m venv .venv
+source .venv/bin/activate</code></pre>
+          <p><strong>Windows 命令提示字元（cmd）</strong></p>
+          <pre><code>py -3.11 -m venv .venv
+.venv&#92;Scripts&#92;activate.bat</code></pre>
+          <h4>2. 安裝 MuJoCo 並下載 SO-101 模型</h4>
+          <p>啟用虛擬環境後，依序執行下列指令。請保留模型資料夾內的 assets 目錄，場景檔會從這裡讀取機械臂的零件外形。</p>
+          <pre><code>python -m pip install mujoco==4.2.0
+git clone --depth 1 --filter=blob:none --sparse https://github.com/google-deepmind/mujoco_menagerie.git
+git -C mujoco_menagerie sparse-checkout set robotstudio_so101
+git -C mujoco_menagerie rev-parse HEAD</code></pre>
+          <p>最後一行會顯示模型的版本編號。請將它記在實驗紀錄中。範例測試使用 Python 3.11.13、MuJoCo 4.2.0 與 MuJoCo Menagerie 版本 <code>c78175e250ba</code>。模型採 Apache 2.0 授權。</p>
+          <h4>3. 練習控制關節</h4>
+          <pre><code>python -m mujoco.viewer --mjcf=mujoco_menagerie/robotstudio_so101/scene.xml</code></pre>
+          <p>在檢視器中展開「Control」面板。先小幅調整 <code>shoulder_pan</code>，觀察底座上方的關節如何轉動。將設定調回原值，再調整 <code>gripper</code>，觀察夾爪的開合。每次只改變一個設定，方便比較前後的差異。</p>
+          <h4>4. 觀察夾爪與方塊的接觸</h4>
+          <p>關閉上一個視窗後，執行下列指令開啟含有方塊的場景。場景內的方塊可以移動。載入場景本身不會自動執行抓取動作。</p>
+          <pre><code>python -m mujoco.viewer --mjcf=mujoco_menagerie/robotstudio_so101/scene_box.xml</code></pre>
+          <p>若要從預設的夾取姿勢開始，可下載下方的 Python 範例，將檔案放在與 <code>mujoco_menagerie</code> 資料夾相同的目錄層級，再執行範例。</p>
+          <a class="btn ghost" href="so101_sim.py" download>下載 Python 模擬範例 ↓</a>
+          <pre><code>python so101_sim.py</code></pre>
+          <p>程式會依序載入兩個場景，各執行 500 個模擬步驟，並在終端機顯示目標角度與模擬角度。第二個場景會載入名為 <code>pickup</code> 的預設姿勢。這個範例不會開啟視窗。</p>
+          <h4>5. 整理模擬結果</h4>
+          <p>在第一個場景中，將程式的目標角度從 0.15 弧度改為 −0.15 弧度，再執行一次。記錄兩次的目標角度、模擬角度和差值，並說明轉動方向如何改變。</p>
+          <p>模擬紀錄與實機紀錄應分開保存。夾持力、機構間隙、感測器回報和斷線停機功能仍須在實機上驗證。</p>
+        </div>
         <div class="criteria"><h3>驗收條件</h3><ul><li>確認活動範圍內沒有障礙物後，讓機械臂從原點移至指定格位，抓取並放置零件。記錄預定位置與實際落點，確認過程中沒有碰撞或零件掉落。</li><li>提供停機、斷線及重新連線紀錄。重新連線後須等人工確認才能重新啟動。</li></ul></div>
         <div class="m-retest">
           <h3>複測步驟</h3>
