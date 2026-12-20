@@ -29,3 +29,12 @@
 - 不將教學臂直接視為量產設備；測試規格、預算、設備清單及里程碑由實測和老師確認後再定。
 - 原始提案的成員姓名不在本 Repository 複製；正式組員分工由老師與學生確認。
 - 所有第三方內容、自製成果及校內資源支持的成果需分別記錄來源與授權。不得將任何憑證或私人資料提交到 Repository。
+
+## 課程地圖與網站維護
+
+- [課程地圖](https://gradinnovate-capstone.github.io/116-project/) · [技術實作](docs/modules.html) · [驗收交接](docs/tests.html)
+- [GitHub 儲存庫](https://github.com/gradinnovate-capstone/116-project)
+
+在專案根目錄執行 `python3 -m http.server 8116 --bind 127.0.0.1 --directory docs`，開啟 http://127.0.0.1:8116/ 預覽。網站使用靜態 HTML，規劃文件修改後需同步更新對應頁面。
+
+GitHub Pages 從 `main` 的 `/docs` 發布。提交前檢查公開內容與相對連結，推送後確認 Pages 建置及三頁導覽。整個儲存庫公開，學生個資、評量與私人紀錄請另行保存。

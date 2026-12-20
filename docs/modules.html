@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>技術實作｜116 Edge AI 機械臂</title><link rel="stylesheet" href="style.css"></head>
+<body><header><nav><a class="brand" href="index.html"><b>◈ 116</b>　機械臂專題</a><a href="index.html">課程地圖</a><a href="modules.html" aria-current="page">技術實作</a><a href="tests.html">驗收交接</a></nav></header>
+<main><div class="intro"><small>LAB　/　六人建議分工</small><h1>技術實作</h1><p>每人主責一項，至少上機一次。整合前共同約定座標、單位、逾時處理和訊息格式。第一版採固定規則，語言模型僅供延伸選做，不控制馬達或停機。</p></div><section class="grid"><article id="m1"><small>01 / 06</small><h2>機構與治具</h2><p>選擇夾爪、托盤定位座或感測支架，從 CAD 出圖到試裝，依量測結果改版。</p><b>交付紀錄</b><p>CAD、STEP／STL、材料公差與兩版量測紀錄</p></article>
+<article id="m2"><small>02 / 06</small><h2>韌體與電路</h2><p>用 ESP32 讀取夾爪感測訊號，設計低壓 PCB，區分有料、無料與異常。</p><b>交付紀錄</b><p>KiCad、Gerber、BOM、接線圖與測試紀錄</p></article>
+<article id="m3"><small>03 / 06</small><h2>伺服與動作</h2><p>沿用 SO-101 控制介面，校正原點，在固定格位逐一測試抓、放與停止。</p><b>交付紀錄</b><p>馬達設定、動作介面與校正程序</p></article>
+<article id="m4"><small>04 / 06</small><h2>相機與座標</h2><p>固定相機、光源與料盤，先用標記建立格位辨識基準，再將像素換算為桌面座標。</p><b>交付紀錄</b><p>樣本圖、校正檔、腳本與辨識失敗案例</p></article>
+<article id="m5"><small>05 / 06</small><h2>規則與任務整合</h2><p>串接辨識、抓取、確認、放置。辨識不明或抓取失敗時，暫停並提示人工檢查。</p><b>交付紀錄</b><p>狀態機、格位設定、操作介面與日誌</p></article>
+<article id="m6"><small>06 / 06</small><h2>測試與交接</h2><p>同一批樣品重跑測試，分開統計辨識錯誤與抓放錯誤，請另一位同學複測。</p><b>交付紀錄</b><p>測試樣本、環境版本、原始紀錄與重跑步驟</p></article>
+</section><aside class="practice" aria-labelledby="practice-title">
+<h2 id="practice-title">上機前，先想好怎麼複測</h2>
+<p>選擇一個主責模組，和另一位同學交換紀錄。讓對方只看文件，就能判斷哪一步需要修改。</p>
+<details><summary>機構製造 · 試裝時孔位對不上，怎麼找原因？</summary><p>在 CAD 圖上標出基準面與孔距。列出設計值和實測值，附上試裝照片。改版後沿用同一基準再量一次，保留兩個版本。</p></details>
+<details><summary>韌體與電路 · 訊號中斷和夾爪空著有何不同？</summary><p>分別記錄有料、無料與訊號異常的輸入和回報。讓同學對照接線圖與測試點，確認系統能區分「無料」與「無法判斷」。</p></details>
+<details><summary>動作控制 · 如何確認復線後不會自行續跑？</summary><p>在老師監督下按核准的測試程序記錄斷線前、停止時與復線後的狀態。標明哪一筆人工命令允許重新開始。</p></details>
+<details><summary>相機與視覺 · 位置偏移發生在哪一步？</summary><p>保存同一格位的原圖、像素座標和換算後的桌面座標。標示原點、方向與單位，請同學用同一份校正檔重算。</p></details>
+<details><summary>任務整合 · 辨識不明時會送出抓取命令嗎？</summary><p>先以模擬輸入重播辨識不明的情境。檢查流程是否暫停並提示人工檢查，附上時間、狀態轉換與命令紀錄。</p></details>
+<details><summary>測試與交接 · 如何分辨看錯和抓錯？</summary><p>每次記錄預期格位、辨識格位、實際抓取與放置結果。先核對辨識，再判斷動作。未執行的步驟標為未測。</p></details>
+<p><a href="module-handoff-template.md" download>下載模組交接清單（Markdown） ↓</a></p>
+</aside>
+<br><a class="btn" href="tests.html">進入驗收交接　→</a></main>
+<footer><div>116 學年度大學專題　／　規劃中，尚未實測<a href="https://github.com/gradinnovate-capstone/116-project">GitHub 專題文件 ↗</a></div></footer></body></html>
