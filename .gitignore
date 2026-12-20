@@ -1,0 +1,16 @@
+# Credentials and private local configuration
+keystore/
+**/keystore/
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Local files
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
