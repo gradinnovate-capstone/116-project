@@ -24,12 +24,14 @@
 
 <main><div class="wrap library">
 <div class="page-head"><p class="kicker">Reading Room · SO-101</p><h1>論文與參考資料</h1>
-<p class="lead">先讀相機校正與測試設計，再搭配 MobileNetV2 和 PyTorch 練習零件分類。三篇延伸論文供比較方法，第一版以規則完成抓放即可。</p></div>
-<nav class="chips" aria-label="閱讀分類"><a class="chip" href="#papers">研究論文 07</a><a class="chip" href="#web">官方網站與開源文件 07</a><a class="chip" href="#local">專題文件 03</a></nav><h2 id="papers">研究論文</h2>
+<p class="lead">先讀相機校正與測試設計，再搭配 MobileNetV2 和 PyTorch 練習零件分類。延伸論文供比較方法，第一版以規則完成抓放即可。</p></div>
+<nav class="chips" aria-label="閱讀分類"><a class="chip" href="#papers">研究論文 08</a><a class="chip" href="#web">官方網站與開源文件 07</a><a class="chip" href="#local">專題文件 03</a></nav><h2 id="papers">研究論文</h2>
 <article id="r0"><div><a class="chip" href="modules.html#m4">M4 實作 ↗</a></div>
 <div><small>Zhang · 2000</small><h3><a href="https://www.microsoft.com/en-us/research/publication/a-flexible-new-technique-for-camera-calibration/">A Flexible New Technique for Camera Calibration ↗</a></h3><p>從多個角度拍攝平面標靶，估計相機參數與鏡頭畸變。校正後另選幾個未參與估算的格位，量出桌面定位誤差。</p></div></article>
 <article id="cnn"><div><a class="chip" href="modules.html#ai">M4 實作 ↗</a></div><div><small>Sandler 等 · 2018</small><h3><a href="https://arxiv.org/abs/1801.04381">MobileNetV2: Inverted Residuals and Linear Bottlenecks ↗</a></h3><p>找出倒殘差結構與線性瓶頸，說明輕量化設計如何影響運算量，並在目標設備量測推論時間。</p></div></article>
 <article id="yolo"><div><a class="chip" href="modules.html#ai">M4 實作 ↗</a></div><div><small>Redmon 等 · 2016</small><h3><a href="https://arxiv.org/abs/1506.02640">You Only Look Once: Unified, Real-Time Object Detection ↗</a></h3><p>對照固定格位分類與整張圖偵測。若零件可任意擺放，除了類別還需要哪些位置標註？</p></div></article>
+<article id="digit"><div><a class="chip" href="modules.html#m2">M2 實作 ↗</a></div>
+<div><small>Lambeta 等 · 2020 · 延伸</small><h3><a href="https://arxiv.org/abs/2005.14679">DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor with Application to In-Hand Manipulation ↗</a></h3><p>比較觸覺影像與單點有料訊號能回答的問題，說明本專題選擇感測方式的理由。</p></div></article>
 <article id="r1"><div><a class="chip" href="modules.html#m6">M6 實作 ↗</a></div>
 <div><small>Calli 等 · 2015</small><h3><a href="https://arxiv.org/abs/1502.03143">Benchmarking in Manipulation Research: The YCB Object and Model Set and Benchmarking Protocols ↗</a></h3><p>看作者如何用共用物件和測試程序比較操作能力。為兩種配件包建立樣本編號、初始格位與判定規則，交由另一組重跑。</p></div></article>
 <article id="r2"><div><a class="chip" href="modules.html#m3">M3 實作 ↗</a></div>

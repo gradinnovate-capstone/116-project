@@ -195,3 +195,20 @@ table.rec{width:100%;border-collapse:collapse;font-size:14px}
 #ai .m-body > h3{margin:1.5em 0 .4em;color:var(--blue);font-size:1.1rem}
 #ai .m-body > p,#ai-test .m-retest p{margin:.55em 0;color:var(--ink-2);max-width:48em}
 #ai .chips{margin-top:1.3rem}
+
+/* 模組閱讀清單與驗收 */
+.unit-label,.criteria h3{font-size:1.08rem;margin:1.25rem 0 .45rem}
+.syllabus{list-style:none;counter-reset:source;padding:0;margin:0 0 1.4rem;background:var(--paper)}
+.syllabus li{counter-increment:source;position:relative;padding:14px 14px 14px 58px;border-top:1px solid var(--line)}
+.syllabus li::before{content:counter(source,decimal-leading-zero);position:absolute;left:12px;top:15px;font:600 16px var(--mono);color:var(--blue)}
+.syllabus small,.syllabus a{display:block}
+.syllabus small,.syllabus p{color:var(--ink-2)}
+.syllabus a{font-weight:650;color:var(--blue);overflow-wrap:anywhere;text-underline-offset:3px}
+.syllabus p{margin:.2rem 0 0;font-size:.94rem}
+.criteria{border-left:4px solid var(--blue);background:white;padding:12px 18px;margin:18px 0}
+.criteria h3,.criteria ul{margin:0}
+.criteria ul{padding-left:1.25em}
+.criteria li{margin-top:.45rem}
+#ai{margin:1.5rem 0;padding:clamp(14px,3vw,26px);border:1px solid var(--line);background:var(--paper)}
+#ai>h3{margin:0 0 .8em}
+@media(max-width:620px){.syllabus li{padding-left:38px;padding-right:6px}.syllabus li::before{left:5px}}

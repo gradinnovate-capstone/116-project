@@ -45,6 +45,6 @@ GitHub Pages 從 `main` 的 `/docs` 發布。提交前檢查公開內容與相�
 
 ## 論文與參考資料
 
-[閱讀資料庫](https://gradinnovate-capstone.github.io/116-project/references.html) 收錄七篇論文及七份官方或上游文件，附各模組的練習方向。延伸閱讀中的學習式策略不列入第一版驗收。
+[閱讀資料庫](https://gradinnovate-capstone.github.io/116-project/references.html) 收錄八篇論文及七份官方或上游文件，附各模組的練習方向。六個[技術模組](docs/modules.html)均依學習目標、閱讀順序、實作練習與驗收條件編排，附原文連結、交付項目與複測問題。延伸閱讀中的學習式策略不列入第一版驗收。
 
 執行 `python3 scripts/check_site.py` 檢查四頁導覽、檔案與錨點。部署後執行 `python3 scripts/check_site.py --base https://gradinnovate-capstone.github.io/116-project/` 比對線上檔案。外部文獻與工具網站需另行核對。

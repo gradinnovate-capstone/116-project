@@ -13,11 +13,18 @@ class Page(HTMLParser):
         super().__init__()
         self.links = []
         self.ids = set()
+        self.modules = {}
+        self.active = None
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
 
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
+        if tag == "section" and "module" in data.get("class", "").split():
+            self.active = data["id"]
+            self.modules[self.active] = {"labels": set(), "links": set()}
+        if self.active and tag == "a":
+            self.modules[self.active]["links"].add(data["href"])
         if "id" in data:
             if data["id"] in self.ids:
                 raise ValueError(f"Duplicate ID {data['id']}")
@@ -27,9 +34,34 @@ class Page(HTMLParser):
                 self.links.append(data[key])
 
 
+    def handle_data(self, data):
+        if self.active:
+            self.modules[self.active]["labels"].add(data.strip())
+
+    def handle_endtag(self, tag):
+        if tag == "section":
+            self.active = None
+
+
 def check(base):
     pages = {path.name: Page(path) for path in ROOT.glob("*.html")}
     required = {"index.html", "modules.html", "tests.html", "references.html"}
+    modules = pages["modules.html"].modules
+    if set(modules) != {f"m{i}" for i in range(1, 7)}:
+        raise ValueError("Expected modules M1 through M6")
+    labels = {"學習目標", "閱讀順序", "實作練習", "驗收條件"}
+    linked = set()
+    for name, module in modules.items():
+        if not labels.issubset(module["labels"]) or not any(
+            link.startswith("https://") for link in module["links"]
+        ):
+            raise ValueError(f"{name}: incomplete syllabus")
+        linked.update(module["links"])
+    sources = {link for link in pages["references.html"].links
+               if link.startswith("https://") and link.rstrip("/") !=
+               "https://github.com/gradinnovate-capstone/116-project"}
+    if sources - linked:
+        raise ValueError(f"Unassigned readings: {sources - linked}")
     files = set(required)
     for name, page in pages.items():
         if not required.issubset(page.links):
