@@ -51,34 +51,60 @@
 <section class="module" id="m3">
 <div class="m-side"><span class="m-code">M3</span><span class="m-role">控制</span></div>
 <div class="m-body"><h2>球路模擬與落點預測</h2><a class="switch" href="modules.html#m3">另一條路徑 · SO-101 M3 →</a>
-<h3 class="unit-label">學習目標</h3><p>用初速、仰角和出球高度描述球路，理解模擬參數與馬達控制訊號的差別。</p>
+<h3 class="unit-label">學習目標</h3><p>學習從側面和上方觀察球路，分辨重力、空氣阻力、馬格努斯力和桌面摩擦對落點及反彈的影響。</p>
 <h3 class="unit-label">閱讀順序</h3><ol class="syllabus"><li><small>Rhea · C++</small><a href="https://github.com/joshpmmst/Rhea/blob/main/firmware/main/PWMMotors.hpp">馬達控制程式 ↗</a><p>比較程式送出的控制訊號和實際球速。兩者之間的關係需要透過量測建立。</p></li>
 <li><small>Dittrich 等 · AIMY</small><a href="https://arxiv.org/abs/2210.06048">AIMY: An Open-source Table Tennis Ball Launcher for Versatile and High-fidelity Trajectory Generation ↗</a><p>閱讀三輪發球器的設計與實驗方法，區分發球設定、球速、旋轉與落點。</p></li>
+<li><small>NASA Glenn · 空氣動力學</small><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-lift-of-a-spinning-ball/">Ideal Lift of a Spinning Ball ↗</a><p>先從旋轉球的氣流圖理解受力方向，再比較上旋與側旋如何改變軌跡。</p></li>
+<li><small>Conti 等 · 2026 預印本</small><a href="https://arxiv.org/abs/2606.28805">Physics Models for Sim-to-Real Transfer in Professional-Level Robot Table Tennis ↗</a><p>閱讀飛行與桌面碰撞模型，對照阻力係數、旋轉比與接觸點的滑動速度。</p></li>
 <li><small>延伸模擬器 · 原始碼</small><a href="https://github.com/Josef37/TableTennisTrajectory">TableTennisTrajectory ↗</a><p>對照空氣阻力、馬格努斯效應與桌面摩擦的模型，找出簡化拋體模型省略的物理現象。</p></li>
 </ol>
 <div class="m-cols"><div class="m-box"><h3>實作練習</h3><p>用下方的模擬器固定仰角與高度，只改變初速。記下每次球是否過網，以及第一次到達桌面高度的位置。</p><p>將初速調回原值，改變仰角。比較兩組軌跡在球網上方的高度，以及落點與目標的距離。</p></div><div class="m-box"><h3>觀察重點</h3><p>模擬器使用球離開發球器後的速度。實機上的飛輪轉速、球與輪面的摩擦和旋轉都會影響出球結果。</p></div></div><div id="simulator" class="sim-guide">
-<p class="kicker">Simulator · 2D</p><h3>桌球落點模擬器</h3>
-<p>拖曳滑桿，觀察球路與目標區的相對位置。橫軸從發球端起算，藍色區域代表練習目標。可保留一條軌跡作為比較。</p>
+<p class="kicker">Flight lab · 3D</p><h3>桌球落點模擬器</h3>
+<p>先用預設值比較五條球路。選擇一種旋轉後，粗實線會標出這顆球的軌跡。左右方向以站在發球器後方面向球網的人為準。</p>
 <form id="flight">
-<label>初速 <output for="speed"></output><input id="speed" type="range" min="2" max="10" step=".1" value="6"></label>
-<label>仰角 <output for="angle"></output><input id="angle" type="range" min="-5" max="25" value="9"></label>
-<label>出球高度 <output for="height"></output><input id="height" type="range" min=".1" max=".6" step=".01" value=".30"></label>
-<svg viewBox="0 -30 580 332" role="img" aria-label="球路側視圖。圖下方列出模擬結果。">
-<rect width="580" height="302" fill="#fff"/>
-<rect x="392" width="72" y="234" height="24" fill="#c1e2ff"/>
-<path d="M32 77H548M32 167H548" stroke="#c1d7ec" stroke-dasharray="5 6"/>
-<path d="M32 257H525.2M278.6 257V229.55" stroke="#102d44" stroke-width="4"/>
-<g font-size="16" fill="#20445c"><text x="8" y="70">1 m</text><text x="8" y="160">0.5 m</text><text x="16" y="284">0 m</text><text x="256" y="284">球網</text><text x="402" y="252">目標區</text><text x="490" y="284">2.74 m</text></g>
-<path id="previous" fill="none" stroke="#72859a" stroke-dasharray="6 5" stroke-width="3"/>
-<path id="curve" fill="none" stroke="#0074e4" stroke-width="4"/>
-<circle id="ball" r="6" fill="#ea6624"/>
-</svg>
-<p id="outcome" aria-live="polite"></p>
-<div class="cta-row"><button type="button" class="btn primary" id="keep">保留軌跡</button><button type="reset" class="btn ghost">還原設定</button></div>
-<p id="comparison"></p></form>
-<p>這個二維模型假設球是質點，只考慮重力。水平距離為 x 時，球的高度為 h + x tan θ − 9.81 x² / (2 v² cos² θ)。式中的 h 是出球高度，v 是初速，θ 是仰角。長度以公尺計算。</p>
-<p>球網設在 1.37 公尺處，高度設為 0.1525 公尺。目標區是距離起點 2 至 2.4 公尺的桌面。軌跡在碰網、到達桌面或飛出桌邊時結束。模型省略空氣阻力、旋轉和彈跳，無法用來換算 Rhea 馬達設定。</p>
-<noscript>請啟用 JavaScript 操作滑桿，也可以利用上方公式在試算表計算球路。</noscript>
+<fieldset><legend>選擇球路</legend><div class="spin-choices"><label><input type="radio" name="rotation" value="flat" checked><span>無旋轉</span></label><label><input type="radio" name="rotation" value="top"><span>上旋</span></label><label><input type="radio" name="rotation" value="back"><span>下旋</span></label><label><input type="radio" name="rotation" value="left"><span>左側旋</span></label><label><input type="radio" name="rotation" value="right"><span>右側旋</span></label></div></fieldset>
+<div class="sliders"><label for="speed">初速 <output id="speedValue" for="speed"></output><input id="speed" type="range" min="2" max="10" step="0.1" value="6.5"></label>
+<label for="angle">仰角 <output id="angleValue" for="angle"></output><input id="angle" type="range" min="-5" max="25" step="1" value="10"></label>
+<label for="height">球心起始高度 <output id="heightValue" for="height"></output><input id="height" type="range" min="0.1" max="0.6" step="0.01" value="0.3"></label>
+<label for="spin">初始轉速 <output id="spinValue" for="spin"></output><input id="spin" type="range" min="0" max="100" step="5" value="35"></label>
+<label for="e">恢復係數 e <output id="eValue" for="e"></output><input id="e" type="range" min="0.4" max="1" step="0.05" value="0.85"></label>
+<label for="mu">摩擦係數 μ <output id="muValue" for="mu"></output><input id="mu" type="range" min="0" max="0.5" step="0.05" value="0.2"></label>
+</div>
+<div class="switches"><label><input type="checkbox" id="drag" checked> 空氣阻力</label><label><input type="checkbox" id="magnus" checked> 馬格努斯力</label><label><input type="checkbox" id="rebound" checked> 桌面反彈</label><label><input type="checkbox" id="overlay" checked> 疊加五種球路</label></div>
+<div class="cta-row"><button type="button" class="btn primary" id="keep">保留目前軌跡</button><button type="reset" class="btn ghost">還原設定</button></div>
+<p id="comparison"></p>
+<p id="outcome" aria-live="polite"></p><p id="impact"></p>
+<div class="key"><span>● 無旋轉</span><span>● 上旋</span><span>● 下旋</span><span>● 左側旋</span><span>● 右側旋</span></div>
+<figure><figcaption>側視圖 · 觀察過網高度與反彈</figcaption><svg id="side" viewBox="0 0 688 258" role="img" aria-label="球心高度與前進距離"></svg></figure>
+<figure><figcaption>俯視圖 · 觀察左右偏移</figcaption><svg id="overhead" viewBox="0 0 688 258" role="img" aria-label="從發球端往前看，向左偏的球畫在中線上方"></svg></figure>
+<p>圓點標記球與桌面的接觸位置，叉號代表觸網。綠色目標區位於距離發球端 2 至 2.4 公尺、距中線左右各 15 公分的範圍。圖表會依球路自動調整比例。</p>
+<div class="tbl-wrap" tabindex="0" role="region" aria-label="球路數據，可左右捲動">
+<table class="rec"><caption>相同出球條件下的五種球路</caption>
+<thead><tr><th>初始旋轉</th><th>首落點</th><th>縱距<br>m</th><th>偏離中線</th><th>過網餘裕<br>cm</th><th>反彈後前進速度<br>m/s</th></tr></thead>
+<tbody id="results"></tbody></table></div>
+<p>縱距從發球端桌緣起算。過網餘裕是球底通過球網平面時，高於網頂的距離。負值表示會觸網。「—」代表沒有對應的量測點。所有數值均為模擬結果。</p>
+</form>
+<noscript>啟用 JavaScript 後即可操作模擬器。</noscript>
+<h4>練習一　比較上旋與下旋</h4>
+<p>固定出球條件，先選上旋，再選下旋。觀察兩條球路的最高點、過網餘裕和首落點。關閉馬格努斯力後再比較一次。這時兩顆球在第一次落桌前的軌跡會重合，落桌後仍可能因摩擦而分開。</p>
+<h4>練習二　比較左右側旋</h4>
+<p>在俯視圖比較左側旋與右側旋。固定轉速，逐步提高初速，觀察球第一次落桌的距離與側向偏移量之間的關係。若球飛出桌邊，可降低初速再觀察。</p>
+<h4>練習三　分開觀察阻力和反彈</h4>
+<p>選擇無旋轉，關閉疊加顯示並保留軌跡。關閉空氣阻力，比較第一次落點。再開啟阻力，調整恢復係數，觀察反彈後的高度。最後改變摩擦係數，比較反彈前後的前進速度。</p>
+<h4 id="physics">球在空中受到的力</h4>
+<p><strong>重力與空氣阻力。</strong>重力使球向下加速。空氣阻力的方向與球相對空氣的速度相反，大小為 ½ρACᴅv²。ρ 是空氣密度，A 是球的迎風面積，Cᴅ 是阻力係數，v 是相對風速。當其他條件相同時，球速加倍，這個模型的阻力就會變成四倍。</p>
+<p><strong>馬格努斯效應。</strong>旋轉會改變球周圍的氣流，使球受到垂直於飛行方向的力。方向由角速度向量與速度向量的外積 ω × v 決定。向前飛行時，上旋使球向下彎，下旋使球受到向上的力，側旋則讓球向左或向右偏移。</p>
+<h4>球碰到桌面時的速度變化</h4>
+<p>恢復係數 e 決定垂直速度的變化。若球以每秒 2 公尺的垂直速度向下撞擊桌面，e 為 0.85 時，碰撞後的垂直速度就是每秒 1.7 公尺向上。這是計算示例。</p>
+<p>摩擦力的方向與球底相對桌面的滑動方向相反。上旋夠快時，球底可能向後滑，桌面摩擦便會讓球向前加速。下旋時，球底向前滑，摩擦會使前進速度降低。即使出球時沒有旋轉，反彈後也可能開始旋轉。</p>
+<details><summary>模型參數、數值方法與限制</summary>
+<p>假設空氣靜止，球從發球端中線出發。球質量為 2.7 公克，半徑為 2 公分，空氣密度為 1.2 kg/m³，重力加速度為 9.81 m/s²。球桌長 2.74 公尺、寬 1.525 公尺，球網高 15.25 公分。</p>
+<p>模擬採固定阻力係數 0.5。升力大小為 ½ρACʟv²，Cʟ 取 0.45 Rω⊥ / v 與 0.35 中較小的值。R 是半徑，ω⊥ 是垂直於速度方向的角速度分量，單位為弧度／秒。每秒轉數乘以 2π 可換算成弧度／秒。初始無旋轉的球不受轉速滑桿影響。關閉空氣阻力只會停用阻力項。若想觀察只有重力的拋體運動，也要關閉馬格努斯力及反彈。</p>
+<p>每 0.002 秒用中點法更新位置與速度。飛行時假設轉速固定。碰撞時以薄球殼的轉動慣量 ⅔mR² 計算，切向衝量取停止滑動所需的大小，並以摩擦係數 μ 乘上法向衝量為上限，同步更新球速與角速度。</p>
+<p>模型只計算一次桌面反彈。球觸網時停止，飛出桌面範圍時則計算到球底降至桌面高度為止。模型未包含擦邊、球網變形、氣流擾動或飛行中的轉速衰減。各項係數是教學近似值，尚未以 Rhea 實機校正。</p>
+</details>
+<p><a href="landing.csv" download>下載球路實驗紀錄表（CSV） ↓</a></p><p>延伸閱讀可從 <a href="references.html#lift">NASA 旋轉球受力圖解</a>開始，再對照 <a href="references.html#impact-model">Conti 等人的桌球物理模型</a>與<a href="#m5">軌跡預測研究</a>。</p>
+
 </div>
 <div class="m-retest"><h3>下一步</h3><p>接著用影片找出球真正接觸桌面的時間和位置。</p><a class="chip" href="#m4">追蹤桌球與定位第一次彈跳 →</a></div></div></section>
 <section class="module" id="m4">
@@ -107,8 +133,9 @@
 <li><small>AIMY · 資料集 DOI</small><a href="https://webdav.tuebingen.mpg.de/aimy/">Table Tennis Ball Trajectories with Spin ↗</a><p>從研究網站的 Dataset 連結查閱資料集（DOI 10.17617/3.BIVUVL）。資料庫可能限制存取，若無法下載，可改用自己的影片或球路模擬紀錄。</p></li>
 <li><small>研究程式</small><a href="https://github.com/intelligent-soft-robots/aimy_target_shooting">AIMY Target Shooting ↗</a><p>對照指定目標位置和預測落點的方式。AIMY 與 Rhea 的機構不同，控制參數需要分別校正。</p></li>
 </ol>
-<div class="m-cols"><div class="m-box"><h3>實作練習</h3><p>先定義目標區和每組球數。將用來調整設定的資料與用來比較結果的資料分開。以相同的球、目標和拍攝方式記錄兩組結果。</p><p>命中率是命中球數除以總發球數。觸網及出界也要計入總數。無法判讀的球另列數量，可用全部未命中與全部命中兩種假設估計範圍。</p></div><div class="m-box"><h3>觀察重點</h3><p>對能量測的落點分別計算左右、前後方向的平均偏差，以及各方向的標準差。平均偏差變小代表更接近目標，標準差變小代表落點更集中。</p></div></div><p>記錄時以球桌靠近發球器的左角為原點，沿桌長記為 x，沿桌寬記為 y。請分開保存模擬和實測資料。二維模擬只提供縱向距離 x，橫向座標 y 請留白。</p><a class="chip" download href="landing.csv">下載落點紀錄表（CSV） ↓</a><div class="m-retest"><h3>下一步</h3><p>挑一個誤差最大的案例，回到影像與控制紀錄，找出下一次想單獨改變的條件。</p><a class="chip" href="#m4">回到影像分析 →</a></div></div></section>
+<div class="m-cols"><div class="m-box"><h3>實作練習</h3><p>先定義目標區和每組球數。將用來調整設定的資料與用來比較結果的資料分開。以相同的球、目標和拍攝方式記錄兩組結果。</p><p>命中率是命中球數除以總發球數。觸網及出界也要計入總數。無法判讀的球另列數量，可用全部未命中與全部命中兩種假設估計範圍。</p></div><div class="m-box"><h3>觀察重點</h3><p>對能量測的落點分別計算左右、前後方向的平均偏差，以及各方向的標準差。平均偏差變小代表更接近目標，標準差變小代表落點更集中。</p></div></div><p>記錄時以球桌靠近發球器的左角為原點，沿桌長記為 x，沿桌寬記為 y。請分開保存模擬和實測資料。模擬器的縱距就是 x。將左右偏移量換算成公尺，以半桌寬 0.7625 公尺為基準，向左偏時減去偏移量，向右偏時加上偏移量，即可得到 y。</p><a class="chip" download href="landing.csv">下載落點紀錄表（CSV） ↓</a><div class="m-retest"><h3>下一步</h3><p>挑一個誤差最大的案例，回到影像與控制紀錄，找出下一次想單獨改變的條件。</p><a class="chip" href="#m4">回到影像分析 →</a></div></div></section>
 </main>
+<script src="physics.js" defer></script>
 <script src="flight.js" defer></script>
 <footer class="site-foot">
   <div class="wrap foot-row">

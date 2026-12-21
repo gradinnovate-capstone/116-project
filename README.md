@@ -12,7 +12,7 @@
 
 ## 選擇學習起點
 
-- 可直接開啟[桌球模擬器](https://gradinnovate-capstone.github.io/116-project/rhea.html#simulator)，以二維重力模型觀察初速、角度與出球高度的影響。模擬結果無法換算實機的馬達設定。
+- 可直接開啟[桌球模擬器](https://gradinnovate-capstone.github.io/116-project/rhea.html#simulator)，比較上旋、下旋與左右側旋，觀察空氣阻力、馬格努斯力及桌面反彈的影響。模擬結果無法換算實機的馬達設定。
 
 - 只有電腦時，從 [M3 模擬器](https://gradinnovate-capstone.github.io/116-project/modules.html#simulator) 觀察關節角度和夾爪位置的關係。
 - 有機械臂和零件時，從 [M1 治具設計](https://gradinnovate-capstone.github.io/116-project/modules.html#m1) 練習量測、感測和控制。
@@ -46,6 +46,12 @@ GitHub Pages 從 `main` 的 `/docs` 發布。提交前檢查公開內容與相�
 
 [Rhea](https://github.com/joshpmmst/Rhea) 的參考版本為 `00036c44babb`，儲存庫標示 GPL-3.0。課程提供原始專案連結，未散布其軟硬體檔案。[AIMY](https://webdav.tuebingen.mpg.de/aimy/) 資料集的 DOI 為 10.17617/3.BIVUVL，資料庫可能限制存取。[SimpleTTRobot](https://github.com/pserey/SimpleTTRobot) 的程式採 MIT，CAD 與文件採 CC BY-SA 4.0。[球路教學範例](docs/flight.js) 在瀏覽器內計算，無須下載第三方程式或資料集。
 
+## 球路模型與測試
+
+[物理原理](https://gradinnovate-capstone.github.io/116-project/rhea.html#physics) 說明 [數值模型](docs/physics.js) 與 [球路圖表](docs/flight.js) 使用的座標、係數及限制。採用固定阻力係數、有限升力係數與薄球殼摩擦碰撞模型，模擬至第一次反彈後再次降至桌面高度。觸網時提前停止。這些係數供教學比較，尚未經實機校正。
+
+使用 Node.js 執行 `node scripts/test_flight.js`，可檢查無阻力拋體公式、側旋對稱性、碰撞前後速度、步長收斂與參數邊界。瀏覽器模擬本身不需要 Node.js。
+
 ## SO-101 模擬器
 
 [M3 模擬器操作指引](https://gradinnovate-capstone.github.io/116-project/modules.html#simulator) 說明如何安裝 MuJoCo、載入 SO-101 關節與方塊場景，以及比較目標角度與模擬結果。[Python 範例](docs/so101_sim.py) 只操作模擬模型。模型來源為 [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101)，測試版本為 `c78175e250ba`，模型授權為 Apache 2.0。
@@ -56,6 +62,6 @@ GitHub Pages 從 `main` 的 `/docs` 發布。提交前檢查公開內容與相�
 
 ## 論文與參考資料
 
-[閱讀資料庫](https://gradinnovate-capstone.github.io/116-project/references.html) 收錄十一篇論文及二十四項網站、資料集與開源資源，附各模組的練習方向。兩條路徑的六個模組均提供學習目標、建議閱讀順序、實作練習、觀察重點及下一步的學習方向。
+[閱讀資料庫](https://gradinnovate-capstone.github.io/116-project/references.html) 收錄十二篇論文及二十五項網站、資料集與開源資源，附各模組的練習方向。兩條路徑的六個模組均提供學習目標、建議閱讀順序、實作練習、觀察重點及下一步的學習方向。
 
 執行 `python3 scripts/check_site.py` 檢查五頁導覽、檔案與錨點。部署後執行 `python3 scripts/check_site.py --base https://gradinnovate-capstone.github.io/116-project/` 比對線上檔案。外部文獻與工具網站需另行核對。
