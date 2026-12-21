@@ -3,18 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>技術實作｜Edge AI 機械臂課程地圖</title>
+<title>SO-101 機械臂｜Edge AI 與智慧機電系統課程地圖</title>
 <meta name="description" content="每個模組從學習目標和原文導讀開始，透過實作觀察機械臂的動作，並提供下一步的學習建議。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="site-head">
   <div class="wrap nav">
-    <a class="brand" href="index.html">EDGE-AI · 課程地圖</a>
+    <a class="brand" href="index.html">Edge AI 與智慧機電系統</a>
     <nav aria-label="主選單">
       <ul class="nav-links">
         <li><a href="index.html">課程地圖</a></li>
-        <li><a href="modules.html" aria-current="page">技術實作</a></li>
+        <li><a href="modules.html" aria-current="page">SO-101 機械臂</a></li>
+        <li><a href="rhea.html">Rhea 發球器</a></li>
         <li><a href="tests.html">探索實驗</a></li>
         <li><a href="references.html">論文與資源</a></li>
       </ul>
@@ -25,8 +26,8 @@
 <main>
   <div class="wrap">
     <div class="page-head">
-      <p class="kicker">Modules · Technical Build</p>
-      <h1>技術實作</h1>
+      <p class="kicker">Path A · SO-101</p>
+      <h1>SO-101 機械臂</h1>
       <p class="lead">每個模組都可以獨立練習。先閱讀與手邊設備相關的資料，再試著改變一項設定，觀察結果。想把各項技術整合起來時，可以沿著每個模組下方的連結繼續學習。</p>
     </div>
     <nav class="chips" aria-label="模組快速導覽">
@@ -45,6 +46,7 @@
       <div class="m-side"><span class="m-code">M1</span><span class="m-role">機構</span></div>
       <div class="m-body">
         <h2 id="m1h">治具設計與 CAD 製圖</h2>
+        <a class="switch" href="rhea.html#m1">另一條路徑 · Rhea M1 發球機構與相機支架 →</a>
         <h3 class="unit-label">學習目標</h3>
         <p class="m-loc">依照零件尺寸與夾爪的開合範圍設計治具。在載板圖面上標示各格的位置，確認機械臂能順利抓取和放置零件。</p>
         <h3 class="unit-label">閱讀順序</h3>
@@ -80,6 +82,7 @@
       <div class="m-side"><span class="m-code">M2</span><span class="m-role">電子</span></div>
       <div class="m-body">
         <h2 id="m2h">自製低壓感測 PCB 與 ESP32</h2>
+        <a class="switch" href="rhea.html#m2">另一條路徑 · Rhea M2 ESP32 與供球感測 →</a>
         <h3 class="unit-label">學習目標</h3>
         <p class="m-loc">設計低壓感測電路，利用 ESP32 判斷夾爪是否夾住零件。當感測訊號異常時，系統應暫停動作並顯示原因。感測訊號不能取代硬體安全互鎖裝置。</p>
         <h3 class="unit-label">閱讀順序</h3>
@@ -114,6 +117,7 @@
       <div class="m-side"><span class="m-code">M3</span><span class="m-role">控制</span></div>
       <div class="m-body">
         <h2 id="m3h">伺服控制</h2>
+        <a class="switch" href="rhea.html#m3">另一條路徑 · Rhea M3 球路模擬與落點預測 →</a>
         <h3 class="unit-label">學習目標</h3>
         <p class="m-loc">驅動 SO-101 各關節伺服，完成平穩、可重複的點對點運動，為抓放動作建立可靠的運動基礎。</p>
         <h3 class="unit-label">閱讀順序</h3>
@@ -185,6 +189,7 @@ git -C mujoco_menagerie rev-parse HEAD</code></pre>
       <div class="m-side"><span class="m-code">M4</span><span class="m-role">視覺</span></div>
       <div class="m-body">
         <h2 id="m4h">相機校正與 AI 辨識</h2>
+        <a class="switch" href="rhea.html#m4">另一條路徑 · Rhea M4 追蹤桌球與定位第一次彈跳 →</a>
         <h3 class="unit-label">學習目標</h3>
         <p class="m-loc">將影像中的像素座標換算成料盤上的位置。依照配件清單判斷各格的零件是否正確，並分析漏件或錯件未被辨識的原因。</p>
         <h3 class="unit-label">閱讀順序</h3>
@@ -238,6 +243,7 @@ git -C mujoco_menagerie rev-parse HEAD</code></pre>
       <div class="m-side"><span class="m-code">M5</span><span class="m-role">整合</span></div>
       <div class="m-body">
         <h2 id="m5h">任務流程整合</h2>
+        <a class="switch" href="rhea.html#m5">另一條路徑 · Rhea M5 從發球紀錄到落點校正 →</a>
         <h3 class="unit-label">學習目標</h3>
         <p class="m-loc">根據相機辨識結果和夾爪感測訊號，決定機械臂下一步的動作。如果沒有夾住零件，或感測訊號異常，系統應立即停止並顯示原因。</p>
         <p class="flow m-flow" aria-label="標準抓放流程：辨識、抓取、確認夾持狀態、放置">
@@ -278,6 +284,7 @@ git -C mujoco_menagerie rev-parse HEAD</code></pre>
       <div class="m-side"><span class="m-code">M6</span><span class="m-role">測試</span></div>
       <div class="m-body">
         <h2 id="m6h">實驗設計與結果分析</h2>
+        <a class="switch" href="rhea.html#m6">另一條路徑 · Rhea M6 比較校正前後的命中率 →</a>
         <h3 class="unit-label">學習目標</h3>
         <p class="m-loc">學習安排對照實驗。從相機影像、控制指令和夾爪訊號，分辨辨識錯誤與抓取失敗的原因。</p>
         <h3 class="unit-label">閱讀順序</h3>
@@ -311,8 +318,8 @@ git -C mujoco_menagerie rev-parse HEAD</code></pre>
 
 <footer class="site-foot">
   <div class="wrap foot-row">
-    <span>EDGE-AI ROBOT ARM · 116 學年度大學專題</span>
-    <span>SO-101 學習指南</span>
+    <span>EDGE AI · MECHATRONICS · 116 學年度大學專題</span>
+    <span>SO-101 與 Rhea 學習指南</span>
     <a href="https://github.com/gradinnovate-capstone/116-project" target="_blank" rel="noopener">專案文件 · GitHub</a>
   </div>
 </footer>

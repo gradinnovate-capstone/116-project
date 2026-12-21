@@ -3,18 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>探索實驗｜Edge AI 機械臂課程地圖</title>
+<title>探索實驗｜Edge AI 與智慧機電系統課程地圖</title>
 <meta name="description" content="選擇適合手邊設備的實驗，練習觀察關節動作、比較影像辨識方法，以及分析抓取失敗的原因。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="site-head">
   <div class="wrap nav">
-    <a class="brand" href="index.html">EDGE-AI · 課程地圖</a>
+    <a class="brand" href="index.html">Edge AI 與智慧機電系統</a>
     <nav aria-label="主選單">
       <ul class="nav-links">
         <li><a href="index.html">課程地圖</a></li>
-        <li><a href="modules.html">技術實作</a></li>
+        <li><a href="modules.html">SO-101 機械臂</a></li>
+        <li><a href="rhea.html">Rhea 發球器</a></li>
         <li><a href="tests.html" aria-current="page">探索實驗</a></li>
         <li><a href="references.html">論文與資源</a></li>
       </ul>
@@ -29,7 +30,10 @@
       <h1>探索實驗</h1>
       <p class="lead">從手邊的設備選一個實驗。先預測可能發生的變化，接著只改變一項條件，再把觀察結果和原本的推測放在一起比較。</p>
     </div>
-    <nav class="chips" aria-label="實驗導覽"><a class="chip" href="#flowH">電腦模擬</a><a class="chip" href="#ai-test">影像辨識</a><a class="chip" href="#recH">實機比較</a><a class="chip" href="#hoH">學習筆記</a></nav>
+    <div class="starts"><a href="#flowH"><b>SO-101 機械臂</b><span>改變關節角度，再從影像與感測紀錄分析抓取結果。</span><strong>進入機械臂實驗 →</strong></a>
+<a href="rhea.html#simulator"><b>Rhea 球路模擬</b><span>先保留原本的軌跡，再改變仰角，觀察落點和過網高度的變化。</span><strong>比較球路 →</strong></a>
+<a href="rhea.html#m6"><b>Rhea 落點校正</b><span>用不同批次的紀錄，分別計算命中率、平均偏差與落點分布。</span><strong>進入落點實驗 →</strong></a></div>
+<h2>SO-101 機械臂實驗</h2><nav class="chips" aria-label="實驗導覽"><a class="chip" href="#flowH">電腦模擬</a><a class="chip" href="#ai-test">影像辨識</a><a class="chip" href="#recH">實機比較</a><a class="chip" href="#hoH">學習筆記</a></nav>
     <section class="section">
       <div class="sec-head"><p class="kicker">01 · MuJoCo</p>
         <h2 id="flowH">觀察肩部旋轉對夾爪位置的影響</h2>
@@ -115,8 +119,8 @@
 </main>
 <footer class="site-foot">
   <div class="wrap foot-row">
-    <span>EDGE-AI ROBOT ARM · 116 學年度大學專題</span>
-    <span>SO-101 學習指南</span>
+    <span>EDGE AI · MECHATRONICS · 116 學年度大學專題</span>
+    <span>SO-101 與 Rhea 學習指南</span>
     <a href="https://github.com/gradinnovate-capstone/116-project" target="_blank" rel="noopener">專案文件 · GitHub</a>
   </div>
 </footer>

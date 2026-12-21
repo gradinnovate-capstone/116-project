@@ -1,4 +1,4 @@
-/* Edge AI 機械臂 — 課程地圖共用樣式（零外部資源，系統字型） */
+/* Edge AI 與智慧機電系統 — 課程地圖共用樣式（零外部資源，系統字型） */
 :root{
   --paper:#FAFCFE;
   --ink:#0A2A43;
@@ -230,3 +230,20 @@ table.rec{width:100%;border-collapse:collapse;font-size:14px}
 .m-box p,.criteria p{margin:.4em 0}
 .m-retest .chip{margin-top:14px}
 @media(max-width:850px){.starts{grid-template-columns:1fr}}
+
+/* 兩條路徑共用的導覽與模組索引 */
+.hero-art svg:first-child{max-height:300px}
+.hero-art svg+svg{border-top:1px dashed var(--line)}
+.dual{margin-top:26px}
+.dual .card a{display:block;padding:10px 0;border-top:1px solid var(--line);font-size:15px;text-decoration:none;color:var(--ink)}
+.dual .card b,.switch{color:var(--blue);font-size:14px}
+.dual a:hover{text-decoration:underline}
+#flight{background:white;border:1px solid var(--line);padding:16px}
+#flight label{display:block;font-size:15px}
+#flight output{float:right;font-family:var(--mono);color:var(--blue)}
+#flight input,#flight svg{width:100%;accent-color:var(--blue)}
+#flight input{display:block;margin:8px 0 14px}
+#flight button{cursor:pointer;font:inherit}
+#outcome{font-weight:600}
+@media(max-width:960px){.nav{flex-direction:column}.nav-links{justify-content:center}html{scroll-padding-top:155px}}
+@media(max-width:620px){.site-head{position:static}html{scroll-padding-top:16px}.nav-links li:first-child{grid-column:1/-1}.nav-links a{padding:6px 3px}.nav{align-items:stretch}.hero-title{font-size:clamp(34px,10vw,50px)}}

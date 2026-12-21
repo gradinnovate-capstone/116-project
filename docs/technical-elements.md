@@ -1,4 +1,19 @@
-# Edge AI 機械臂專題｜技術元素盤點
+# Edge AI 與智慧機電系統｜技術學習指南
+
+兩條路徑共用六項技術。SO-101 練習移動夾爪，Rhea 練習量測飛行中桌球的位置。選擇同一列的兩個練習，可以比較靜態與動態物件的差別。
+
+| 模組 | SO-101 機械臂 | Rhea 桌球發球器 |
+| --- | --- | --- |
+| M1 機構 | 設計治具 | 規劃相機支架 |
+| M2 感測 | 確認夾持狀態 | 記錄供球事件 |
+| M3 控制 | 模擬關節角度 | 比較出球條件和落點 |
+| M4 視覺 | 辨識格位與零件 | 追蹤球心與彈跳時間 |
+| M5 整合 | 串接抓放動作 | 配對影片與發球紀錄 |
+| M6 分析 | 分析抓取失敗 | 比較落點偏差與命中率 |
+
+[前往桌球六個模組](https://gradinnovate-capstone.github.io/116-project/rhea.html) · [操作球路模擬器](https://gradinnovate-capstone.github.io/116-project/rhea.html#simulator)
+
+## SO-101 機械臂實作筆記
 
 > 從手邊的設備選擇練習。只有電腦時，可以先從 [MuJoCo 模擬器](https://gradinnovate-capstone.github.io/116-project/modules.html#simulator) 觀察機械臂的動作。
 

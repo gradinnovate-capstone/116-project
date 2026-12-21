@@ -45,18 +45,21 @@ class Page(HTMLParser):
 
 def check(base):
     pages = {path.name: Page(path) for path in ROOT.glob("*.html")}
-    required = {"index.html", "modules.html", "tests.html", "references.html"}
-    modules = pages["modules.html"].modules
-    if set(modules) != {f"m{i}" for i in range(1, 7)}:
-        raise ValueError("Expected modules M1 through M6")
-    labels = {"學習目標", "閱讀順序", "實作練習", "觀察重點", "下一步"}
+    required = {"index.html", "modules.html", "rhea.html", "tests.html", "references.html"}
     linked = set()
-    for name, module in modules.items():
-        if not labels.issubset(module["labels"]) or not any(
-            link.startswith("https://") for link in module["links"]
-        ):
-            raise ValueError(f"{name}: incomplete syllabus")
-        linked.update(module["links"])
+    labels = {"學習目標", "閱讀順序", "實作練習", "觀察重點", "下一步"}
+    for track, other in (("modules.html", "rhea.html"), ("rhea.html", "modules.html")):
+        modules = pages[track].modules
+        if set(modules) != {f"m{i}" for i in range(1, 7)}:
+            raise ValueError(f"{track}: expected M1 through M6")
+        for name, module in modules.items():
+            if not labels.issubset(module["labels"]) or not any(
+                link.startswith("https://") for link in module["links"]
+            ):
+                raise ValueError(f"{track}#{name}: incomplete syllabus")
+            if f"{other}#{name}" not in module["links"] or f"{track}#{name}" not in pages["index.html"].links:
+                raise ValueError(f"{track}#{name}: missing path link")
+            linked.update(module["links"])
     sources = {link for link in pages["references.html"].links
                if link.startswith("https://") and link.rstrip("/") !=
                "https://github.com/gradinnovate-capstone/116-project"}

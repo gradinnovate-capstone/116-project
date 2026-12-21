@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhea 智慧桌球發球器｜Edge AI 與智慧機電系統課程地圖</title>
+<meta name="description" content="從 Rhea 開源發球器認識機構、ESP32、球路模擬與桌球落點校正。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">Edge AI 與智慧機電系統</a>
+    <nav aria-label="主選單">
+      <ul class="nav-links">
+        <li><a href="index.html">課程地圖</a></li>
+        <li><a href="modules.html">SO-101 機械臂</a></li>
+        <li><a href="rhea.html" aria-current="page">Rhea 發球器</a></li>
+        <li><a href="tests.html">探索實驗</a></li>
+        <li><a href="references.html">論文與資源</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap rhea">
+<div class="page-head"><p class="kicker">Path B · Table Tennis</p>
+<h1>Rhea 智慧桌球發球器</h1>
+<p class="lead">從 Rhea 的多球訓練機構出發，練習用相機量測落點，再比較校正前後的差異。影像追蹤與落點校正是這條路徑的延伸練習。只有電腦時，可以從球路模擬開始。有影片時，可以直接練習標記彈跳位置。</p>
+<div class="cta-row"><a class="btn primary" href="#simulator">操作球路模擬器</a><a class="btn ghost" href="#m4">從影片開始</a></div></div>
+<nav class="chips" aria-label="發球器模組"><a class="chip" href="#m1">M1 機構</a><a class="chip" href="#m2">M2 感測</a><a class="chip" href="#m3">M3 控制</a><a class="chip" href="#m4">M4 視覺</a><a class="chip" href="#m5">M5 整合</a><a class="chip" href="#m6">M6 分析</a></nav>
+<p>原始專案提供機構、韌體與操作介面。實作時可先用靜態模型、手動落球與離線紀錄練習。檢查機構前先切斷電源並等飛輪完全停止，避免手指接近轉動部件。</p>
+<section class="module" id="m1">
+<div class="m-side"><span class="m-code">M1</span><span class="m-role">機構</span></div>
+<div class="m-body"><h2>發球機構與相機支架</h2><a class="switch" href="modules.html#m1">另一條路徑 · SO-101 M1 →</a>
+<h3 class="unit-label">學習目標</h3><p>理解球從儲球區進入發球頭的路徑，並找出相機能穩定拍攝桌面的位置。</p>
+<h3 class="unit-label">閱讀順序</h3><ol class="syllabus"><li><small>開源專案 · GPL-3.0</small><a href="https://github.com/joshpmmst/Rhea">Rhea 多球訓練發球器 ↗</a><p>從目錄分辨機構、韌體和電腦端程式各自負責的功能。</p></li>
+<li><small>機構文件</small><a href="https://github.com/joshpmmst/Rhea/tree/main/printing-and-assembly">Rhea 列印與組裝說明 ↗</a><p>對照 Printing.md 和 Assembly.md，找出底座、供球機構與發球頭的相對位置。</p></li>
+<li><small>機構檔案</small><a href="https://github.com/joshpmmst/Rhea/tree/main/models">Rhea 3D 模型 ↗</a><p>找出安裝相機支架時需要避開的活動範圍。</p></li>
+<li><small>設計比較 · 程式 MIT，CAD 與文件 CC BY-SA 4.0</small><a href="https://github.com/pserey/SimpleTTRobot">SimpleTTRobot ↗</a><p>比較 Arduino、板材與列印件的搭配方式。作者列出 IPong V300 飛輪，並註明組裝指南與電路圖尚待補充。</p></li>
+</ol>
+<div class="m-cols"><div class="m-box"><h3>實作練習</h3><p>先在組裝圖上標出供球路徑與飛輪位置。量測現有桌面及相機的固定位置，畫出支架草圖。</p><p>用紙板試作支架，拍攝球桌四角與預定落點。確認視野後再調整 CAD 尺寸，評估是否委外列印。</p></div><div class="m-box"><h3>觀察重點</h3><p>比較兩種支架高度下，桌面邊緣是否被遮住。支架若容易晃動，即使球落在同一點，影像座標也可能改變。</p></div></div><div class="m-retest"><h3>下一步</h3><p>接著了解供球機構如何將球通過的訊息傳給控制器。</p><a class="chip" href="#m2">ESP32 與供球感測 →</a></div></div></section>
+<section class="module" id="m2">
+<div class="m-side"><span class="m-code">M2</span><span class="m-role">感測</span></div>
+<div class="m-body"><h2>ESP32 與供球感測</h2><a class="switch" href="modules.html#m2">另一條路徑 · SO-101 M2 →</a>
+<h3 class="unit-label">學習目標</h3><p>分辨感測器回報的事件、韌體判斷的狀態，以及相機觀察到的落點。</p>
+<h3 class="unit-label">閱讀順序</h3><ol class="syllabus"><li><small>硬體文件</small><a href="https://github.com/joshpmmst/Rhea/tree/main/bill-of-materials">Rhea 零件清單 ↗</a><p>找出 ESP32、伺服馬達和無刷馬達，分別標記它們在系統中的用途。原表價格是歷史資料。</p></li>
+<li><small>Rhea · C++</small><a href="https://github.com/joshpmmst/Rhea/blob/main/firmware/main/IRSensors.hpp">紅外線感測程式 ↗</a><p>沿著程式找出感測器狀態的讀取方式，區分球通過感測器與球落在桌面這兩件事。</p></li>
+</ol>
+<div class="m-cols"><div class="m-box"><h3>實作練習</h3><p>先讀程式，畫出 ESP32 和感測器的訊號方向。沒有硬體時，用試算表模擬一串附時間的感測訊號。</p><p>分別建立正常通過、訊號持續不變和短時間重複觸發三個案例。練習將多筆讀值整理成一次通過事件。</p></div><div class="m-box"><h3>觀察重點</h3><p>調整判定兩次事件的時間間隔。間隔太短可能重複計數，太長則可能漏掉下一顆球。</p></div></div><div class="m-retest"><h3>下一步</h3><p>掌握發球時間後，開始比較出球條件和落點的關係。</p><a class="chip" href="#m3">球路模擬與落點預測 →</a></div></div></section>
+<section class="module" id="m3">
+<div class="m-side"><span class="m-code">M3</span><span class="m-role">控制</span></div>
+<div class="m-body"><h2>球路模擬與落點預測</h2><a class="switch" href="modules.html#m3">另一條路徑 · SO-101 M3 →</a>
+<h3 class="unit-label">學習目標</h3><p>用初速、仰角和出球高度描述球路，理解模擬參數與馬達控制訊號的差別。</p>
+<h3 class="unit-label">閱讀順序</h3><ol class="syllabus"><li><small>Rhea · C++</small><a href="https://github.com/joshpmmst/Rhea/blob/main/firmware/main/PWMMotors.hpp">馬達控制程式 ↗</a><p>比較程式送出的控制訊號和實際球速。兩者之間的關係需要透過量測建立。</p></li>
+<li><small>Dittrich 等 · AIMY</small><a href="https://arxiv.org/abs/2210.06048">AIMY: An Open-source Table Tennis Ball Launcher for Versatile and High-fidelity Trajectory Generation ↗</a><p>閱讀三輪發球器的設計與實驗方法，區分發球設定、球速、旋轉與落點。</p></li>
+<li><small>延伸模擬器 · 原始碼</small><a href="https://github.com/Josef37/TableTennisTrajectory">TableTennisTrajectory ↗</a><p>對照空氣阻力、馬格努斯效應與桌面摩擦的模型，找出簡化拋體模型省略的物理現象。</p></li>
+</ol>
+<div class="m-cols"><div class="m-box"><h3>實作練習</h3><p>用下方的模擬器固定仰角與高度，只改變初速。記下每次球是否過網，以及第一次到達桌面高度的位置。</p><p>將初速調回原值，改變仰角。比較兩組軌跡在球網上方的高度，以及落點與目標的距離。</p></div><div class="m-box"><h3>觀察重點</h3><p>模擬器使用球離開發球器後的速度。實機上的飛輪轉速、球與輪面的摩擦和旋轉都會影響出球結果。</p></div></div><div id="simulator" class="sim-guide">
+<p class="kicker">Simulator · 2D</p><h3>桌球落點模擬器</h3>
+<p>拖曳滑桿，觀察球路與目標區的相對位置。橫軸從發球端起算，藍色區域代表練習目標。可保留一條軌跡作為比較。</p>
+<form id="flight">
+<label>初速 <output for="speed"></output><input id="speed" type="range" min="2" max="10" step=".1" value="6"></label>
+<label>仰角 <output for="angle"></output><input id="angle" type="range" min="-5" max="25" value="9"></label>
+<label>出球高度 <output for="height"></output><input id="height" type="range" min=".1" max=".6" step=".01" value=".30"></label>
+<svg viewBox="0 -30 580 332" role="img" aria-label="球路側視圖。圖下方列出模擬結果。">
+<rect width="580" height="302" fill="#fff"/>
+<rect x="392" width="72" y="234" height="24" fill="#c1e2ff"/>
+<path d="M32 77H548M32 167H548" stroke="#c1d7ec" stroke-dasharray="5 6"/>
+<path d="M32 257H525.2M278.6 257V229.55" stroke="#102d44" stroke-width="4"/>
+<g font-size="16" fill="#20445c"><text x="8" y="70">1 m</text><text x="8" y="160">0.5 m</text><text x="16" y="284">0 m</text><text x="256" y="284">球網</text><text x="402" y="252">目標區</text><text x="490" y="284">2.74 m</text></g>
+<path id="previous" fill="none" stroke="#72859a" stroke-dasharray="6 5" stroke-width="3"/>
+<path id="curve" fill="none" stroke="#0074e4" stroke-width="4"/>
+<circle id="ball" r="6" fill="#ea6624"/>
+</svg>
+<p id="outcome" aria-live="polite"></p>
+<div class="cta-row"><button type="button" class="btn primary" id="keep">保留軌跡</button><button type="reset" class="btn ghost">還原設定</button></div>
+<p id="comparison"></p></form>
+<p>這個二維模型假設球是質點，只考慮重力。水平距離為 x 時，球的高度為 h + x tan θ − 9.81 x² / (2 v² cos² θ)。式中的 h 是出球高度，v 是初速，θ 是仰角。長度以公尺計算。</p>
+<p>球網設在 1.37 公尺處，高度設為 0.1525 公尺。目標區是距離起點 2 至 2.4 公尺的桌面。軌跡在碰網、到達桌面或飛出桌邊時結束。模型省略空氣阻力、旋轉和彈跳，無法用來換算 Rhea 馬達設定。</p>
+<noscript>請啟用 JavaScript 操作滑桿，也可以利用上方公式在試算表計算球路。</noscript>
+</div>
+<div class="m-retest"><h3>下一步</h3><p>接著用影片找出球真正接觸桌面的時間和位置。</p><a class="chip" href="#m4">追蹤桌球與定位第一次彈跳 →</a></div></div></section>
+<section class="module" id="m4">
+<div class="m-side"><span class="m-code">M4</span><span class="m-role">視覺</span></div>
+<div class="m-body"><h2>追蹤桌球與定位第一次彈跳</h2><a class="switch" href="modules.html#m4">另一條路徑 · SO-101 M4 →</a>
+<h3 class="unit-label">學習目標</h3><p>從連續影像找出球心，再利用彈跳附近的影格估計桌面上的接觸位置。</p>
+<h3 class="unit-label">閱讀順序</h3><ol class="syllabus"><li><small>影像處理教學</small><a href="https://github.com/opencv/opencv/blob/4.x/doc/py_tutorials/py_calib3d/py_calibration/py_calibration.markdown">OpenCV 相機校正 ↗</a><p>先處理鏡頭畸變，再用桌面上已知的位置建立座標對應。</p></li>
+<li><small>Voeikov 等 · 2020</small><a href="https://arxiv.org/abs/2004.09927">TTNet: Real-time temporal and spatial video analysis of table tennis ↗</a><p>分別閱讀球心定位和事件偵測。觀察 OpenTTGames 如何標記球的位置與彈跳時間。</p></li>
+</ol>
+<div class="m-cols"><div class="m-box"><h3>實作練習</h3><p>固定相機，先用手讓球落在桌面標記附近。記下影片的每秒影格數，逐格標出球心，找出球從下降轉為上升的時間。</p><p>用桌面四個已知點建立平面座標轉換，另選未參與校正的標記量測誤差。先手動標出接觸點，再比較顏色篩選與深度學習的結果。在同一台電腦上量測每個影格的處理時間，和相鄰影格的時間間隔比較，觀察推論能否跟上影片播放速度。</p></div><div class="m-box"><h3>觀察重點</h3><p>桌面座標轉換只適用於桌面上的點。空中的球心有高度，直接投影容易造成誤差。若接觸瞬間落在兩個影格之間，可記錄預估範圍。</p></div></div><div class="m-retest"><h3>下一步</h3><p>把影片中的彈跳時間與發球紀錄配對，整理每顆球的資料。</p><a class="chip" href="#m5">從發球紀錄到落點校正 →</a></div></div></section>
+<section class="module" id="m5">
+<div class="m-side"><span class="m-code">M5</span><span class="m-role">整合</span></div>
+<div class="m-body"><h2>從發球紀錄到落點校正</h2><a class="switch" href="modules.html#m5">另一條路徑 · SO-101 M5 →</a>
+<h3 class="unit-label">學習目標</h3><p>將每一次發球的設定、感測事件、目標位置和實際落點連在一起，找出反覆出現的偏差。</p>
+<h3 class="unit-label">閱讀順序</h3><ol class="syllabus"><li><small>Rhea · Python</small><a href="https://github.com/joshpmmst/Rhea/blob/main/software/gui-controller.py">Rhea 電腦操作介面 ↗</a><p>從操作介面的參數追蹤到傳送的資料，區分使用者輸入與韌體實際處理的欄位。</p></li>
+<li><small>Rhea · C++</small><a href="https://github.com/joshpmmst/Rhea/blob/main/firmware/main/StateMachine.hpp">Rhea 狀態機 ↗</a><p>找出 SetYawAndMotorSpeeds、WaitForBall 和 Delay，畫出各狀態的轉換條件。</p></li>
+<li><small>Achterhold 等 · 2023</small><a href="https://arxiv.org/abs/2305.15189">Black-Box vs. Gray-Box: A Case Study on Learning Table Tennis Ball Trajectory Prediction with Spin and Impacts ↗</a><p>比較純資料模型與結合物理知識的模型，留意碰撞前後的速度變化如何影響預測。</p></li>
+<li><small>論文實作 · EmbodiedVision</small><a href="https://github.com/EmbodiedVision/tabletennis-spin-impacts">Table Tennis Spin and Impacts ↗</a><p>對照論文和程式如何表示球的位置、速度與旋轉，整理訓練和預測需要的資訊。</p></li>
+</ol>
+<div class="m-cols"><div class="m-box"><h3>實作練習</h3><p>先在電腦上重播紀錄。用發球編號將時間戳記與影片配對，標記漏偵測或無法確認的資料。</p><p>固定目標區，將落點座標減去目標中心的座標。以縱向為例，若目標在 2.10 公尺處，平均落點在 2.18 公尺處，代表平均多飛了 8 公分。這是計算示例。從歷次紀錄中找出較接近目標的設定，再用另一批資料比較修正前後的差異。</p></div><div class="m-box"><h3>觀察重點</h3><p>落點集中卻偏向同一側時，先檢查座標原點與固定偏差。若落點散布很大，先檢查相機晃動和供球一致性。</p></div></div><div class="m-retest"><h3>下一步</h3><p>最後用不同批次的資料比較命中率和落點分布。</p><a class="chip" href="#m6">比較校正前後的命中率 →</a></div></div></section>
+<section class="module" id="m6">
+<div class="m-side"><span class="m-code">M6</span><span class="m-role">分析</span></div>
+<div class="m-body"><h2>比較校正前後的命中率</h2><a class="switch" href="modules.html#m6">另一條路徑 · SO-101 M6 →</a>
+<h3 class="unit-label">學習目標</h3><p>區分落點偏差與穩定度，學習用相同條件比較兩種設定。</p>
+<h3 class="unit-label">閱讀順序</h3><ol class="syllabus"><li><small>研究平台</small><a href="https://webdav.tuebingen.mpg.de/aimy/">AIMY 研究網站 ↗</a><p>閱讀不同目標距離的實驗設計，比較保留與排除未落在桌面上的球，會如何改變統計結果。</p></li>
+<li><small>AIMY · 資料集 DOI</small><a href="https://webdav.tuebingen.mpg.de/aimy/">Table Tennis Ball Trajectories with Spin ↗</a><p>從研究網站的 Dataset 連結查閱資料集（DOI 10.17617/3.BIVUVL）。資料庫可能限制存取，若無法下載，可改用自己的影片或球路模擬紀錄。</p></li>
+<li><small>研究程式</small><a href="https://github.com/intelligent-soft-robots/aimy_target_shooting">AIMY Target Shooting ↗</a><p>對照指定目標位置和預測落點的方式。AIMY 與 Rhea 的機構不同，控制參數需要分別校正。</p></li>
+</ol>
+<div class="m-cols"><div class="m-box"><h3>實作練習</h3><p>先定義目標區和每組球數。將用來調整設定的資料與用來比較結果的資料分開。以相同的球、目標和拍攝方式記錄兩組結果。</p><p>命中率是命中球數除以總發球數。觸網及出界也要計入總數。無法判讀的球另列數量，可用全部未命中與全部命中兩種假設估計範圍。</p></div><div class="m-box"><h3>觀察重點</h3><p>對能量測的落點分別計算左右、前後方向的平均偏差，以及各方向的標準差。平均偏差變小代表更接近目標，標準差變小代表落點更集中。</p></div></div><p>記錄時以球桌靠近發球器的左角為原點，沿桌長記為 x，沿桌寬記為 y。請分開保存模擬和實測資料。二維模擬只提供縱向距離 x，橫向座標 y 請留白。</p><a class="chip" download href="landing.csv">下載落點紀錄表（CSV） ↓</a><div class="m-retest"><h3>下一步</h3><p>挑一個誤差最大的案例，回到影像與控制紀錄，找出下一次想單獨改變的條件。</p><a class="chip" href="#m4">回到影像分析 →</a></div></div></section>
+</main>
+<script src="flight.js" defer></script>
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <span>EDGE AI · MECHATRONICS · 116 學年度大學專題</span>
+    <span>SO-101 與 Rhea 學習指南</span>
+    <a href="https://github.com/gradinnovate-capstone/116-project" target="_blank" rel="noopener">專案文件 · GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

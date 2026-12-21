@@ -3,18 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>論文與參考資料｜116 Edge AI 機械臂</title>
-<meta name="description" content="SO-101 六大實作模組的論文、官方網站、開源專案與閱讀練習。">
+<title>論文與參考資料｜116 Edge AI 與智慧機電系統</title>
+<meta name="description" content="SO-101 與 Rhea 六大實作模組的論文、官方網站、開源專案與閱讀練習。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="site-head">
   <div class="wrap nav">
-    <a class="brand" href="index.html">EDGE-AI · 課程地圖</a>
+    <a class="brand" href="index.html">Edge AI 與智慧機電系統</a>
     <nav aria-label="主選單">
       <ul class="nav-links">
         <li><a href="index.html">課程地圖</a></li>
-        <li><a href="modules.html">技術實作</a></li>
+        <li><a href="modules.html">SO-101 機械臂</a></li>
+        <li><a href="rhea.html">Rhea 發球器</a></li>
         <li><a href="tests.html">探索實驗</a></li>
         <li><a href="references.html" aria-current="page">論文與資源</a></li>
       </ul>
@@ -23,9 +24,12 @@
 </header>
 
 <main><div class="wrap library">
-<div class="page-head"><p class="kicker">Reading Room · SO-101</p><h1>論文與參考資料</h1>
-<p class="lead">先讀相機校正與測試設計，再搭配 MobileNetV2 和 PyTorch 練習零件分類。熟悉規則式控制後，可以延伸閱讀機器人如何從示範動作中學習。</p></div>
-<nav class="chips" aria-label="閱讀分類"><a class="chip" href="#papers">研究論文 08</a><a class="chip" href="#web">官方網站與開源文件 10</a><a class="chip" href="#local">專題文件 03</a></nav><h2 id="papers">研究論文</h2>
+<div class="page-head"><p class="kicker">Reading Room · SO-101 + Rhea</p><h1>論文與參考資料</h1>
+<p class="lead">機械臂路徑可先讀相機校正和影像分類。桌球路徑可從 Rhea 的開源設計開始，再閱讀 TTNet 的影像分析、AIMY 的發球實驗與軌跡預測研究。</p></div>
+<nav class="chips" aria-label="閱讀分類"><a class="chip" href="#papers">研究論文 11</a><a class="chip" href="#web">網站與開源資料 24</a><a class="chip" href="#ballrefs">桌球專案與模擬器</a><a class="chip" href="#local">專題文件 03</a></nav><h2 id="papers">研究論文</h2>
+<article id="ball7"><div><a class="chip" href="rhea.html#m3">Rhea M3 ↗</a></div><div><small>Dittrich 等 · AIMY</small><h3><a href="https://arxiv.org/abs/2210.06048">AIMY: An Open-source Table Tennis Ball Launcher for Versatile and High-fidelity Trajectory Generation ↗</a></h3><p>閱讀三輪發球器的設計與實驗方法，區分發球設定、球速、旋轉與落點。</p></div></article>
+<article id="ball9"><div><a class="chip" href="rhea.html#m4">Rhea M4 ↗</a></div><div><small>Voeikov 等 · 2020</small><h3><a href="https://arxiv.org/abs/2004.09927">TTNet: Real-time temporal and spatial video analysis of table tennis ↗</a></h3><p>分別閱讀球心定位和事件偵測。觀察 OpenTTGames 如何標記球的位置與彈跳時間。</p></div></article>
+<article id="ball13"><div><a class="chip" href="rhea.html#m5">Rhea M5 ↗</a></div><div><small>Achterhold 等 · 2023</small><h3><a href="https://arxiv.org/abs/2305.15189">Black-Box vs. Gray-Box: A Case Study on Learning Table Tennis Ball Trajectory Prediction with Spin and Impacts ↗</a></h3><p>比較純資料模型與結合物理知識的模型，留意碰撞前後的速度變化如何影響預測。</p></div></article>
 <article id="r0"><div><a class="chip" href="modules.html#m4">M4 實作 ↗</a></div>
 <div><small>Zhang · 2000</small><h3><a href="https://www.microsoft.com/en-us/research/publication/a-flexible-new-technique-for-camera-calibration/">A Flexible New Technique for Camera Calibration ↗</a></h3><p>從多個角度拍攝平面標靶，估計相機參數與鏡頭畸變。校正後另選幾個未參與估算的格位，量出桌面定位誤差。</p></div></article>
 <article id="cnn"><div><a class="chip" href="modules.html#ai">M4 實作 ↗</a></div><div><small>Sandler 等 · 2018</small><h3><a href="https://arxiv.org/abs/1801.04381">MobileNetV2: Inverted Residuals and Linear Bottlenecks ↗</a></h3><p>找出倒殘差結構與線性瓶頸，說明輕量化設計如何影響運算量，並在目標設備量測推論時間。</p></div></article>
@@ -54,15 +58,29 @@
 <article id="r8"><div><a class="chip" href="modules.html#m3">M3 實作 ↗</a></div>
 <div><small>Hugging Face · LeRobot</small><h3><a href="https://huggingface.co/docs/lerobot/so101">SO-101 組裝與校正 ↗</a></h3><p>依從臂章節核對馬達編號、裝配順序與校正設定。記下機體及軟體版本，讓下一位同學能重建配置。</p></div></article>
 <article id="r9"><div><a class="chip" href="modules.html#m4">M4 實作 ↗</a></div>
-<div><small>OpenCV · Python 教學原始檔</small><h3><a href="https://github.com/opencv/opencv/blob/4.x/doc/py_tutorials/py_calib3d/py_calibration/py_calibration.markdown">Camera Calibration ↗</a></h3><p>跟著範例找棋盤角點、估計相機內參和重投影誤差。區分像素誤差與桌面上以毫米量測的定位誤差。</p></div></article><h2 id="local">專題文件</h2><nav class="chips" aria-label="專題文件">
+<div><small>OpenCV · Python 教學原始檔</small><h3><a href="https://github.com/opencv/opencv/blob/4.x/doc/py_tutorials/py_calib3d/py_calibration/py_calibration.markdown">Camera Calibration ↗</a></h3><p>跟著範例找棋盤角點、估計相機內參和重投影誤差。區分像素誤差與桌面上以毫米量測的定位誤差。</p></div></article><h2 id="ballrefs">桌球專案、模擬器與資料集</h2><p>Rhea 儲存庫標示 GPL-3.0。SimpleTTRobot 的程式與設計檔採不同授權。引用模型、程式或資料時，請分別查閱來源頁的授權說明。</p><article id="ball0"><div><a class="chip" href="rhea.html#m1">Rhea M1 ↗</a></div><div><small>開源專案 · GPL-3.0</small><h3><a href="https://github.com/joshpmmst/Rhea">Rhea 多球訓練發球器 ↗</a></h3><p>從目錄分辨機構、韌體和電腦端程式各自負責的功能。</p></div></article>
+<article id="ball1"><div><a class="chip" href="rhea.html#m1">Rhea M1 ↗</a></div><div><small>機構文件</small><h3><a href="https://github.com/joshpmmst/Rhea/tree/main/printing-and-assembly">Rhea 列印與組裝說明 ↗</a></h3><p>對照 Printing.md 和 Assembly.md，找出底座、供球機構與發球頭的相對位置。</p></div></article>
+<article id="ball2"><div><a class="chip" href="rhea.html#m1">Rhea M1 ↗</a></div><div><small>機構檔案</small><h3><a href="https://github.com/joshpmmst/Rhea/tree/main/models">Rhea 3D 模型 ↗</a></h3><p>找出安裝相機支架時需要避開的活動範圍。</p></div></article>
+<article id="ball3"><div><a class="chip" href="rhea.html#m1">Rhea M1 ↗</a></div><div><small>設計比較 · 程式 MIT，CAD 與文件 CC BY-SA 4.0</small><h3><a href="https://github.com/pserey/SimpleTTRobot">SimpleTTRobot ↗</a></h3><p>比較 Arduino、板材與列印件的搭配方式。作者列出 IPong V300 飛輪，並註明組裝指南與電路圖尚待補充。</p></div></article>
+<article id="ball4"><div><a class="chip" href="rhea.html#m2">Rhea M2 ↗</a></div><div><small>硬體文件</small><h3><a href="https://github.com/joshpmmst/Rhea/tree/main/bill-of-materials">Rhea 零件清單 ↗</a></h3><p>找出 ESP32、伺服馬達和無刷馬達，分別標記它們在系統中的用途。原表價格是歷史資料。</p></div></article>
+<article id="ball5"><div><a class="chip" href="rhea.html#m2">Rhea M2 ↗</a></div><div><small>Rhea · C++</small><h3><a href="https://github.com/joshpmmst/Rhea/blob/main/firmware/main/IRSensors.hpp">紅外線感測程式 ↗</a></h3><p>沿著程式找出感測器狀態的讀取方式，區分球通過感測器與球落在桌面這兩件事。</p></div></article>
+<article id="ball6"><div><a class="chip" href="rhea.html#m3">Rhea M3 ↗</a></div><div><small>Rhea · C++</small><h3><a href="https://github.com/joshpmmst/Rhea/blob/main/firmware/main/PWMMotors.hpp">馬達控制程式 ↗</a></h3><p>比較程式送出的控制訊號和實際球速。兩者之間的關係需要透過量測建立。</p></div></article>
+<article id="ball8"><div><a class="chip" href="rhea.html#m3">Rhea M3 ↗</a></div><div><small>延伸模擬器 · 原始碼</small><h3><a href="https://github.com/Josef37/TableTennisTrajectory">TableTennisTrajectory ↗</a></h3><p>對照空氣阻力、馬格努斯效應與桌面摩擦的模型，找出簡化拋體模型省略的物理現象。</p></div></article>
+<article id="ball11"><div><a class="chip" href="rhea.html#m5">Rhea M5 ↗</a></div><div><small>Rhea · Python</small><h3><a href="https://github.com/joshpmmst/Rhea/blob/main/software/gui-controller.py">Rhea 電腦操作介面 ↗</a></h3><p>從操作介面的參數追蹤到傳送的資料，區分使用者輸入與韌體實際處理的欄位。</p></div></article>
+<article id="ball12"><div><a class="chip" href="rhea.html#m5">Rhea M5 ↗</a></div><div><small>Rhea · C++</small><h3><a href="https://github.com/joshpmmst/Rhea/blob/main/firmware/main/StateMachine.hpp">Rhea 狀態機 ↗</a></h3><p>找出 SetYawAndMotorSpeeds、WaitForBall 和 Delay，畫出各狀態的轉換條件。</p></div></article>
+<article id="ball14"><div><a class="chip" href="rhea.html#m5">Rhea M5 ↗</a></div><div><small>論文實作 · EmbodiedVision</small><h3><a href="https://github.com/EmbodiedVision/tabletennis-spin-impacts">Table Tennis Spin and Impacts ↗</a></h3><p>對照論文和程式如何表示球的位置、速度與旋轉，整理訓練和預測需要的資訊。</p></div></article>
+<article id="ball15"><div><a class="chip" href="rhea.html#m6">Rhea M6 ↗</a></div><div><small>研究平台</small><h3><a href="https://webdav.tuebingen.mpg.de/aimy/">AIMY 研究網站 ↗</a></h3><p>閱讀不同目標距離的實驗設計，比較保留與排除未落在桌面上的球，會如何改變統計結果。</p></div></article>
+<article id="ball16"><div><a class="chip" href="rhea.html#m6">Rhea M6 ↗</a></div><div><small>AIMY · 資料集 DOI</small><h3><a href="https://webdav.tuebingen.mpg.de/aimy/">Table Tennis Ball Trajectories with Spin ↗</a></h3><p>從研究網站的 Dataset 連結查閱資料集（DOI 10.17617/3.BIVUVL）。資料庫可能限制存取，若無法下載，可改用自己的影片或球路模擬紀錄。</p></div></article>
+<article id="ball17"><div><a class="chip" href="rhea.html#m6">Rhea M6 ↗</a></div><div><small>研究程式</small><h3><a href="https://github.com/intelligent-soft-robots/aimy_target_shooting">AIMY Target Shooting ↗</a></h3><p>對照指定目標位置和預測落點的方式。AIMY 與 Rhea 的機構不同，控制參數需要分別校正。</p></div></article>
+<h2 id="local">專題文件</h2><nav class="chips" aria-label="專題文件">
 <a class="chip" href="https://github.com/gradinnovate-capstone/116-project/blob/main/docs/technical-elements.md">技術學習指南</a>
 <a class="chip" href="https://github.com/gradinnovate-capstone/116-project/blob/main/docs/proposal-mapping.md">提案對照</a>
 <a class="chip" href="learning-notes.md" download>學習筆記範本 ↓</a></nav></div></main>
 
 <footer class="site-foot">
   <div class="wrap foot-row">
-    <span>EDGE-AI ROBOT ARM · 116 學年度大學專題</span>
-    <span>SO-101 學習指南</span>
+    <span>EDGE AI · MECHATRONICS · 116 學年度大學專題</span>
+    <span>SO-101 與 Rhea 學習指南</span>
     <a href="https://github.com/gradinnovate-capstone/116-project" target="_blank" rel="noopener">專案文件 · GitHub</a>
   </div>
 </footer>

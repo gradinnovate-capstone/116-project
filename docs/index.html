@@ -3,18 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Edge AI 機械臂｜課程地圖 — 116 學年度大學專題</title>
-<meta name="description" content="從 SO-101 模擬器、機構設計或 AI 影像辨識開始，循序學習機械臂控制與抓放實作。">
+<title>Edge AI 與智慧機電系統｜課程地圖 — 116 學年度大學專題</title>
+<meta name="description" content="用 SO-101 機械臂與 Rhea 智慧桌球發球器學習機構、感測、控制、AI 視覺、整合和實驗分析。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="site-head">
   <div class="wrap nav">
-    <a class="brand" href="index.html">EDGE-AI · 課程地圖</a>
+    <a class="brand" href="index.html">Edge AI 與智慧機電系統</a>
     <nav aria-label="主選單">
       <ul class="nav-links">
         <li><a href="index.html" aria-current="page">課程地圖</a></li>
-        <li><a href="modules.html">技術實作</a></li>
+        <li><a href="modules.html">SO-101 機械臂</a></li>
+        <li><a href="rhea.html">Rhea 發球器</a></li>
         <li><a href="tests.html">探索實驗</a></li>
         <li><a href="references.html">論文與資源</a></li>
       </ul>
@@ -25,22 +26,11 @@
 <main>
   <div class="wrap hero">
     <div class="hero-copy">
-      <p class="kicker">SO-101 Desktop Pick &amp; Place · Course Map</p>
-      <h1 class="hero-title">Edge AI 機械臂</h1>
-      <p class="hero-sub">116 學年度大學專題</p>
-      <p class="badge">六個模組 · 三種學習起點</p>
-      <p class="lead">從控制一個關節開始，逐步練習辨識零件、夾取物品，再將物品放到指定位置。手邊只有電腦時，可以先用 MuJoCo 模擬機械臂的動作。</p>
-      <div class="cta-row">
-        <a class="btn primary" href="#pathH">選擇學習起點</a>
-        <a class="btn ghost" href="modules.html#simulator">SO-101 模擬器</a>
-        <a class="btn ghost" href="tests.html">探索實驗</a>
-      </div>
-      <div class="hero-flow">
-        <p class="flow" aria-label="標準抓放流程：辨識、抓取、確認夾持狀態、放置">
-          <span class="f-label">標準抓放流程</span>
-          <span class="f-step">辨識</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">抓取</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">確認夾持狀態</span><span class="f-arrow" aria-hidden="true">→</span><span class="f-step">放置</span>
-        </p>
-      </div>
+      <p class="kicker">116 學年度大學專題 · Learning Map</p>
+      <h1 class="hero-title">Edge AI 與<br>智慧機電系統</h1>
+      <p class="lead">從夾取靜止的零件，到追蹤飛行中的桌球，兩條學習路徑都從觀察機構開始，逐步練習感測、控制、影像辨識與實驗分析。</p>
+      <div class="cta-row"><a class="btn primary" href="modules.html">SO-101 機械臂</a><a class="btn ghost" href="rhea.html">Rhea 智慧桌球發球器</a></div>
+      <p><a href="#pathH">比較六個技術模組 ↓</a></p>
     </div>
     <figure class="hero-art">
       <svg viewBox="0 0 760 530" role="img" aria-labelledby="svgT svgD">
@@ -142,87 +132,42 @@
           <text x="380" y="496" text-anchor="middle">工作平台與格位載板</text>
         </g>
       </svg>
-    </figure>
+    <svg viewBox="0 0 580 178" role="img" aria-label="桌球發球器與過網落點示意圖">
+<path d="M22 138H556M294 138V96M58 140V161M514 140V161" stroke="#133853" stroke-width="4"/>
+<path d="M33 137L40 98H78L86 137Z" fill="#cee6fa" stroke="#153957" stroke-width="2"/>
+<g transform="rotate(-18 63 87)" stroke="#153957" stroke-width="2">
+<rect x="23" y="61" width="79" height="49" rx="9" fill="white"/>
+<circle cx="76" cy="69" r="16" fill="#b2dbff"/><circle cx="76" cy="101" r="16" fill="#b2dbff"/>
+<circle cx="76" cy="69" r="6" fill="#0074e4"/><circle cx="76" cy="101" r="6" fill="#0074e4"/></g>
+<path d="M110 70Q288 -46 468 134" stroke="#0074e4" stroke-width="3" fill="none" stroke-dasharray="8 5"/>
+<g fill="#ee7522"><circle cx="110" cy="70" r="7"/><circle cx="289" cy="28" r="7"/><circle cx="468" cy="133" r="7"/></g>
+<text x="331" y="29" font-size="16" fill="#163959">Rhea · 球路示意</text></svg></figure>
   </div>
 
   <section class="section wrap" aria-labelledby="pathH">
-    <div class="sec-head">
-      <p class="kicker">Learning Path</p>
-      <h2 id="pathH">學習路徑</h2>
-      <p>第一次接觸機械臂，可以先從模擬器觀察關節的動作。已經有設備或影像資料時，也可以從下列路徑直接開始。</p>
-    </div>
-    <div class="starts">
-      <a href="modules.html#simulator"><b>只有電腦</b><span>在 MuJoCo 中改變肩部角度，觀察夾爪如何移動。接著到 M3 練習控制多個關節。</span><strong>開啟模擬器指引 →</strong></a>
-      <a href="modules.html#m1"><b>有機械臂和零件</b><span>先量測零件並設計治具，再用感測器判斷夾爪是否夾住零件，最後練習控制馬達。</span><strong>從 M1 機構設計開始 →</strong></a>
-      <a href="modules.html#m4"><b>有相機或料盤影像</b><span>先找出各格的位置，再辨識格內的零件。利用辨識結果，決定機械臂下一步的動作。</span><strong>從 M4 影像辨識開始 →</strong></a>
-    </div>
-    <div class="sec-head"><h2>六個技術模組</h2>
-    </div>
-    <div class="path-map" aria-label="學習路徑一覽">
-      <span class="p-node"><b>M1</b>機構</span><span class="p-arrow" aria-hidden="true">→</span>
-      <span class="p-node"><b>M2</b>感測</span><span class="p-arrow" aria-hidden="true">→</span>
-      <span class="p-node"><b>M3</b>控制</span><span class="p-arrow" aria-hidden="true">→</span>
-      <span class="p-node"><b>M4</b>AI 視覺</span><span class="p-arrow" aria-hidden="true">→</span>
-      <span class="p-node"><b>M5</b>整合</span><span class="p-arrow" aria-hidden="true">→</span>
-      <span class="p-node"><b>M6</b>分析</span>
-    </div>
-    <div class="path-grid">
-      <a class="card" href="modules.html#m1">
-        <span class="code">M1 · MECHANISM</span>
-        <h3>治具設計與 CAD 製圖</h3>
-        <p>繪製夾爪治具與格位載板，界定抓放工作區。</p>
-        <span class="go">查看模組 →</span>
-      </a>
-      <a class="card" href="modules.html#m2">
-        <span class="code">M2 · ELECTRONICS</span>
-        <h3>自製低壓感測 PCB 與 ESP32</h3>
-        <p>設計低壓感測電路，利用 ESP32 判斷夾爪是否夾住零件，並回報感測異常。</p>
-        <span class="go">查看模組 →</span>
-      </a>
-      <a class="card" href="modules.html#m3">
-        <span class="code">M3 · MOTION</span>
-        <h3>伺服控制</h3>
-        <p>校正各關節的伺服馬達，調整速度，讓機械臂在兩個指定位置之間平穩移動。</p>
-        <span class="go">查看模組 →</span>
-      </a>
-      <a class="card" href="modules.html#m4">
-        <span class="code">M4 · VISION</span>
-        <h3>相機校正與 AI 辨識</h3>
-        <p>校正料盤格位，用卷積神經網路辨識零件與空格。</p>
-        <span class="go">查看模組 →</span>
-      </a>
-      <a class="card" href="modules.html#m5">
-        <span class="code">M5 · INTEGRATION</span>
-        <h3>任務流程整合</h3>
-        <p>整合相機、夾爪感測器與馬達控制程式。確認夾爪已夾住零件後，再移到指定位置放下。</p>
-        <span class="go">查看模組 →</span>
-      </a>
-      <a class="card" href="modules.html#m6">
-        <span class="code">M6 · EXPERIMENTS</span>
-        <h3>實驗設計與結果分析</h3>
-        <p>從一次抓取失敗的紀錄中，分辨問題出在影像辨識、位置換算，還是夾爪動作。</p>
-        <span class="go">查看模組 →</span>
-      </a>
-    </div>
-    <a class="accept" href="modules.html#ai">
-      <div><span class="a-code">M4 → M5 → M6 · EDGE AI</span>
-      <h3>深度學習實作｜辨識料盤中的零件與空格</h3>
-      <p>從拍攝與標註開始，訓練輕量影像分類模型。在同一批料盤上比較傳統視覺與 AI，找出漏件、錯件和需要人工確認的情況。</p></div>
-      <span class="a-go">進入實作 →</span>
-    </a>
-    <a class="accept" href="tests.html">
-      <div><span class="a-code">M6 · EXPERIMENTS</span>
-      <h3>探索實驗｜找出抓取失敗的原因</h3>
-      <p>從同一個零件出發，每次只改變一項條件。比較光線、零件位置與夾爪動作對結果的影響。</p></div>
-      <span class="a-go">選擇實驗 →</span>
-    </a>
+  <div class="sec-head"><p class="kicker">Learning paths</p><h2 id="pathH">同一項技術，兩種練習方式</h2>
+  <p>選擇一條路徑從 M1 開始，或依手邊的設備選擇模組。只有電腦時，可以先操作模擬器，觀察改變參數後的結果。</p></div>
+  <div class="cta-row"><a class="btn ghost" href="modules.html#simulator">MuJoCo 關節模擬 →</a><a class="btn ghost" href="rhea.html#simulator">桌球落點模擬 →</a></div>
+  <div class="path-grid dual"><div class="card"><span class="code">M1 · 機構設計</span>
+<h3>練習量測與 CAD 製圖</h3><a href="modules.html#m1"><b>SO-101</b> 規劃夾爪與治具 →</a><a href="rhea.html#m1"><b>Rhea</b> 設計相機支架 →</a></div>
+<div class="card"><span class="code">M2 · 電子感測</span>
+<h3>將感測訊號轉為狀態</h3><a href="modules.html#m2"><b>SO-101</b> 辨別夾爪是否夾住零件 →</a><a href="rhea.html#m2"><b>Rhea</b> 判斷球通過的時間 →</a></div>
+<div class="card"><span class="code">M3 · 動作控制</span>
+<h3>觀察參數如何影響動作</h3><a href="modules.html#m3"><b>SO-101</b> 控制關節角度 →</a><a href="rhea.html#m3"><b>Rhea</b> 模擬球路與落點 →</a></div>
+<div class="card"><span class="code">M4 · AI 視覺</span>
+<h3>從影像辨識物件與位置</h3><a href="modules.html#m4"><b>SO-101</b> 辨識零件與料盤格位 →</a><a href="rhea.html#m4"><b>Rhea</b> 追蹤球心與彈跳事件 →</a></div>
+<div class="card"><span class="code">M5 · 系統整合</span>
+<h3>結合影像與控制紀錄</h3><a href="modules.html#m5"><b>SO-101</b> 串接抓取與放置流程 →</a><a href="rhea.html#m5"><b>Rhea</b> 估算並修正落點偏差 →</a></div>
+<div class="card"><span class="code">M6 · 實驗分析</span>
+<h3>比較調整前後的差異</h3><a href="modules.html#m6"><b>SO-101</b> 找出抓取失敗的原因 →</a><a href="rhea.html#m6"><b>Rhea</b> 分析命中率與落點分布 →</a></div>
+</div>
+  <a class="accept" href="tests.html"><div><h3>探索實驗</h3><p>依設備選擇練習，記下改變的條件、觀察結果和下一次想嘗試的方向。</p></div><span class="a-go">選擇實驗 →</span></a>
   </section>
 </main>
-
 <footer class="site-foot">
   <div class="wrap foot-row">
-    <span>EDGE-AI ROBOT ARM · 116 學年度大學專題</span>
-    <span>SO-101 學習指南</span>
+    <span>EDGE AI · MECHATRONICS · 116 學年度大學專題</span>
+    <span>SO-101 與 Rhea 學習指南</span>
     <a href="https://github.com/gradinnovate-capstone/116-project" target="_blank" rel="noopener">專案文件 · GitHub</a>
   </div>
 </footer>
